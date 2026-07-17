@@ -1,0 +1,535 @@
+\chapter{Les equacions de Laplace i de Poisson}
+
+Aquest capítol tracta les dues equacions el·líptiques model per excel·lència. Donat un obert $\Omega\subset\R^n$ i dades $f$ a $\Omega$ i $g$ a $\partial\Omega$, l'objecte central és el \emph{problema de Dirichlet}
+\[
+  -\lap u = f \ \text{ a } \Omega, \qquad u = g \ \text{ a } \partial\Omega.
+\]
+Quan $f\equiv 0$ parlem de l'\textbf{equació de Laplace} $\lap u=0$; en general, $-\lap u=f$ és l'\textbf{equació de Poisson}. Al llarg del capítol notarem indistintament $\grad u=Du$ per al gradient i $D^2u$ per a la matriu hessiana.
+
+\section{Dos models físics}
+
+Abans de fer matemàtiques convé veure d'on surten aquestes equacions. En presento dos models que hi arriben per camins ben diferents; el segon obrirà la porta al punt de vista variacional de la secció següent.
+
+\subsection{Equilibri tèrmic}
+
+Considerem un sòlid $\Omega\subset\R^n$ que condueix la calor, amb una temperatura prescrita $g$ a la seva frontera i una font de calor interna $f$, totes dues independents del temps. Sigui $\tilde u(x,t)$ la temperatura al punt $x$ en l'instant $t$.
+
+El principi de conservació de l'energia diu que, per a tota bola $B_r(x)\subset\Omega$ i tot interval de temps $[t,t+\tau]$, la variació de calor emmagatzemada a $B_r(x)$ ha de coincidir amb la calor que hi entra per la frontera més la que hi genera la font:
+\[
+  \int_{B_r(x)}\!\!\tilde u(y,t+\tau)\dd y-\int_{B_r(x)}\!\!\tilde u(y,t)\dd y
+  =\int_t^{t+\tau}\!\!\int_{\partial B_r(x)}\!\! D\,\grad_x\tilde u\cdot\nu \dd S\, ds
+  +\int_t^{t+\tau}\!\!\int_{B_r(x)}\!\! f(y)\dd y\, ds,
+\]
+on el flux entrant ve donat per la llei de Fourier amb conductivitat $D>0$. Apliquem el teorema de la divergència al terme de frontera (recordem que $\div\grad=\lap$), dividim per $\abs{B_r}$ i fem tendir $\tau,r\downarrow 0$. Aleshores les mitjanes tendeixen als valors puntuals i obtenim l'equació de la calor amb font:
+\[
+  \pdt\tilde u = D\,\lap\tilde u + f \qquad \text{a } \Omega,\ t>0.
+\]
+Si el sistema arriba a un \emph{equilibri tèrmic}, la temperatura ja no depèn del temps, $\tilde u(x,t)=u(x)$, i per tant $\pdt\tilde u=0$. Ens queda així el problema de Poisson amb condició de Dirichlet:
+\[
+  -\lap u = \tfrac1D\, f \ \text{ a } \Omega, \qquad u=g \ \text{ a } \partial\Omega.
+\]
+
+\subsection{Membrana elàstica}
+
+El segon model és estàtic. Una membrana elàstica tibada a l'espai queda subjectada al llarg d'un filferro donat per una funció $g:\partial\Omega\subset\R^2\to\R$. Si la membrana és el graf $x\in\Omega\mapsto(x,u(x))$, aleshores forçosament $u=g$ a $\partial\Omega$; la incògnita és la forma $u$ a l'interior.
+
+La física selecciona la configuració de menor energia. L'energia elàstica és proporcional a l'increment d'àrea respecte de la posició plana,
+\[
+  \int_\Omega\Big(\sqrt{1+\abs{Du}^2}-1\Big)\dd x
+  \;\simeq\; \tfrac12\int_\Omega\abs{Du}^2\dd x,
+\]
+on la darrera aproximació és el desenvolupament de Taylor $\sqrt{1+s}-1\simeq \tfrac12 s$ vàlid per a deformacions petites ($\abs{Du}$ petit). La membrana adopta, doncs, la forma que minimitza la \emph{integral de Dirichlet} $\int_\Omega\abs{Dv}^2$ entre totes les funcions $v$ que valen $g$ a la frontera.
+
+Val la pena adonar-se que aquest mateix problema es pot llegir com el límit estàtic de l'equació d'ones: si la membrana vibrés, $u=u(x,t)$ satisfaria $u_{tt}-c^2\lap u=0$; imposar que sigui estàtica ($u_{tt}=0$) dona de nou $\lap u=0$ a $\Omega$ amb $u=g$ a $\partial\Omega$. Queda oberta la pregunta natural: quina relació hi ha entre \emph{minimitzar l'energia} i \emph{resoldre l'equació de Laplace}? La secció següent la respon.
+
+\section{El principi de Dirichlet}
+
+Fixem el marc de treball per a la resta del capítol.
+
+\begin{definicio}[Acció i classe de competidors]
+Sigui $\Omega\subset\R^n$ un domini fitat amb frontera Lipschitz, $f\in C^0(\overline\Omega)$ i $g\in C^0(\partial\Omega)$. Definim la classe de \emph{competidors admissibles}
+\[
+  A_g:=\{\,v\in C^2(\overline\Omega) : v=g \text{ a } \partial\Omega\,\}
+\]
+i l'\emph{acció} (o \emph{lagrangià})
+\[
+  L:A_g\to\R,\qquad L(v):=\int_\Omega\Big(\tfrac12\abs{Dv}^2 - f\,v\Big)\dd x.
+\]
+\end{definicio}
+
+La idea del principi de Dirichlet és que resoldre l'equació de Poisson equival a trobar el mínim d'aquesta acció. Fem primer la implicació més senzilla: qui minimitza, resol l'equació.
+
+\begin{teorema}[Principi de Dirichlet]\label{th:dirichlet}
+Suposem que existeix $u\in A_g$ que minimitza l'acció, és a dir $L(u)=\min_{v\in A_g}L(v)$. Aleshores $u$ resol el problema de Dirichlet per a l'equació de Poisson:
+\[
+  -\lap u = f \ \text{ a } \Omega, \qquad u=g \ \text{ a } \partial\Omega.
+\]
+\end{teorema}
+
+\begin{proof}
+La condició de frontera $u=g$ es compleix perquè $u\in A_g$; només cal veure que $-\lap u=f$ a l'interior. La tècnica és perturbar el minimitzant en direccions admissibles.
+
+Sigui $w\in C^2(\overline\Omega)$ una \emph{funció test} qualsevol amb $w=0$ a $\partial\Omega$. Aleshores $u+\varepsilon w\in A_g$ per a tot $\varepsilon\in\R$, ja que segueix valent $g$ a la frontera. Definim la funció d'una variable
+\[
+  \varphi(\varepsilon):=L(u+\varepsilon w).
+\]
+Com que $u$ minimitza $L$ dins $A_g$, tenim $\varphi(0)=L(u)\le L(u+\varepsilon w)=\varphi(\varepsilon)$ per a tot $\varepsilon$; per tant $\varepsilon=0$ és un mínim absolut de $\varphi$ i $\varphi'(0)=0$. Desenvolupant el quadrat,
+\[
+  \varphi(\varepsilon)=\int_\Omega\Big(\tfrac12\abs{Du}^2+\varepsilon\, Du\cdot Dw+\tfrac{\varepsilon^2}{2}\abs{Dw}^2-f\,u-\varepsilon f\,w\Big)\dd x,
+\]
+i derivant en $\varepsilon=0$,
+\[
+  0=\varphi'(0)=\int_\Omega\big(Du\cdot Dw - f\,w\big)\dd x.
+\]
+Ara integrem per parts el primer terme. Del teorema de la divergència aplicat a $\div(w\,Du)=Dw\cdot Du+w\,\lap u$, i com que $w=0$ a $\partial\Omega$, el terme de frontera desapareix i queda $\int_\Omega Du\cdot Dw=-\int_\Omega \lap u\, w$. Substituint,
+\[
+  \int_\Omega(-\lap u - f)\,w\dd x=0 \qquad\text{per a tota } w\in C^2(\overline\Omega) \text{ amb } w|_{\partial\Omega}=0.
+\]
+Pel lema fonamental del càlcul de variacions (Lema~\ref{lem:fonamental} de sota), l'integrand $-\lap u-f$, que és continu, ha de ser idènticament nul. Per tant $-\lap u=f$ a $\Omega$.
+\end{proof}
+
+\begin{observacio}
+L'equació $-\lap u=f$ s'anomena l'\emph{equació d'Euler--Lagrange} del funcional $v\mapsto\int_\Omega(\tfrac12\abs{Dv}^2-fv)$. El teorema anterior és, doncs, un cas particular del principi general del càlcul de variacions: els punts crítics de l'acció resolen l'equació d'Euler--Lagrange associada.
+\end{observacio}
+
+El pas clau de la demostració ha estat deduir informació puntual a partir d'una identitat integral contra totes les funcions test. Aquest és exactament el contingut del lema següent.
+
+\begin{lema}[Lema fonamental del càlcul de variacions]\label{lem:fonamental}
+Sigui $h\in C^0(\overline\Omega)$ tal que
+\[
+  \int_\Omega h\,w\dd x=0 \qquad \text{per a tota } w\in C^2(\overline\Omega) \text{ amb } w=0 \text{ a } \partial\Omega.
+\]
+Aleshores $h\equiv 0$ a $\overline\Omega$.
+\end{lema}
+
+\begin{proof}
+Raonem per contradicció. Suposem que $h$ no és nul·la; sense pèrdua de generalitat existeix $x_0\in\Omega$ amb $h(x_0)>0$ (el cas $h(x_0)<0$ és anàleg canviant signes). Per continuïtat, existeix un radi $\varepsilon>0$ tal que $B_\varepsilon(x_0)\subset\Omega$ i $h>0$ a tota la bola $B_\varepsilon(x_0)$.
+
+Construïm ara una funció test que \emph{aïlla} aquesta bola. Prenem la funció bombolla
+\[
+  w(x):=
+  \begin{cases}
+    e^{-\frac{1}{\varepsilon^2-\abs{x-x_0}^2}} & \abs{x-x_0}<\varepsilon,\\[2pt]
+    0 & \abs{x-x_0}\ge\varepsilon,
+  \end{cases}
+\]
+que és de classe $C^\infty$ (de fet $C^2$ n'hi ha prou), s'anul·la fora de $B_\varepsilon(x_0)$ i és estrictament positiva dins. En particular $w\in C^2(\overline\Omega)$ i $w=0$ a $\partial\Omega$. Aleshores
+\[
+  0=\int_\Omega h\,w\dd x=\int_{B_\varepsilon(x_0)} \underbrace{h\,w}_{>0}\dd x>0,
+\]
+que és una contradicció. Per tant $h\equiv 0$.
+\end{proof}
+
+\begin{observacio}
+Si sabéssim a priori que $h\in C^2(\overline\Omega)$ i que la hipòtesi val fins i tot per a $w$ que no s'anul·len a la frontera, hi hauria una prova immediata: prenent $w=h$ obtindríem $\int_\Omega h^2=0$, d'on $h\equiv 0$. La funció bombolla serveix precisament per superar la restricció $w|_{\partial\Omega}=0$.
+\end{observacio}
+
+\section{Unicitat pel mètode de l'energia}
+
+El principi de Dirichlet dona existència \emph{condicionada} a l'existència d'un minimitzant; la qüestió de quan aquest minimitzant existeix requereix anàlisi funcional (espais de Sobolev, teorema de representació de Riesz) i queda fora del nostre abast. Aquí ens ocupem de la cara complementària: la \emph{unicitat}. Comencem repassant les condicions de frontera habituals.
+
+\begin{definicio}[Condicions de frontera]
+Sigui $\nu$ la normal exterior unitària a $\partial\Omega$ i escrivim $\partial_\nu u:=\nu\cdot\grad u$. Les condicions de frontera més usuals per a $-\lap u=f$ són:
+\begin{itemize}[nosep]
+  \item \textbf{Dirichlet:} $u=g$ a $\partial\Omega$.
+  \item \textbf{Neumann:} $\partial_\nu u=g$ a $\partial\Omega$.
+  \item \textbf{Robin:} $\partial_\nu u+\alpha u=g$ a $\partial\Omega$, amb $\alpha>0$ constant.
+  \item \textbf{Mixtes:} $u=g_D$ en una part $\partial_D\Omega$ i $\partial_\nu u=g_N$ en la part complementària $\partial_N\Omega$, amb $\partial\Omega=\partial_D\Omega\cup\partial_N\Omega$ disjuntes.
+\end{itemize}
+\end{definicio}
+
+\begin{proposicio}[Unicitat per energia]\label{prop:energia}
+Sigui $\Omega\subset\R^n$ un domini fitat, Lipschitz i connex. Si el problema $-\lap u=f$ a $\Omega$ amb qualsevol de les condicions de frontera anteriors admet solució $u\in C^2(\overline\Omega)$, aleshores aquesta és única, tret del cas de \textbf{Neumann}, en què la solució queda determinada només \emph{llevat d'una constant additiva}.
+\end{proposicio}
+
+\begin{proof}
+Siguin $u_1,u_2\in C^2(\overline\Omega)$ dues solucions amb la mateixa condició de frontera i la mateixa font $f$. La diferència $v:=u_1-u_2$ resol l'equació homogènia $\lap v=0$ a $\Omega$, amb la corresponent condició de frontera homogènia (dades nul·les).
+
+La idea de l'\emph{energia} és multiplicar l'equació per la mateixa $v$ i integrar. Usant $\div(v\,\grad v)=\abs{\grad v}^2+v\,\lap v$ i el teorema de la divergència,
+\[
+  0=-\int_\Omega \lap v\; v\dd x
+   = \int_\Omega \abs{\grad v}^2\dd x - \int_{\partial\Omega} v\,\partial_\nu v\dd S.
+\]
+Analitzem el terme de frontera segons cada cas:
+\begin{itemize}[nosep]
+  \item Dirichlet i mixtes: on $v$ no s'anul·la (part Neumann) és $\partial_\nu v=0$, i on $\partial_\nu v$ no s'anul·la (part Dirichlet) és $v=0$; en tots dos casos $v\,\partial_\nu v=0$.
+  \item Neumann pur: $\partial_\nu v=0$ a tot $\partial\Omega$, per tant $v\,\partial_\nu v=0$.
+  \item Robin: $\partial_\nu v=-\alpha v$, d'on $v\,\partial_\nu v=-\alpha v^2\le 0$; el terme $-\int_{\partial\Omega}v\,\partial_\nu v=\alpha\int_{\partial\Omega}v^2\ge 0$.
+\end{itemize}
+En qualsevol dels casos el terme de frontera és $\ge 0$ amb el signe que apareix, i per tant
+\[
+  0 \ge \int_\Omega \abs{\grad v}^2\dd x \ge 0,
+\]
+d'on $\grad v\equiv 0$. Com que $\Omega$ és connex, $v$ és constant.
+
+Falta veure que aquesta constant és nul·la (excepte en Neumann). En els casos Dirichlet i mixtes, $v=0$ en (una part de) la frontera obliga la constant a ser $0$, així que $v\equiv 0$ i la solució és única. En el cas Robin, de $\grad v=0$ es dedueix $\partial_\nu v=0$, i llavors $0=\partial_\nu v+\alpha v=\alpha v$ a $\partial\Omega$; com que $\alpha>0$, també $v\equiv 0$. En canvi, en el cas de Neumann pur no hi ha cap lligadura sobre el \emph{valor} de $v$ a la frontera, de manera que només podem concloure que $v$ és constant: la solució queda determinada llevat d'aquesta constant additiva.
+\end{proof}
+
+\section{Funcions harmòniques}
+
+Les solucions de l'equació de Laplace mereixen un nom propi i una teoria pròpia.
+
+\begin{definicio}
+Sigui $\Omega\subset\R^n$ obert i $u\in C^2(\Omega)$. Diem que $u$ és
+\begin{itemize}[nosep]
+  \item \textbf{harmònica} a $\Omega$ si $\lap u=0$;
+  \item \textbf{subharmònica} si $\lap u\ge 0$ (és a dir $-\lap u\le 0$);
+  \item \textbf{superharmònica} si $\lap u\le 0$ (és a dir $-\lap u\ge 0$).
+\end{itemize}
+\end{definicio}
+
+El primer bloc d'exemples ve de la convexitat. Recordem que $u:\Omega\to\R$, amb $\Omega$ convex, és \emph{convexa} si sobre cada segment de $\Omega$ es troba per sota de la corda:
+\[
+  u(\lambda x_1+(1-\lambda)x_2)\le \lambda\,u(x_1)+(1-\lambda)\,u(x_2),\qquad x_1,x_2\in\Omega,\ \lambda\in[0,1].
+\]
+
+\begin{lema}
+Si $u\in C^2(\Omega)$ és convexa, aleshores la seva hessiana és semidefinida positiva, $D^2u(x)\ge 0$ per a tot $x$ (és a dir $D^2u(x)\,\xi\cdot\xi\ge 0$ per a tot $\xi\in\R^n$). En particular $\lap u=\operatorname{tr}(D^2u)\ge 0$, de manera que \textbf{tota funció convexa és subharmònica}.
+\end{lema}
+
+\begin{proof}
+La convexitat de $u$ equival a la convexitat de $u$ restringida a cada recta. Fixat $x\in\Omega$ i una direcció unitària $e$, la funció $t\mapsto u(x+te)$ és convexa d'una variable i $C^2$, per tant té segona derivada $\ge 0$: això és exactament $\partial_e\partial_e u(x)=D^2u(x)\,e\cdot e\ge 0$. Com que val per a tota direcció, $D^2u(x)$ és semidefinida positiva. Sumant sobre una base ortonormal obtenim la traça, que és $\lap u\ge 0$.
+\end{proof}
+
+\begin{exemple}
+Tota funció afí $u(x)=a\cdot x+b$ (amb $a\in\R^n$, $b\in\R$) és harmònica: $\grad u=a$ constant, d'on $\lap u=\div a=0$. Les funcions afins són alhora convexes i còncaves, i efectivament són alhora sub- i superharmòniques.
+\end{exemple}
+
+\begin{exemple}
+A $\R^3$, les funcions $(x_1,x_2,x_3)\mapsto 2x_1^2-x_2^2-x_3^2$ i $(x_1,x_2,x_3)\mapsto e^{-x_1-x_2}\sin(\sqrt2\,x_3)$ són harmòniques (es comprova sumant les segones derivades). La primera mostra que una harmònica no trivial no pot tenir el mateix signe de curvatura en totes les direccions: la suma de les curvatures s'ha d'anul·lar.
+\end{exemple}
+
+\section{Harmòniques i holomorfes al pla}
+
+En dimensió $n=2$ hi ha una connexió notable amb l'anàlisi complexa que dona una font inesgotable d'exemples i, més endavant, un mètode de resolució. Identifiquem $\R^2\ni(x,y)\equiv x+iy=:z\in\mathbb{C}$.
+
+Recordem que $\varphi=u+iv:\Omega\subset\mathbb{C}\to\mathbb{C}$ és \emph{holomorfa} si és $\mathbb{C}$-derivable en cada punt, és a dir si existeix el límit
+\[
+  \varphi'(z)=\lim_{h\to 0,\ h\in\mathbb{C}}\frac{\varphi(z+h)-\varphi(z)}{h}
+\]
+independentment de la direcció per la qual $h\to 0$.
+
+\begin{lema}[Cauchy--Riemann]\label{lem:cr}
+Si $\varphi=u+iv$ és holomorfa, aleshores les parts real i imaginària satisfan
+\[
+  u_x=v_y,\qquad u_y=-v_x,
+\]
+i en conseqüència tant $u$ com $v$ són harmòniques.
+\end{lema}
+
+\begin{proof}
+Calculem el límit que defineix $\varphi'$ per dos camins. Prenent $h$ real, $\varphi'(z)=\varphi_x=u_x+iv_x$; prenent $h=ik$ imaginari pur,
+\[
+  \varphi'(z)=\lim_{k\to0}\frac{\varphi(z+ik)-\varphi(z)}{ik}=\tfrac1i\varphi_y=-i(u_y+iv_y)=v_y-iu_y.
+\]
+Igualant part real i part imaginària de les dues expressions obtenim $u_x=v_y$ i $v_x=-u_y$, que són les equacions de Cauchy--Riemann.
+
+Derivant-les una vegada més (les parts real i imaginària d'una holomorfa són tan regulars com calgui) i usant la igualtat de les derivades creuades,
+\[
+  u_{xx}=\partial_x(v_y)=\partial_y(v_x)=\partial_y(-u_y)=-u_{yy},
+\]
+d'on $\lap u=u_{xx}+u_{yy}=0$. El mateix argument amb els papers de $u$ i $v$ intercanviats dona $\lap v=0$.
+\end{proof}
+
+\begin{exemple}\leavevmode
+\begin{itemize}[nosep]
+  \item Potències: $z^m=r^m(\cos m\theta+i\sin m\theta)$ en coordenades polars $z=re^{i\theta}$. Les seves parts $r^m\cos m\theta$ i $r^m\sin m\theta$ són harmòniques (de fet polinomis en $x,y$). Per $m=2$, $z^2=(x^2-y^2)+i\,2xy$ dona les harmòniques $x^2-y^2$ i $2xy$.
+  \item Exponencial: $e^{\alpha z}=e^{\alpha x}(\cos\alpha y+i\sin\alpha y)$ dona les harmòniques $e^{\alpha x}\cos\alpha y$ i $e^{\alpha x}\sin\alpha y$.
+  \item Logaritme: $\log z=\log\abs{z}+i\arg z$, holomorfa a $\Omega=\R^2\setminus\{(x,0):x\le 0\}$. La seva part real $\log\abs{z}$ és harmònica a $\R^2\setminus\{0\}$ i la funció angle $\arg z$ (branca principal, $\arg z=\operatorname{Im}\log z$) és harmònica a $\Omega$; la fórmula $\arg z=\arctan(y/x)$ només és vàlida al semiplà $x>0$.
+\end{itemize}
+\end{exemple}
+
+La connexió també explica per què compondre amb una aplicació holomorfa preserva l'harmonicitat.
+
+\begin{lema}[Composició amb holomorfa]\label{lem:composicio}
+Si $\varphi:\Omega_1\to\Omega_2$ és holomorfa i $\vartheta:\Omega_2\to\R$ és harmònica, aleshores $\vartheta\circ\varphi:\Omega_1\to\R$ és harmònica.
+\end{lema}
+
+\begin{proof}
+Localment, tota funció harmònica $\vartheta$ té una \emph{harmònica conjugada}: existeix $\tilde\vartheta$ tal que $\Psi:=\vartheta+i\tilde\vartheta$ és holomorfa (n'hi ha prou d'integrar les equacions de Cauchy--Riemann, cosa possible localment perquè la condició d'integrabilitat és $\lap\vartheta=0$). Aleshores $\Psi\circ\varphi$ és composició de dues aplicacions holomorfes, per tant holomorfa, i
+\[
+  \vartheta\circ\varphi=\operatorname{Re}(\Psi\circ\varphi)
+\]
+és la part real d'una holomorfa; pel Lema~\ref{lem:cr} és harmònica.
+\end{proof}
+
+Aquesta idea permet transportar el problema de Dirichlet d'un domini a un altre. El resultat que ho fa possible és profund i l'enunciem sense demostrar.
+
+\begin{teorema}[Aplicació de Riemann]
+Sigui $\Omega\subset\mathbb{C}$ obert, no buit, diferent de tot $\mathbb{C}$ i simplement connex (equivalentment, el seu complementari a l'esfera de Riemann $\widehat{\mathbb{C}}=\mathbb{C}\cup\{\infty\}$ és connex). Aleshores existeix una aplicació $\varphi:\Omega\to\mathbb{D}$ holomorfa i bijectiva sobre el disc unitat $\mathbb{D}=\{z:\abs{z}<1\}$, amb inversa també holomorfa. Diem que $\varphi$ és l'\emph{aplicació de Riemann} de $\Omega$ a $\mathbb{D}$. En particular, el semiplà superior $\{\operatorname{Im}z>0\}$ és conformement equivalent a $\mathbb{D}$.
+\end{teorema}
+
+\begin{observacio}[Resolució de Laplace via aplicació de Riemann]
+Suposem que sabem resoldre $\lap \vartheta=0$ al disc $\mathbb{D}$ amb qualsevol dada de frontera. Per resoldre $\lap u=0$ a un domini simplement connex $\Omega$ amb $u=g$ a $\partial\Omega$, prenem l'aplicació de Riemann $\varphi:\Omega\to\mathbb{D}$ i resolem el problema auxiliar $\lap\vartheta=0$ a $\mathbb{D}$ amb dada $\vartheta=g\circ\varphi^{-1}$ a $\partial\mathbb{D}$. Aleshores $u:=\vartheta\circ\varphi$ és harmònica pel Lema~\ref{lem:composicio}, i a la frontera
+\[
+  u=(g\circ\varphi^{-1})\circ\varphi=g.
+\]
+Així, n'hi ha prou de saber resoldre Laplace al disc per resoldre'l a qualsevol domini simplement connex.
+\end{observacio}
+
+\section{La propietat de la mitjana i les seves conseqüències}
+
+Introduïm la notació de mitjana d'una funció sobre un conjunt de mesura positiva $A$:
+\[
+  \langle u\rangle_A:=\frac{1}{\abs{A}}\int_A u.
+\]
+El resultat central d'aquesta secció diu que el valor d'una harmònica al centre d'una bola és la mitjana dels seus valors sobre la bola (o sobre l'esfera). És una propietat rígida amb conseqüències espectaculars.
+
+\begin{teorema}[Propietat de la mitjana]\label{th:mitjana}
+Sigui $u\in C^2(B_R(x_0))\cap C^0(\overline{B_R(x_0)})$ subharmònica ($\lap u\ge 0$). Aleshores
+\[
+  u(x_0)\le \langle u\rangle_{\partial B_R(x_0)} \qquad\text{i}\qquad u(x_0)\le \langle u\rangle_{B_R(x_0)}.
+\]
+Si $u$ és superharmònica les desigualtats s'inverteixen, i si $u$ és harmònica es tenen igualtats:
+\[
+  u(x_0)= \langle u\rangle_{\partial B_R(x_0)} = \langle u\rangle_{B_R(x_0)}.
+\]
+\end{teorema}
+
+\begin{proof}
+El cor de la prova és estudiar com varia la mitjana esfèrica amb el radi. Definim, per a $0<r<R$,
+\[
+  \psi(r):=\langle u\rangle_{\partial B_r(x_0)}=\frac{1}{\abs{\partial B_r(x_0)}}\int_{\partial B_r(x_0)}u\dd S.
+\]
+Amb el canvi $x=x_0+ry$, $y\in\mathbb{S}^{n-1}$, que porta $dS(x)=r^{n-1}dS(y)$, el factor $r^{n-1}$ es cancel·la amb el de $\abs{\partial B_r}$ i queda
+\[
+  \psi(r)=\frac{1}{\abs{\mathbb{S}^{n-1}}}\int_{\mathbb{S}^{n-1}}u(x_0+ry)\dd S(y).
+\]
+Ara derivem sota el signe integral i tornem a coordenades sobre $\partial B_r$:
+\[
+  \psi'(r)=\frac{1}{\abs{\mathbb{S}^{n-1}}}\int_{\mathbb{S}^{n-1}}\grad u(x_0+ry)\cdot y\dd S(y)
+         =\frac{1}{\abs{\partial B_r(x_0)}}\int_{\partial B_r(x_0)}\grad u\cdot\nu\dd S,
+\]
+on hem usat que la normal exterior a $\partial B_r(x_0)$ és $\nu=(x-x_0)/r$. Pel teorema de la divergència,
+\[
+  \psi'(r)=\frac{1}{\abs{\partial B_r(x_0)}}\int_{B_r(x_0)}\lap u\dd x\ \ge 0,
+\]
+perquè $\lap u\ge 0$. Així $\psi$ és creixent. Com que $u$ és contínua fins a $x_0$, $\lim_{r\downarrow 0}\psi(r)=u(x_0)$, i per tant per a tot $r$,
+\[
+  u(x_0)=\lim_{r\downarrow 0}\psi(r)\le \psi(R)=\langle u\rangle_{\partial B_R(x_0)}.
+\]
+Aquesta és la desigualtat esfèrica. Per obtenir la volumètrica integrem sobre $r$ en coordenades polars:
+\[
+  \int_{B_R(x_0)}u\dd x=\int_0^R\Big(\int_{\partial B_r(x_0)}u\dd S\Big)dr
+  \ge u(x_0)\int_0^R\abs{\partial B_r(x_0)}dr = u(x_0)\,\abs{B_R(x_0)},
+\]
+on hem usat la desigualtat esfèrica a l'interior. Dividint per $\abs{B_R(x_0)}$ surt $u(x_0)\le\langle u\rangle_{B_R(x_0)}$.
+
+El cas superharmònic s'obté aplicant l'anterior a $-u$, i el cas harmònic combinant tots dos.
+\end{proof}
+
+De la propietat de la mitjana es dedueixen, gairebé sense esforç addicional, dos resultats fonamentals.
+
+\begin{corollari}[Teorema de Liouville]
+Si $u\in C^2(\R^n)$ és harmònica i fitada a tot $\R^n$, aleshores $u$ és constant.
+\end{corollari}
+
+\begin{proof}
+Sigui $\abs{u}\le M$ a tot arreu. Fixem dos punts $x_1,x_2$ i comparem els valors $u(x_1),u(x_2)$ mitjançant la propietat de la mitjana volumètrica sobre boles del mateix radi $R$:
+\[
+  \abs{u(x_1)-u(x_2)}=\Big|\langle u\rangle_{B_R(x_1)}-\langle u\rangle_{B_R(x_2)}\Big|
+  =\frac{1}{\abs{B_R(0)}}\Big|\int_{B_R(x_1)}u-\int_{B_R(x_2)}u\Big|.
+\]
+Les dues boles se solapen molt quan $R$ és gran; la contribució de la part comuna es cancel·la i només queda la diferència simètrica $B_R(x_1)\bigtriangleup B_R(x_2)$, continguda dins l'anell $B_{R+d}(x_2)\setminus B_{R-d}(x_2)$ amb $d:=\abs{x_1-x_2}$. Fitant l'integrand per $M$,
+\[
+  \abs{u(x_1)-u(x_2)}\le \frac{M}{\abs{B_R(0)}}\,\abs{B_{R+d}(x_2)\setminus B_{R-d}(x_2)}
+  = M\Big[\big(1+\tfrac{d}{R}\big)^n-\big(1-\tfrac{d}{R}\big)^n\Big].
+\]
+Quan $R\to\infty$ el claudàtor tendeix a $0$. Per tant $u(x_1)=u(x_2)$, i com que $x_1,x_2$ eren arbitraris, $u$ és constant.
+\end{proof}
+
+\begin{corollari}[Regularitat $C^\infty$]\label{cor:regularitat}
+Si $\Omega\subset\R^n$ és obert i $u\in C^2(\Omega)$ és harmònica, aleshores $u\in C^\infty(\Omega)$.
+\end{corollari}
+
+\begin{proof}
+La idea és \emph{regularitzar} $u$ per convolució amb un nucli suau i comprovar, gràcies a la propietat de la mitjana, que la regularització coincideix amb $u$ salvant una constant. Sigui, per a $\varepsilon>0$, la funció bombolla radial
+\[
+  w_\varepsilon(x)=w_\varepsilon(\abs{x}):=
+  \begin{cases}
+    e^{-\frac{1}{\varepsilon^2-\abs{x}^2}} & \abs{x}<\varepsilon,\\
+    0 & \abs{x}\ge\varepsilon,
+  \end{cases}
+\]
+que és $C^\infty(\R^n)$, radial i de suport contingut a $\overline{B_\varepsilon(0)}$. Sobre el subdomini interior $\Omega_\varepsilon:=\{x\in\Omega:\operatorname{dist}(x,\partial\Omega)>\varepsilon\}$ definim
+\[
+  u_\varepsilon(x):=\int_\Omega w_\varepsilon(x-y)\,u(y)\dd y=\int_{B_\varepsilon(x)}w_\varepsilon(x-y)\,u(y)\dd y.
+\]
+Com que $w_\varepsilon\in C^\infty$ i podem derivar sota el signe integral, $u_\varepsilon\in C^\infty(\Omega_\varepsilon)$.
+
+Calculem $u_\varepsilon$ en coordenades polars centrades a $x$ i usem que $w_\varepsilon$ només depèn de $r=\abs{x-y}$:
+\[
+  u_\varepsilon(x)=\int_0^\varepsilon w_\varepsilon(r)\Big(\int_{\partial B_r(x)}u\dd S\Big)dr.
+\]
+Ara bé, com que $u$ és harmònica, la propietat de la mitjana dona $\int_{\partial B_r(x)}u\dd S=u(x)\,\abs{\partial B_r(x)}$. Substituint,
+\[
+  u_\varepsilon(x)=u(x)\int_0^\varepsilon w_\varepsilon(r)\,\abs{\partial B_r(0)}dr = u(x)\,\underbrace{\int_{B_\varepsilon(0)}w_\varepsilon(y)\dd y}_{=:c_\varepsilon>0},
+\]
+i la constant $c_\varepsilon$ no depèn de $x$. Per tant $u=\tfrac1{c_\varepsilon}u_\varepsilon$ a $\Omega_\varepsilon$, d'on $u\in C^\infty(\Omega_\varepsilon)$. Com que això val per a tot $\varepsilon>0$ i els $\Omega_\varepsilon$ exhaureixen $\Omega$ quan $\varepsilon\downarrow 0$, concloem $u\in C^\infty(\Omega)$.
+\end{proof}
+
+\begin{observacio}
+El fenomen és remarcable: una condició \emph{algebraica} sobre les segones derivades ($\lap u=0$) força una conclusió \emph{analítica} ($u\in C^\infty$; de fet fins i tot analítica real). És el mateix que passa en variable complexa, on la simple $\mathbb{C}$-derivabilitat implica analiticitat. Aquests resultats es coneixen com a \emph{teoremes de regularitat el·líptica}. El mateix efecte suavitzant s'observa a l'equació de difusió, però \textbf{no} a les equacions d'ones o de transport, on hi ha solucions $C^2$ que no són $C^3$.
+\end{observacio}
+
+\section{Principis del màxim}
+
+Una segona conseqüència de la propietat de la mitjana, però prou important per tenir secció pròpia, és que les funcions subharmòniques assoleixen el màxim a la frontera.
+
+\begin{teorema}[Principis del màxim feble i fort]\label{th:maxim}
+Sigui $\Omega\subset\R^n$ obert i fitat, i $u\in C^2(\Omega)\cap C^0(\overline\Omega)$ subharmònica. Aleshores:
+\begin{enumerate}[label=(\alph*),nosep]
+  \item (\emph{feble}) $\displaystyle\max_{\overline\Omega}u=\max_{\partial\Omega}u$;
+  \item (\emph{fort}) si a més $\Omega$ és connex, o bé $u$ és constant a $\overline\Omega$, o bé $u(x)<\max_{\partial\Omega}u$ per a tot $x\in\Omega$ (el màxim no s'assoleix mai a l'interior).
+\end{enumerate}
+Anàlogament, les funcions superharmòniques satisfan principis del mínim, i les harmòniques tots dos.
+\end{teorema}
+
+\begin{proof}
+Sigui $M:=\max_{\overline\Omega}u$ (existeix perquè $\overline\Omega$ és compacte i $u$ contínua) i considerem el conjunt on l'interior assoleix el màxim,
+\[
+  B:=\{x\in\Omega : u(x)=M\}.
+\]
+Aquest conjunt és \emph{tancat} dins $\Omega$, per continuïtat de $u$. Vegem que també és \emph{obert}. Sigui $x_0\in B$ i prenem $\varepsilon>0$ amb $B_\varepsilon(x_0)\subset\Omega$. La funció $v:=M-u$ és superharmònica i $v\ge 0$; per la propietat de la mitjana (cas superharmònic) aplicada a $v$,
+\[
+  0=v(x_0)\ge \langle v\rangle_{B_\varepsilon(x_0)}=\frac{1}{\abs{B_\varepsilon}}\int_{B_\varepsilon(x_0)}\underbrace{v}_{\ge 0}\ge 0,
+\]
+d'on $\int_{B_\varepsilon(x_0)}v=0$ amb $v\ge 0$ continu, per tant $v\equiv 0$ a $B_\varepsilon(x_0)$. Això vol dir $u\equiv M$ a la bola, és a dir $B_\varepsilon(x_0)\subset B$. Així $B$ és obert.
+
+Si $\Omega$ és connex, un conjunt alhora obert i tancat és $\emptyset$ o tot $\Omega$. Si $B=\Omega$, aleshores $u\equiv M$ a $\Omega$ i, per continuïtat, a $\overline\Omega$: $u$ és constant. Si $B=\emptyset$, el màxim $M$ no s'assoleix a l'interior; havent-se d'assolir en algun punt del compacte $\overline\Omega$, s'assoleix a $\partial\Omega$, i llavors $u(x)<M=\max_{\partial\Omega}u$ per a tot $x\in\Omega$. Això demostra (b). Per obtenir (a) en el cas general (no necessàriament connex), s'aplica (b) a cada component connexa de $\Omega$: en totes el màxim s'assoleix a la frontera, per tant $\max_{\overline\Omega}u=\max_{\partial\Omega}u$.
+\end{proof}
+
+\begin{observacio}
+La hipòtesi de connexió és imprescindible per a la forma \emph{forta}. Si $\Omega=B_1\cup B_2$ són dues boles disjuntes i $u\equiv 1$ a $B_1$, $u\equiv 0$ a $B_2$, aleshores $u$ és harmònica però no és ni constant ni estrictament per sota del màxim a l'interior.
+\end{observacio}
+
+El principi del màxim proporciona una segona demostració de la unicitat de Dirichlet, i de fet en millora la classe de regularitat: no cal que la solució sigui $C^2$ fins a la frontera.
+
+\begin{corollari}[Unicitat de Dirichlet via principi del màxim]
+Si el problema de Dirichlet $-\lap u=f$ a $\Omega$ (obert fitat), $u=g$ a $\partial\Omega$, admet solució $u\in C^2(\Omega)\cap C^0(\overline\Omega)$, aleshores és única en aquesta classe.
+\end{corollari}
+
+\begin{proof}
+Si $u_1,u_2$ són dues solucions, $v:=u_1-u_2\in C^2(\Omega)\cap C^0(\overline\Omega)$ resol $\lap v=0$ amb $v=0$ a $\partial\Omega$. Aplicant a $v$ el principi del màxim i el del mínim,
+\[
+  0=\min_{\partial\Omega}v\le v(x)\le \max_{\partial\Omega}v=0\qquad\forall x\in\overline\Omega,
+\]
+d'on $v\equiv 0$, és a dir $u_1=u_2$.
+\end{proof}
+
+\begin{observacio}
+Comparat amb la unicitat per energia (Proposició~\ref{prop:energia}), aquest argument és menys general pel que fa al tipus de condició de frontera (només tracta Dirichlet), però guanya en la regularitat exigida: n'hi ha prou que $u$ sigui contínua fins a la frontera, sense demanar $C^2(\overline\Omega)$.
+\end{observacio}
+
+\section{Interpretació probabilística}
+
+Hi ha una lectura sorprenent de les equacions de Laplace i Poisson en termes de camins aleatoris. Un \emph{moviment brownià} és un moviment sense memòria que no privilegia cap direcció; històricament es va observar en el moviment erràtic de partícules petites en suspensió (Brown, 1827), i té els seus fonaments teòrics en el treball d'Einstein (1905).
+
+\subsection{Probabilitat de sortida: cap a Laplace}
+
+Sigui $\Omega\subset\R^n$ fitat i $E\subset\partial\Omega$ una part de la frontera. Volem la probabilitat $u(p)$ que un camí aleatori que comença a $p\in\overline\Omega$ toqui $E$ el primer cop que arriba a $\partial\Omega$. Clarament $0\le u\le 1$, amb $u=1$ sobre $E$ i $u=0$ sobre $\partial\Omega\setminus E$.
+
+Discretitzem l'espai amb una graella de pas $h$ (posem-nos a $\R^2$ per fixar idees). Des d'un punt interior $p$, el camí salta a cadascun dels quatre veïns N, S, E, O amb probabilitat $\tfrac14$. Condicionant sobre el primer salt,
+\[
+  u(p)=\tfrac14\big[u(\mathrm{N})+u(\mathrm{S})+u(\mathrm{E})+u(\mathrm{O})\big].
+\]
+Restant $u(p)$ i escrivint $p=(x,y)$, aquesta identitat es reorganitza com
+\[
+  0=\frac{u(x+h,y)+u(x-h,y)-2u(x,y)}{h^2}+\frac{u(x,y+h)+u(x,y-h)-2u(x,y)}{h^2}.
+\]
+Cada quocient és una diferència finita centrada de segon ordre; quan $h\downarrow 0$ tendeixen a $u_{xx}$ i $u_{yy}$ respectivament. Al límit,
+\[
+  \lap u=0 \ \text{ a } \Omega,\qquad u|_{\partial\Omega}=\begin{cases}1 & \text{a }E,\\ 0 & \text{a }\partial\Omega\setminus E.\end{cases}
+\]
+L'argument és vàlid en qualsevol dimensió. Aquesta probabilitat coincideix, doncs, amb la temperatura estacionària de $\Omega$ quan mantenim la frontera a $1$ grau sobre $E$ i a $0$ graus sobre la resta.
+
+\subsection{Temps de sortida: cap a Poisson}
+
+Ara volem el temps (o cost) total esperat $v(p)$ fins que el camí, iniciat a $p$, toca $\partial\Omega$ per primera vegada; naturalment $v=0$ a $\partial\Omega$. Si cada pas de mida $h$ té un cost $\tau(h)$, condicionant sobre el primer salt,
+\[
+  v(p)=\tau(h)+\tfrac14\big[v(\mathrm{N})+v(\mathrm{S})+v(\mathrm{E})+v(\mathrm{O})\big],
+\]
+que reorganitzem com
+\[
+  0=\frac{4\tau(h)}{h^2}+\frac{v(\mathrm{E})+v(\mathrm{O})-2v(p)}{h^2}+\frac{v(\mathrm{N})+v(\mathrm{S})-2v(p)}{h^2}.
+\]
+La tria físicament correcta del cost és proporcional a $h^2$ (vegeu el comentari de sota); prenent $\tau(h)=h^2/4$ el primer terme val $1$ i, fent $h\downarrow 0$,
+\[
+  -\lap v=1 \ \text{ a } \Omega,\qquad v=0 \ \text{ a } \partial\Omega,
+\]
+que és un problema de Poisson.
+
+\begin{observacio}
+La tria $\tau(h)\propto h^2$ no és arbitrària. Experimentalment, en un moviment brownià el desplaçament quadràtic mitjà creix \emph{linealment} amb el temps; recórrer una distància $h$ requereix, doncs, un temps de l'ordre de $h^2$. És el mateix rescalament \emph{parabòlic} $(x,t)\mapsto(hx,h^2t)$ que deixa invariant l'equació de difusió: si $u_t-\lap u=0$, aleshores $v(x,t):=u(hx,h^2t)$ també la satisfà.
+\end{observacio}
+
+\subsection{Del passeig aleatori a la difusió}
+
+El mateix esquema, ara amb temps, recupera l'equació de difusió. Considerem partícules en un tub estret que a cada instant salten a esquerra o dreta amb probabilitat $\tfrac12$, en passos d'espai $h$ i de temps $\tau$. Si $u(x,t)$ és la concentració esperada,
+\[
+  u(x,t)=\tfrac12 u(x-h,t-\tau)+\tfrac12 u(x+h,t-\tau),
+\]
+i restant $u(x,t-\tau)$ i dividint per $\tau$,
+\[
+  \frac{u(x,t)-u(x,t-\tau)}{\tau}=\frac{1}{2\tau}\big[u(x-h,t-\tau)+u(x+h,t-\tau)-2u(x,t-\tau)\big].
+\]
+Prenent $\tau=h^2/(2D)$ (de nou temps $\propto$ desplaçament quadràtic, amb constant de difusió $D>0$) i fent $h,\tau\downarrow 0$, el membre esquerre tendeix a $u_t$ i el dret a $D\,u_{xx}$:
+\[
+  u_t-D\,u_{xx}=0.
+\]
+Amb concentració inicial $u(\cdot,0)=g$ i en dimensió general s'obté $u_t-D\,\lap u=0$ a $\Omega$, $u(\cdot,0)=g$. Dit d'una altra manera, \textbf{l'equació de difusió és la realització macroscòpica del moviment brownià}, i el coeficient $D$ de la llei de Fick és precisament la constant de proporcionalitat entre desplaçament quadràtic mitjà i temps.
+
+\section{Classificació de les EDPs lineals de segon ordre}
+
+Tanquem el capítol situant Laplace, difusió i ones dins d'un esquema comú. A $\R^2$, la forma general d'una EDP lineal de segon ordre amb coeficients constants per a $u=u(x,y)$ és
+\[
+  A\,u_{xx}+B\,u_{xy}+C\,u_{yy}+D\,u_x+E\,u_y+F\,u=G, \tag{$\ast$}
+\]
+amb algun dels coeficients principals $A,B,C$ no nul.
+
+\begin{definicio}
+L'equació $(\ast)$ es diu
+\begin{itemize}[nosep]
+  \item \textbf{hiperbòlica} si $B^2-4AC>0$;
+  \item \textbf{parabòlica} si $B^2-4AC=0$;
+  \item \textbf{el·líptica} si $B^2-4AC<0$.
+\end{itemize}
+Amb coeficients variables, la classificació és puntual: es mira el signe de $B^2-4AC$ en cada punt.
+\end{definicio}
+
+El nom recorda la classificació de les còniques $Ax^2+Bxy+Cy^2+\cdots=0$, on el mateix discriminant $B^2-4AC$ distingeix hipèrbola, paràbola i el·lipse. Els tres exemples model encaixen així:
+\begin{itemize}[nosep]
+  \item Ones $u_{tt}-u_{xx}=0$: $A=-1,B=0,C=1$, discriminant $4>0$, \emph{hiperbòlica}.
+  \item Difusió $u_t-u_{xx}=0$: discriminant $0$, \emph{parabòlica}.
+  \item Laplace $u_{xx}+u_{yy}=0$: discriminant $-4<0$, \emph{el·líptica}.
+\end{itemize}
+
+\begin{observacio}[Forma normal]
+Sempre existeix un canvi lineal de variables que porta la part de segon ordre a una de les formes canòniques $v_{\bar x\bar x}+\gamma\,v_{\bar y\bar y}$ amb $\gamma\in\{-1,0,1\}$: es té $\gamma=-1$ (ones) en el cas hiperbòlic, $\gamma=+1$ (Laplace) en l'el·líptic, i $\gamma=0$ (tipus difusió) en el parabòlic. La utilitat és clara: transfereix a $(\ast)$ les propietats qualitatives del model corresponent (regularitat, velocitat de propagació de la informació, comportament de les singularitats).
+\end{observacio}
+
+Il·lustrem com la classificació prediu la regularitat de les solucions.
+
+\begin{exemple}[Cas el·líptic]
+Considerem $u_{xx}-2u_{xy}+2u_{yy}=0$. Factoritzem l'operador principal completant quadrats:
+\[
+  \partial_x^2-2\partial_x\partial_y+2\partial_y^2=(\partial_x-\partial_y)^2+\partial_y^2.
+\]
+Aquesta suma de dos quadrats suggereix un canvi que la converteixi en un laplacià. Prenem $v(x,y):=u(x,\,-x+y)$; per la regla de la cadena, $\partial_x v=[(\partial_x-\partial_y)u]$ i $\partial_y v=[\partial_y u]$ avaluats al punt transformat, d'on
+\[
+  (\partial_x^2+\partial_y^2)v=\big[(\partial_x-\partial_y)^2+\partial_y^2\big]u=0.
+\]
+Per tant $v$ és harmònica, i pel Corol·lari~\ref{cor:regularitat} $v\in C^\infty$; desfent el canvi, $u\in C^\infty$ a l'obert on satisfà l'equació. El caràcter el·líptic garanteix la màxima regularitat.
+\end{exemple}
+
+\begin{exemple}[Cas hiperbòlic]
+Considerem ara $u_{xx}-3u_{xy}+2u_{yy}=0$. Completant quadrats,
+\[
+  \partial_x^2-3\partial_x\partial_y+2\partial_y^2=\big(\partial_x-\tfrac32\partial_y\big)^2-\big(\tfrac12\partial_y\big)^2,
+\]
+que és ara una \emph{diferència} de quadrats. Amb el canvi $v(x,y):=u(x,\,-\tfrac32 x+\tfrac12 y)$ resulta
+\[
+  (\partial_x^2-\partial_y^2)v=0,
+\]
+és a dir $v$ resol l'equació d'ones $v_{xx}-v_{yy}=0$. A diferència del cas el·líptic, aquí no hi ha guany de regularitat: tota funció de la forma $v(x,y)=\phi(x-y)$ amb $\phi\in C^2$ n'és solució, i si $\phi\notin C^3$ tampoc no ho serà $u$. El caràcter hiperbòlic \emph{propaga} les singularitats en lloc de suavitzar-les.
+\end{exemple}

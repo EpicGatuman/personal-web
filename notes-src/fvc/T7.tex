@@ -1,0 +1,463 @@
+\chapter{Transformacions conformes. Teorema de Riemann}
+
+Les transformacions de $\R^n$ que conserven els angles (la forma local de les figures) reben el nom de transformacions \emph{conformes}. Dos oberts es diuen conformement equivalents quan existeix una transformació conforme d'un sobre l'altre amb inversa també conforme. El fet notable, en dimensió $2$, és que aquesta noció purament geomètrica coincideix amb la holomorfia: al pla, les transformacions conformes són exactament les funcions holomorfes injectives.
+
+El punt culminant del capítol és el teorema de l'aplicació conforme de Riemann. Les condicions òbviament necessàries perquè un obert sigui conformement equivalent al disc unitat, ser diferent de tot el pla $\C$ i ser simplement connex, resulten ser també suficients. Això redueix l'estudi de les funcions holomorfes sobre qualsevol obert simplement connex propi al cas del disc unitat.
+
+\section{Transformacions conformes i holomorfia}
+
+\subsection{Angles i aplicacions lineals conformes}
+
+Recordem que, per a dos nombres complexos no nuls $z, z'$, l'angle que formen quan els interpretem com a vectors de $\R^2$ és
+\[
+  \arg(z) - \arg(z') = \arg\!\big(z\,\overline{z'}\big).
+\]
+Aquesta expressió serà la nostra manera de mesurar angles al llarg del capítol.
+
+\begin{definicio}[Aplicació lineal conforme]
+Una aplicació lineal no singular $T:\R^2\to\R^2$ es diu \emph{conforme} si conserva els angles: per a tot parell $z, z'\in\C\setminus\{0\}$,
+\[
+  \arg\!\big(T(z)\,\overline{T(z')}\big) = \arg\!\big(z\,\overline{z'}\big).
+\]
+\end{definicio}
+
+\begin{proposicio}\label{prop:linealconforme}
+Sigui $T=\begin{pmatrix} a & b\\ c & d\end{pmatrix}$ una aplicació lineal no singular. Aleshores $T$ és conforme si i només si $T$ és $\C$-lineal, és a dir, $a=d$ i $b=-c$.
+\end{proposicio}
+
+\begin{proof}
+Escrivim un punt $z=x+iy$ mitjançant $x=\tfrac{z+\bar z}{2}$ i $y=\tfrac{z-\bar z}{2i}$. Aplicant $T$,
+\[
+  T(z) = (ax+by) + i(cx+dy) = \alpha\, z + \beta\, \bar z,
+\]
+on, agrupant els coeficients de $z$ i de $\bar z$,
+\[
+  \alpha = \frac{(a+d) + i(c-b)}{2}, \qquad
+  \beta = \frac{(a-d) + i(b+c)}{2}.
+\]
+Observem que $\beta = 0$ equival exactament a $a=d$ i $b=-c$, és a dir, a la $\C$-linealitat de $T$.
+
+Ara bé, la condició de conservar els angles s'expressa dient que
+\[
+  \arg\!\big(T(z)\,\overline{T(z')}\big) - \arg\!\big(z\,\overline{z'}\big)
+  = \arg\frac{T(z)}{z} - \arg\frac{T(z')}{z'}
+\]
+s'anul·la per a tot $z, z'$; equivalentment, que la funció
+\[
+  \arg\frac{T(z)}{z} = \arg\!\left(\alpha + \beta\,\frac{\bar z}{z}\right), \qquad z\neq 0,
+\]
+és constant. Quan $z$ recorre $\C\setminus\{0\}$, el quocient $\bar z/z = e^{-2i\arg z}$ descriu tota la circumferència unitat, de manera que $\alpha + \beta\,\bar z/z$ descriu la circumferència de centre $\alpha$ i radi $\abs{\beta}$. El seu argument és constant si i només si aquesta circumferència es redueix a un punt, és a dir, si i només si $\beta=0$ (com que $T$ és no singular, $\alpha\neq 0$). Per tant $T$ és conforme si i només si $\beta=0$, o sigui $a=d$ i $b=-c$.
+\end{proof}
+
+\begin{observacio}
+En particular, la diferencial d'una funció holomorfa és, en cada punt on no s'anul·la, una aplicació lineal conforme: les equacions de Cauchy-Riemann són precisament les condicions $a=d$, $b=-c$ per a la matriu jacobiana.
+\end{observacio}
+
+\subsection{Funcions conformes}
+
+Una funció no lineal no transforma rectes en rectes, i cal estendre la noció de conservació d'angles a través de les corbes que passen per cada punt. Siguin $\gamma_1,\gamma_2$ dues corbes llises regulars a $\C$ amb $\gamma_1(t_0)=\gamma_2(t_0)=z_0$ i vectors tangents $\gamma_1'(t_0),\gamma_2'(t_0)\neq 0$. Definim \emph{l'angle que formen les dues corbes a $z_0$} com l'angle entre els seus vectors tangents,
+\[
+  \arg\!\big(\gamma_1'(t_0)\,\overline{\gamma_2'(t_0)}\big).
+\]
+
+\begin{definicio}[Funció conforme]
+Sigui $f:U\subset\C\to\C$ diferenciable amb diferencial no singular a cada punt. Diem que $f$ és \emph{conforme} si preserva els angles entre corbes: per a cada $z_0\in U$ i cada parell de corbes llises regulars $\gamma_1,\gamma_2$ que passen per $z_0$ en $t=t_0$, les corbes imatge $f\circ\gamma_1$ i $f\circ\gamma_2$ formen a $f(z_0)$ el mateix angle que $\gamma_1,\gamma_2$ a $z_0$. La diferenciabilitat de $f$ garanteix l'existència dels vectors tangents de les corbes imatge.
+\end{definicio}
+
+\begin{exemple}
+Dos avisos sobre la conservació d'angles.
+\begin{enumerate}[label=(\alph*)]
+  \item La funció
+  \[
+    f(z) = \begin{cases}
+      z, & \arg z\in\mathbb{Q},\\
+      2z, & \arg z\in\R\setminus\mathbb{Q},\\
+      0, & z=0,
+    \end{cases}
+  \]
+  conserva els angles a l'origen (multiplica cada direcció per un escalar positiu), però \emph{no} és diferenciable a $0$: la derivada direccional val $1$ al llarg de les rectes de pendent racional i $2$ al llarg de les de pendent irracional. La conservació d'angles no implica, doncs, diferenciabilitat.
+  \item La conjugació $f(z)=\bar z$ satisfà
+  \[
+    \arg\!\big(f(z)\,\overline{f(z')}\big) = \arg\!\big(\bar z\, z'\big) = -\arg\!\big(z\,\overline{z'}\big):
+  \]
+  conserva el valor absolut dels angles però n'inverteix el sentit. Per a nosaltres, doncs, \emph{no} és una transformació conforme.
+\end{enumerate}
+\end{exemple}
+
+\begin{proposicio}\label{prop:conformeholo}
+La funció $f:U\subset\C\to\C$ és conforme si i només si $f$ és holomorfa amb $f'(z)\neq 0$ per a tot $z\in U$.
+\end{proposicio}
+
+\begin{proof}
+Suposem primer $f$ holomorfa amb derivada no nul·la. Donades dues corbes $\gamma_1,\gamma_2$ per $z_0$ en $t=t_0$, la regla de la cadena dóna $(f\circ\gamma_i)'(t_0)=f'(z_0)\,\gamma_i'(t_0)$. Per tant l'angle de les imatges és
+\[
+  \arg\!\big(f'(z_0)\gamma_1'(t_0)\big) - \arg\!\big(f'(z_0)\gamma_2'(t_0)\big)
+  = \arg\gamma_1'(t_0) - \arg\gamma_2'(t_0),
+\]
+ja que el terme $\arg f'(z_0)$ apareix a les dues bandes i es cancel·la (aquí fem servir $f'(z_0)\neq 0$). L'angle es conserva i $f$ és conforme.
+
+Recíprocament, si $f$ és conforme, la seva diferencial $df(z_0)$ és una aplicació lineal no singular que conserva els angles. Per la Proposició~\ref{prop:linealconforme} ha de ser $\C$-lineal, cosa que equival a les equacions de Cauchy-Riemann, és a dir, a la holomorfia de $f$ a $z_0$. A més, la diferencial és no singular, de manera que $f'(z_0)\neq 0$.
+\end{proof}
+
+\begin{proposicio}\label{prop:inversaconforme}
+Sigui $f:U\subset\C\to\C$ holomorfa i injectiva. Aleshores la inversa $f^{-1}:f(U)\to\C$ també és una transformació conforme.
+\end{proposicio}
+
+\begin{proof}
+Pel teorema de l'aplicació oberta, $f(U)$ és obert. Com que $f$ és injectiva, la multiplicitat de $f$ a cada $z_0\in U$ és $1$; pel teorema de la multiplicitat, $f$ s'escriu localment com $f(z)=f(z_0)+h(z)$ amb $h(z_0)=0$ i $h'(z_0)=f'(z_0)\neq 0$. En particular $f'$ no s'anul·la enlloc de $U$. Pel teorema de la funció inversa, $f^{-1}$ és holomorfa a $f(U)$ i té derivada no nul·la, ja que $(f^{-1})'(f(z))=1/f'(z)$. Per la Proposició~\ref{prop:conformeholo}, $f^{-1}$ és conforme.
+\end{proof}
+
+\begin{definicio}[Equivalència conforme]
+Dos oberts $U,V\subset\C$ són \emph{conformement equivalents}, i escrivim $U\cong V$, si existeix una transformació conforme bijectiva $f:U\to V$. És una relació d'equivalència: la reflexivitat és immediata, la simetria surt de la Proposició~\ref{prop:inversaconforme} i la transitivitat de la composició de funcions conformes.
+\end{definicio}
+
+\begin{exemple}
+L'exponencial $f(z)=e^{z}$ és injectiva sobre la banda
+\[
+  U=\{\,z:\ 0<\Im(z)<2\pi\,\}
+\]
+(no ho seria en cap obert més gran, per la periodicitat $e^{z+2\pi i}=e^{z}$). La seva imatge és $V=\C\setminus[0,\infty)$: cada $z\in V$ té una única antiimatge dins $U$, donada per $\Log z$ amb la determinació $0<\arg z<2\pi$. Per tant $U\cong V$.
+\end{exemple}
+
+\begin{teorema}[Aplicació conforme de Riemann]\label{teo:riemann}
+Qualsevol obert $U\subset\C$ simplement connex i diferent de $\C$ és conformement equivalent al disc $D(0,1)$.
+\end{teorema}
+
+L'enunciat es demostra a la Secció~3. Com a conseqüència, entre els oberts simplement connexos hi ha exactament dues classes d'equivalència conforme: la de $\C$ i la de tota la resta (representada pel disc). Per estudiar funcions holomorfes en oberts simplement connexos n'hi ha prou, doncs, amb entendre les funcions enteres i les funcions holomorfes al disc unitat.
+
+\section{Índex i homologia}
+
+\subsection{L'índex d'una corba}
+
+El punt de partida és la fórmula de Cauchy per a la circumferència: per a $z\notin C(z_0,r)$,
+\[
+  \frac{1}{2\pi i}\int_{C(z_0,r)}\frac{\dd w}{w-z}
+  = \begin{cases} 1, & z\in D(z_0,r),\\[2pt] 0, & z\notin \overline{D(z_0,r)}.\end{cases}
+\]
+Més en general, per a la corba $\gamma(t)=e^{imt}$, $t\in[0,2\pi]$, amb $m\in\N$,
+\[
+  \frac{1}{2\pi i}\int_{\gamma}\frac{\dd z}{z}
+  = \frac{1}{2\pi i}\int_0^{2\pi}\frac{i m\, e^{imt}}{e^{imt}}\dd t = m,
+\]
+que és el nombre de voltes que dóna $\gamma$ al voltant de l'origen. Aquest nombre és \emph{l'índex} de $\gamma$ respecte de $z=0$.
+
+\begin{definicio}[Cadena]
+Si $\gamma_1,\dots,\gamma_k:[0,1]\to\C$ són contorns i $m_1,\dots,m_k\in\Z$ enters (no necessàriament positius), la suma formal
+\[
+  \gamma = m_1\gamma_1 + \cdots + m_k\gamma_k
+\]
+s'anomena \emph{cadena}, i la seva integral es defineix per
+\[
+  \int_\gamma f = \sum_{i=1}^k m_i \int_{\gamma_i} f.
+\]
+La cadena $\gamma$ és \emph{tancada} si cadascun dels contorns $\gamma_i$ és tancat.
+\end{definicio}
+
+\begin{definicio}[Índex d'una cadena tancada]
+Per a una cadena tancada $\gamma$ i un punt $z_0$ que no pertany a la imatge de cap $\gamma_i$,
+\[
+  \Ind(\gamma, z_0) = \frac{1}{2\pi i}\int_\gamma \frac{\dd z}{z-z_0}.
+\]
+\end{definicio}
+
+\begin{proposicio}\label{prop:indexenter}
+Sigui $\gamma$ una cadena tancada i $z_0$ un punt fora de la seva imatge. Aleshores $\Ind(\gamma,z_0)\in\Z$.
+\end{proposicio}
+
+\begin{proof}
+Suposem primer que $\gamma:[0,1]\to\C$ és una corba llisa. Considerem
+\[
+  g(t) = \int_0^t \frac{\gamma'(u)}{\gamma(u)-z_0}\dd u,
+\]
+derivable a $[0,1]$ (amb derivades laterals als extrems), amb $g(0)=0$, amb $g(1)=2\pi i\,\Ind(\gamma,z_0)$ i amb $g'(t)=\dfrac{\gamma'(t)}{\gamma(t)-z_0}$ per a $t\in(0,1)$. Definim
+\[
+  h(t) = e^{-g(t)}\big(\gamma(t)-z_0\big).
+\]
+Aleshores
+\[
+  h'(t) = e^{-g(t)}\Big(-g'(t)\big(\gamma(t)-z_0\big) + \gamma'(t)\Big) = 0,
+\]
+de manera que $h$ és constant. Com que $\gamma$ és tancada, $\gamma(1)=\gamma(0)$, i per tant
+\[
+  \gamma(0)-z_0 = h(0) = h(1) = e^{-g(1)}\big(\gamma(0)-z_0\big).
+\]
+Com que $\gamma(0)\neq z_0$, resulta $e^{-g(1)}=1$, és a dir $g(1)=2\pi i\,\Ind(\gamma,z_0)=2k\pi i$ per a algun $k\in\Z$. Així $\Ind(\gamma,z_0)=k\in\Z$. L'argument s'estén als contorns tancats (on $g$ és contínua i derivable llevat d'un conjunt finit de punts) i, per la definició d'integral sobre una cadena, a qualsevol cadena tancada.
+\end{proof}
+
+\begin{observacio}
+L'índex compta literalment el nombre de voltes de la corba al voltant de $z_0$. La part real de $g(1)$ és $\log\abs{\gamma(1)-z_0}-\log\abs{\gamma(0)-z_0}=0$, mentre que la part imaginària recull l'increment total d'argument de $\gamma(t)-z_0$, necessàriament un múltiple enter de $2\pi$.
+\end{observacio}
+
+\begin{proposicio}\label{prop:indexcomponents}
+Sigui $\gamma$ una cadena tancada. La funció $z\mapsto\Ind(\gamma,z)$, definida a $\C\setminus\operatorname{Im}(\gamma)$, pren un valor constant a cada component connexa, i aquest valor és $0$ a la component no fitada.
+\end{proposicio}
+
+\begin{proof}
+Per la segona numerabilitat de $\C$, l'obert $\C\setminus\operatorname{Im}(\gamma)$ té a tot estirar una quantitat numerable de components, i com que $\operatorname{Im}(\gamma)$ és compacte, en té una única de no fitada (la que conté el connex $\{\abs{z}>R\}$ per a $R$ prou gran). Vegem primer que $\Ind(\gamma,\cdot)$ és contínua. Fixat $z$, sigui $d=d(z,\operatorname{Im}\gamma)>0$ i prenem $\varepsilon<d/2$; per a $z'\in D(z,\varepsilon)$,
+\[
+  \abs{\Ind(\gamma,z)-\Ind(\gamma,z')}
+  = \frac{1}{2\pi}\left|\int_\gamma\!\left(\frac{1}{w-z}-\frac{1}{w-z'}\right)\dd w\right|
+  \le \frac{\ell(\gamma)\,\abs{z-z'}}{2\pi\,(d^2/2)},
+\]
+perquè $\abs{w-z}\ge d$ i $\abs{w-z'}\ge d/2$ sobre la imatge de $\gamma$. Així $\Ind(\gamma,z')\to\Ind(\gamma,z)$ quan $z'\to z$. Com que la funció és contínua i pren valors enters (Proposició~\ref{prop:indexenter}), ha de ser constant a cada component connexa.
+
+A la component no fitada, prenem $R$ gran amb $\operatorname{Im}(\gamma)\subset D(0,r)$ i $\abs{z}=R>r$. Aleshores $\abs{w-z}\ge R-r$ sobre $\gamma$, d'on
+\[
+  \abs{\Ind(\gamma,z)}\le \frac{\ell(\gamma)}{2\pi\,(R-r)}\xrightarrow[R\to\infty]{} 0.
+\]
+Com que l'índex és constant a la component (que és connexa i no fitada) i el límit és $0$, aquest valor és $0$.
+\end{proof}
+
+\subsection{Homologia i simple connexió}
+
+\begin{definicio}[Homologia; obert simplement connex]
+Sigui $U\subset\C$ obert i $\gamma$ una cadena tancada continguda a $U$.
+\begin{itemize}
+  \item $\gamma$ és \emph{homòloga a zero} a $U$, i escrivim $\gamma\sim 0$, si $\Ind(\gamma,z)=0$ per a tot $z\in\C\setminus U$.
+  \item Dues cadenes tancades $\gamma_1,\gamma_2$ són \emph{homòlogues} si $\gamma_1-\gamma_2\sim 0$.
+  \item $U$ és \emph{simplement connex} si tota cadena tancada continguda a $U$ és homòloga a zero.
+\end{itemize}
+\end{definicio}
+
+\begin{exemple}
+Alguns casos.
+\begin{enumerate}[label=(\alph*)]
+  \item $\C$ és simplement connex: la condició $\Ind(\gamma,z)=0$ per a $z\in\C\setminus\C=\varnothing$ es compleix buidament.
+  \item Un disc $D(z_0,r)$ és simplement connex: cap cadena tancada continguda al disc no pot envoltar cap punt del seu complement.
+  \item El disc perforat $D(z_0,r)\setminus\{z_0\}$ \emph{no} és simplement connex: una circumferència al voltant de $z_0$ té índex $1$ respecte de $z_0$, que és un punt del complement.
+\end{enumerate}
+\end{exemple}
+
+\begin{teorema}[Fórmula integral de Cauchy, versió homològica]\label{teo:cauchyhom}
+Sigui $f:U\subset\C\to\C$ holomorfa amb $U$ obert simplement connex, i sigui $\gamma$ una cadena tancada a $U$. Per a cada $z_0\in U$ fora de la imatge de $\gamma$,
+\[
+  \Ind(\gamma,z_0)\,f(z_0) = \frac{1}{2\pi i}\int_\gamma \frac{f(z)}{z-z_0}\dd z.
+\]
+\end{teorema}
+
+\begin{proof}
+Definim
+\[
+  \varphi(z) = \begin{cases}\dfrac{f(z)-f(z_0)}{z-z_0}, & z\neq z_0,\\[6pt] f'(z_0), & z=z_0.\end{cases}
+\]
+La funció $\varphi$ té una singularitat evitable a $z_0$, de manera que és holomorfa a tot $U$. Com que $U$ és simplement connex, el teorema de Cauchy dóna $\int_\gamma\varphi = 0$. Per tant
+\[
+  \int_\gamma \frac{f(z)}{z-z_0}\dd z
+  = \int_\gamma \frac{f(z_0)}{z-z_0}\dd z
+  = f(z_0)\int_\gamma\frac{\dd z}{z-z_0}
+  = f(z_0)\,2\pi i\,\Ind(\gamma,z_0),
+\]
+que és el que es volia.
+\end{proof}
+
+\begin{proposicio}\label{prop:logarrel}
+Un obert $U\subset\C$ és simplement connex si i només si tota funció $f$ holomorfa a $U$ que no s'anul·la en cap punt de $U$ admet un logaritme holomorf, és a dir, existeix $g$ holomorfa a $U$ amb $e^{g}=f$. En aquest cas, tota $f$ d'aquest tipus admet també una arrel quadrada holomorfa: existeix $g_1$ amb $g_1^{2}=f$.
+\end{proposicio}
+
+\begin{proof}
+($\Rightarrow$) Suposem $U$ simplement connex i sigui $f$ holomorfa sense zeros. Aleshores $f'/f$ és holomorfa a $U$, i pel teorema de Cauchy la seva integral sobre qualsevol contorn tancat de $U$ s'anul·la; per tant $f'/f$ té una primitiva $g_1$ a $U$. Calculem
+\[
+  \big(f\,e^{-g_1}\big)' = f'e^{-g_1} - g_1'\,f\,e^{-g_1} = e^{-g_1}\big(f' - \tfrac{f'}{f}f\big) = 0,
+\]
+de manera que $f\,e^{-g_1}=C$ és una constant no nul·la. Triant $c\in\C$ amb $e^{c}=C$ i posant $g=g_1+c$, obtenim $f=C\,e^{g_1}=e^{c}e^{g_1}=e^{g}$. Per a l'arrel quadrada, un cop tenim $e^{g}=f$, la funció $g_1:=e^{g/2}$ és holomorfa i satisfà $g_1^{2}=e^{g}=f$.
+
+($\Leftarrow$) Suposem que tota funció holomorfa sense zeros té logaritme; vegem que $U$ és simplement connex. Si $U=\C$ ja ho és. Si $U\neq\C$, prenem $z_0\in\C\setminus U$. La funció $f(z)=z-z_0$ és holomorfa i no s'anul·la a $U$, de manera que existeix $g$ holomorfa amb $e^{g}=z-z_0$; derivant, $g'(z)\,e^{g}=1$, és a dir $g'(z)=1/(z-z_0)$. Aleshores, per a qualsevol contorn tancat $\gamma$ a $U$,
+\[
+  \Ind(\gamma,z_0) = \frac{1}{2\pi i}\int_\gamma\frac{\dd z}{z-z_0}
+  = \frac{1}{2\pi i}\int_\gamma g'(z)\dd z = 0,
+\]
+perquè $g'$ té primitiva $g$ a $U$. Com que això val per a tot $z_0\in\C\setminus U$ i tota cadena tancada, $U$ és simplement connex.
+\end{proof}
+
+\section{Teorema de l'aplicació conforme de Riemann}
+
+L'estratègia de la demostració consta de tres observacions preliminars, seguides d'un argument variacional que maximitza el mòdul de la derivada en un punt.
+
+\subsection{Observacions preliminars}
+
+\begin{proposicio}\label{prop:cnodisc}
+$\C\not\cong D(0,1)$.
+\end{proposicio}
+
+\begin{proof}
+Qualsevol funció holomorfa $f:\C\to D(0,1)$ és entera i fitada (per $1$). Pel teorema de Liouville, $f$ és constant i, en particular, no pot ser bijectiva. Per tant no hi ha cap equivalència conforme entre $\C$ i el disc.
+\end{proof}
+
+\begin{proposicio}\label{prop:equivsc}
+Si $D(0,1)\cong U$, aleshores $U$ és simplement connex.
+\end{proposicio}
+
+\begin{proof}
+Sigui $f:D(0,1)\to U$ una transformació conforme bijectiva. Per la Proposició~\ref{prop:cnodisc}, $U\neq\C$. Sigui $z_0\in\C\setminus U$ i $\gamma$ un contorn tancat amb imatge dins $U$. Fent el canvi de variable $z=f(w)$ (amb $w$ recorrent $f^{-1}\circ\gamma$),
+\[
+  \Ind(\gamma,z_0) = \frac{1}{2\pi i}\int_\gamma\frac{\dd z}{z-z_0}
+  = \frac{1}{2\pi i}\int_{f^{-1}\circ\gamma}\frac{f'(w)}{f(w)-z_0}\dd w.
+\]
+L'integrand és holomorf a $D(0,1)$, ja que el denominador $f(w)-z_0$ no s'anul·la (perquè $f(w)\in U$ i $z_0\notin U$). Com que $D(0,1)$ és simplement connex, aquesta integral val zero. Així $\Ind(\gamma,z_0)=0$ per a tot $z_0\notin U$, i $U$ és simplement connex.
+\end{proof}
+
+\begin{proposicio}\label{prop:immersio}
+Sigui $U\neq\C$ un obert simplement connex. Aleshores existeix una funció holomorfa injectiva $f:U\to D(0,1)$.
+\end{proposicio}
+
+\begin{proof}
+Sigui $z_0\in\C\setminus U$. La funció $f_1(z)=z-z_0$ no s'anul·la a $U$; com que $U$ és simplement connex, per la Proposició~\ref{prop:logarrel} existeix $g$ holomorfa amb $g^{2}=f_1$. Com que $f_1$ és injectiva, també ho és $g$: si $g(z)=g(z')$ aleshores $f_1(z)=g(z)^2=g(z')^2=f_1(z')$, d'on $z=z'$. Pel teorema de l'aplicació oberta, $V=g(U)$ és obert.
+
+Observem que si $w\in V$ aleshores $-w\notin V$: si fos $g(z)=w$ i $g(z')=-w$, tindríem $f_1(z)=w^2=(-w)^2=f_1(z')$ i, per injectivitat, $z=z'$, d'on $w=-w=0$; però $0\notin V$ perquè $g^2=f_1\neq 0$. Prenem $w_0\in V$ i un disc tancat $\overline{D(w_0,r)}\subset V$. Del que acabem de veure, $D(-w_0,r)\subset\C\setminus V$, ja que si $-w\in V$ amb $\abs{w-w_0}<r$, com que $w\in D(w_0,r)\subset V$ tindríem $w$ i $-w$ tots dos a $V$, contra la propietat $w\in V\Rightarrow -w\notin V$. En conseqüència $\abs{g(z)+w_0}\ge r$ per a tot $z\in U$, i la funció
+\[
+  f(z) = \frac{r}{g(z)+w_0}
+\]
+està ben definida, és holomorfa i satisfà $\abs{f(z)}\le 1$. Com que $g$ és injectiva i $t\mapsto r/(t+w_0)$ és injectiva, $f$ és injectiva. Finalment, com que $f$ és oberta, $f(U)$ és obert i per tant $f(U)\subset D(0,1)$.
+\end{proof}
+
+Gràcies a aquesta immersió, n'hi ha prou de demostrar el teorema de Riemann per a un obert simplement connex $U\subset D(0,1)$ amb $0\in U$: qualsevol simplement connex propi és conformement equivalent a un d'aquesta forma.
+
+\subsection{Automorfismes del disc}
+
+\begin{definicio}[Automorfisme]
+Una transformació conforme d'un obert $U$ en si mateix s'anomena \emph{automorfisme} de $U$. Per exemple, les rotacions $f(z)=\lambda z$ amb $\abs{\lambda}=1$ són automorfismes de $D(0,1)$.
+\end{definicio}
+
+\begin{proposicio}[Factors de Blaschke]\label{prop:blaschke}
+Per a cada $a\in D(0,1)$, la transformació
+\[
+  T_a(z) = \frac{a-z}{1-\bar a\, z}
+\]
+és un automorfisme de $D(0,1)$ que intercanvia $0$ i $a$.
+\end{proposicio}
+
+\begin{proof}
+Com que $\abs{\bar a\, z}<1$ per a $z\in D(0,1)$, el denominador no s'anul·la i $T_a$ és holomorfa al disc. Per veure que envia el disc dins del disc, comparem mòduls:
+\begin{align*}
+  \abs{1-\bar a z}^2 - \abs{a-z}^2
+  &= (1-\bar a z)(1-a\bar z) - (a-z)(\bar a-\bar z)\\
+  &= 1 + \abs{a}^2\abs{z}^2 - \big(\abs{a}^2+\abs{z}^2\big)
+   = \big(1-\abs{a}^2\big)\big(1-\abs{z}^2\big) > 0
+\end{align*}
+per a $\abs{a}<1$ i $\abs{z}<1$. Per tant $\abs{T_a(z)}<1$. A més, un càlcul directe mostra que $T_a\circ T_a(z)=z$, de manera que $T_a$ és la seva pròpia inversa i, en particular, és bijectiva de $D(0,1)$ en si mateix. Finalment $T_a(0)=a$ i $T_a(a)=0$. Aquestes transformacions són els \emph{factors de Blaschke}, un cas particular de les transformacions de Möbius.
+\end{proof}
+
+\begin{lema}[Schwarz]\label{lema:schwarz}
+Sigui $f:D(0,1)\to D(0,1)$ holomorfa amb $f(0)=0$. Aleshores $\abs{f(z)}\le\abs{z}$ per a tot $z\in D(0,1)$ i $\abs{f'(0)}\le 1$. Si per a algun $z\neq 0$ es té $\abs{f(z)}=\abs{z}$, o bé $\abs{f'(0)}=1$, aleshores $f$ és una rotació: $f(z)=\lambda z$ amb $\abs{\lambda}=1$.
+\end{lema}
+
+\begin{proof}
+Si $f\equiv 0$ l'enunciat és trivial; suposem $f\not\equiv 0$. Com que $f(0)=0$, la funció $g(z)=f(z)/z$ té una singularitat evitable a l'origen i és, doncs, holomorfa a $D(0,1)$ (amb $g(0)=f'(0)$). Sobre la circumferència $C(0,r)$ amb $0<r<1$ tenim $\abs{f(z)}<1$, de manera que $\abs{g(z)}<1/r$ allà. Pel principi del mòdul màxim, $\abs{g(z)}<1/r$ a tot $D(0,r)$. Fent $r\to 1$ obtenim $\abs{g(z)}\le 1$ a $D(0,1)$, és a dir $\abs{f(z)}\le\abs{z}$; en $z=0$ això dóna $\abs{f'(0)}=\abs{g(0)}\le 1$.
+
+Si $\abs{f(z)}=\abs{z}$ en algun punt interior $z\neq 0$, o bé $\abs{f'(0)}=1$, aleshores $\abs{g}$ assoleix el valor màxim $1$ en un punt interior. Pel principi del mòdul màxim, $g$ és constant de mòdul $1$, diguem $g\equiv\lambda$ amb $\abs{\lambda}=1$, i per tant $f(z)=\lambda z$.
+\end{proof}
+
+\begin{proposicio}[Estructura dels automorfismes del disc]\label{prop:autodisc}
+Sigui $f$ un automorfisme de $D(0,1)$. Aleshores $f(z)=\lambda\, T_a(z)$, on $a=f^{-1}(0)$ i $\abs{\lambda}=1$.
+\end{proposicio}
+
+\begin{proof}
+Considerem primer el cas $f(0)=0$. Pel Lema de Schwarz, $\abs{f'(0)}\le 1$. Ara bé, $f^{-1}$ també és un automorfisme del disc que fixa $0$, de manera que igualment $\abs{(f^{-1})'(0)}\le 1$. Com que $(f^{-1})'(0)=1/f'(0)$, aquestes dues desigualtats forcen $\abs{f'(0)}=1$. Pel cas d'igualtat del Lema de Schwarz, $f$ és una rotació.
+
+En el cas general, sigui $a=f^{-1}(0)$, de manera que $f(a)=0$. Com que $T_a$ intercanvia $0$ i $a$, la composició $f_1=f\circ T_a$ és un automorfisme del disc amb $f_1(0)=f(T_a(0))=f(a)=0$. Pel cas anterior, $f_1(z)=\lambda z$ amb $\abs{\lambda}=1$. Compondre per la dreta amb $T_a$ (que és involutiva) dóna
+\[
+  f(z) = f_1\big(T_a(z)\big) = \lambda\, T_a(z),
+\]
+tal com es volia.
+\end{proof}
+
+\subsection{L'argument variacional}
+
+Sigui $U\subset D(0,1)$ un obert simplement connex amb $0\in U$. Considerem el conjunt
+\[
+  I = \{\, f:U\to D(0,1)\ \text{holomorfa i injectiva}\,\}.
+\]
+La inclusió (la identitat restringida a $U$) pertany a $I$, de manera que $I\neq\varnothing$. Volem demostrar que hi ha algun $f\in I$ exhaustiu, ja que aleshores $f$ serà una equivalència conforme de $U$ sobre $D(0,1)$.
+
+\begin{proposicio}\label{prop:variacional}
+Sigui $f\in I$ i $a\in U$. Si $f$ no és exhaustiva, aleshores existeix $g\in I$ amb $\abs{f'(a)}<\abs{g'(a)}$.
+\end{proposicio}
+
+\begin{proof}
+Sigui $b\in D(0,1)\setminus f(U)$. Aplicant l'automorfisme $T_b$ (que envia $b$ a $0$), la funció $T_b\circ f\in I$ no s'anul·la en cap punt de $U$; per la Proposició~\ref{prop:logarrel} existeix $h$ holomorfa amb $h^{2}=T_b\circ f$. Com que $h^2$ és injectiva, $h$ també ho és, i $\abs{h}<1$, de manera que $h\in I$. Sigui ara
+\[
+  g = T_{h(a)}\circ h \in I,
+\]
+que envia $a$ a $0$. Denotem $\varphi(z)=z^2$. Component les igualtats anteriors i fent servir que $T_b$ i $T_{h(a)}$ són involutives,
+\[
+  f = T_b\circ h^{2} = T_b\circ\varphi\circ h = T_b\circ\varphi\circ T_{h(a)}\circ g.
+\]
+Posem $\psi = T_b\circ\varphi\circ T_{h(a)}$, de manera que $f=\psi\circ g$. Derivant a $a$ i usant que $g(a)=0$,
+\[
+  \abs{f'(a)} = \abs{\psi'(0)}\,\abs{g'(a)}.
+\]
+Només cal veure que $\abs{\psi'(0)}<1$. Observem que $\psi:D(0,1)\to D(0,1)$ és holomorfa (composició d'automorfismes amb $\varphi$) i que $\psi(0)=T_b(h(a)^2)=f(a)$, i $\psi$ no és injectiva perquè $\varphi(z)=z^2$ no ho és.
+
+Si $\psi(0)=0$, el Lema de Schwarz dóna $\abs{\psi'(0)}\le 1$, i com que $\psi$ no és una rotació (no és ni tan sols injectiva), la desigualtat és estricta: $\abs{\psi'(0)}<1$. Si $c=\psi(0)\neq 0$, considerem $T_c\circ\psi$, que fixa $0$ i tampoc no és injectiva; pel Lema de Schwarz amb desigualtat estricta,
+\[
+  \abs{(T_c\circ\psi)'(0)} = \abs{T_c'(c)}\,\abs{\psi'(0)} < 1,
+\]
+i com que $\abs{T_c'(c)}^{-1}=1-\abs{c}^2$, resulta $\abs{\psi'(0)} < 1-\abs{c}^2 < 1$. En tots dos casos $\abs{\psi'(0)}<1$, d'on $\abs{f'(a)}<\abs{g'(a)}$.
+\end{proof}
+
+\subsection{Montel i Hurwitz}
+
+\begin{teorema}[Montel]\label{teo:montel}
+Sigui $\mathcal{F}$ una família de funcions holomorfes en un obert $U\subset\C$ uniformement fitada sobre compactes: per a cada compacte $K\subset U$ existeix $M_K$ amb $\abs{f(z)}\le M_K$ per a tota $f\in\mathcal{F}$ i tot $z\in K$. Aleshores tota successió de funcions de $\mathcal{F}$ té una parcial uniformement convergent sobre compactes.
+\end{teorema}
+
+\begin{proof}
+\emph{Equicontinuïtat.} Fixem $z_0\in U$ i prenem $\overline{D(z_0,r)}\subset U$, sobre el qual $\abs{f}\le M$ per a tota $f\in\mathcal{F}$. Per a $z\in D(z_0,r/2)$, la desigualtat de Cauchy sobre $C(z,r/2)\subset D(z_0,r)$ dóna $\abs{f'(z)}\le 2M/r$. Integrant $f'$ al llarg del segment $\gamma_z$ que va de $z_0$ a $z$,
+\[
+  \abs{f(z)-f(z_0)} = \left|\int_{\gamma_z} f'\,\right| \le \frac{2M}{r}\,\abs{z-z_0}.
+\]
+Aquesta fita és uniforme en $f$, de manera que $\mathcal{F}$ és equicontínua a $D(z_0,r/2)$.
+
+\emph{Extracció diagonal.} Sigui $(f_n)$ una successió a $\mathcal{F}$ i $K_1\subset K_2\subset\cdots$ una successió creixent de compactes amb $\bigcup_n K_n=U$. Per la versió complexa del teorema d'Arzelà-Ascoli (una successió uniformement fitada i equicontínua sobre un compacte té una parcial uniformement convergent), extraiem de $(f_n)$ una parcial que convergeix uniformement sobre $K_1$; d'aquesta, una parcial que convergeix sobre $K_2$ (i encara sobre $K_1$); i així successivament. La successió diagonal convergeix uniformement sobre cada $K_n$. Com que tot compacte $K\subset U$ està contingut en algun $K_n$, la diagonal convergeix uniformement sobre compactes.
+\end{proof}
+
+\begin{teorema}[Hurwitz]\label{teo:hurwitz}
+Sigui $(f_n)$ una successió de funcions holomorfes en un obert $U$ que convergeix uniformement sobre compactes cap a $f$. Si $z_0\in U$ és un zero d'ordre $m$ de $f$ amb $0<m<\infty$, aleshores existeix $r>0$ tal que, per a tot $0<r'<r$ i tot $n$ prou gran, $f_n$ té exactament $m$ zeros a $D(z_0,r')$.
+\end{teorema}
+
+\begin{proof}
+El límit uniforme sobre compactes d'holomorfes és holomorf. Com que $m<\infty$, $f$ no és idènticament nul·la a cap entorn de $z_0$ (pel principi de prolongació analítica, això obligaria $f\equiv 0$ i $m=\infty$); per tant $z_0$ és un zero aïllat i existeix $r>0$ tal que $f$ no s'anul·la a $\overline{D(z_0,r)}$ llevat de $z_0$. Fixem $0<r'<r$. Sobre la circumferència $C(z_0,r')$, $\abs{f}$ té un mínim positiu, de manera que per a $n$ prou gran $f_n$ tampoc no s'anul·la sobre $C(z_0,r')$ i $f_n'/f_n\to f'/f$ uniformement allà. Pel teorema de l'argument,
+\[
+  m = \frac{1}{2\pi i}\int_{C(z_0,r')}\frac{f'}{f}
+    = \lim_{n\to\infty}\frac{1}{2\pi i}\int_{C(z_0,r')}\frac{f_n'}{f_n}
+    = \lim_{n\to\infty} m_n,
+\]
+on $m_n$ és el nombre de zeros de $f_n$ a $D(z_0,r')$. Com que $m_n\in\Z$ i convergeix a $m$, ha de ser $m_n=m$ per a tot $n$ prou gran.
+\end{proof}
+
+\begin{corollari}\label{cor:limitinjectives}
+En les condicions del teorema de Hurwitz, si totes les $f_n$ són injectives, aleshores $f$ és injectiva o constant.
+\end{corollari}
+
+\begin{proof}
+Suposem $f$ no constant i no injectiva: hi ha $z_1\neq z_2$ amb $f(z_1)=f(z_2)$; sigui $d=\abs{z_1-z_2}>0$. Considerem $g_n(z)=f_n(z)-f_n(z_1)$, que són injectives i, per tant, només s'anul·len a $z_1$. Convergeixen uniformement sobre compactes cap a $g(z)=f(z)-f(z_1)$, que no és constant i s'anul·la a $z_2$. Pel teorema de Hurwitz aplicat a $g$ al voltant de $z_2$, per a $n$ prou gran $g_n$ s'anul·la en algun punt de $D(z_2,d/2)$, que no conté $z_1$. Això contradiu que $g_n$ només s'anul·la a $z_1$. Per tant $f$ és injectiva o constant.
+\end{proof}
+
+\subsection{Demostració del teorema de Riemann}
+
+\begin{proof}[Demostració del Teorema~\ref{teo:riemann}]
+Sigui $U$ un obert simplement connex amb $U\neq\C$. Per la Proposició~\ref{prop:immersio} i les observacions posteriors, podem suposar $U\subset D(0,1)$ amb $0\in U$. Sigui $I$ el conjunt de funcions holomorfes injectives de $U$ en $D(0,1)$, no buit, i posem
+\[
+  \nu = \sup_{f\in I}\abs{f'(0)}.
+\]
+Com que la inclusió pertany a $I$, tenim $\nu>0$. Prenem una successió $(f_n)$ a $I$ amb $\abs{f_n'(0)}\to\nu$. Cada $\abs{f_n}<1$, de manera que la família és uniformement fitada sobre compactes; pel teorema de Montel (Teorema~\ref{teo:montel}) hi ha una parcial, que continuem anomenant $(f_n)$, que convergeix uniformement sobre compactes cap a una funció holomorfa $f$. Per convergència uniforme de les derivades, $\abs{f'(0)}=\nu>0$, de manera que $f$ no és constant. Pel Corol·lari~\ref{cor:limitinjectives}, $f$ és injectiva. A més $\abs{f}\le 1$, i pel principi del mòdul màxim la desigualtat és estricta a l'interior, així que $f\in I$ i el suprem $\nu$ s'assoleix.
+
+Finalment, si $f$ no fos exhaustiva, la Proposició~\ref{prop:variacional} (amb $a=0$) produiria un $g\in I$ amb $\abs{g'(0)}>\abs{f'(0)}=\nu$, contra la definició de $\nu$. Per tant $f$ és exhaustiva, i és una transformació conforme bijectiva de $U$ sobre $D(0,1)$. Així $U\cong D(0,1)$.
+\end{proof}
+
+\begin{teorema}[Versió normalitzada; unicitat]\label{teo:riemannnorm}
+Sigui $U\neq\C$ un obert simplement connex i $a\in U$. Aleshores existeix una única transformació conforme $f:U\to D(0,1)$ amb $f(a)=0$ i $f'(a)$ real positiu.
+\end{teorema}
+
+\begin{proof}
+\emph{Existència.} Pel Teorema~\ref{teo:riemann} hi ha una transformació conforme $h:U\to D(0,1)$. Component amb el factor de Blaschke $T_{h(a)}$ podem suposar $h(a)=0$; com que $h$ és injectiva, $h'(a)\neq 0$. Sigui $\lambda=\overline{h'(a)}/\abs{h'(a)}$, de mòdul $1$. La funció $f=\lambda\, h$ és una transformació conforme de $U$ en $D(0,1)$ amb $f(a)=0$ i
+\[
+  f'(a)=\lambda\, h'(a) = \frac{\overline{h'(a)}\,h'(a)}{\abs{h'(a)}} = \abs{h'(a)} \in\R^{+}.
+\]
+
+\emph{Unicitat.} Si $f$ i $g$ compleixen les dues condicions, aleshores $\Phi=f\circ g^{-1}$ és un automorfisme de $D(0,1)$ amb $\Phi(0)=0$. Per la Proposició~\ref{prop:autodisc}, $\Phi$ és una rotació, $\Phi(z)=\lambda z$ amb $\abs{\lambda}=1$. Derivant a $0$ i usant la regla de la cadena,
+\[
+  \lambda = \Phi'(0) = \frac{f'(a)}{g'(a)},
+\]
+quocient de dos nombres reals positius, de manera que $\lambda>0$; com que $\abs{\lambda}=1$, ha de ser $\lambda=1$. Per tant $\Phi=\mathrm{id}$ i $f=g$.
+\end{proof}

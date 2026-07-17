@@ -1,0 +1,754 @@
+\chapter{Curvatura de superfícies}
+
+En el tema anterior hem estudiat la geometria \emph{intrínseca} d'una
+superfície regular $S\subseteq\R^3$: aquella que un habitant de la superfície
+podria mesurar sense sortir-ne, i que queda codificada en la primera forma
+fonamental. Ara ens ocupem de la geometria \emph{extrínseca}, la manera com
+$S$ es corba dins de l'espai ambient. La peça central serà l'aplicació de
+Gauss $N\colon S\to S^2$ i la seva diferencial, l'endomorfisme de Weingarten,
+del qual naixeran la segona forma fonamental, les curvatures principals i,
+finalment, la curvatura de Gauss $K$. El resultat culminant del tema, el
+\emph{Theorema Egregium}, mostrarà que aquesta $K$, definida en aparença de
+manera extrínseca, és de fet un invariant intrínsec: depèn només de la primera
+forma fonamental.
+
+Al llarg del capítol $\varphi\colon U\to S$ denota una parametrització regular
+d'una superfície orientada $S\subseteq\R^3$, amb $U\subseteq\R^2$ obert i
+coordenades $(u,v)$ (que sovint escriurem també $(u_1,u_2)$). Els vectors
+$\varphi_u,\varphi_v$ formen una base de l'espai tangent $T_pS$ a cada punt
+$p=\varphi(q)$, i escrivim $\varphi_{ij}=\partial^2\varphi/\partial u_i\partial u_j$
+per a les derivades segones.
+
+\section{La primera forma fonamental}
+
+Recordem breument la primera forma fonamental, que és el punt de partida de
+tot el que segueix.
+
+\begin{definicio}[Primera forma fonamental]
+La \emph{primera forma fonamental} de $S$ en $p$ és la restricció del producte
+escalar de $\R^3$ a l'espai tangent,
+\[
+  \Iff_p(v,w)=\inner{v}{w},\qquad v,w\in T_pS.
+\]
+En la base $\{\varphi_u,\varphi_v\}$ té per matriu la matriu de Gram
+\[
+  P=\begin{pmatrix}E&F\\F&G\end{pmatrix}
+   =\begin{pmatrix}\inner{\varphi_u}{\varphi_u}&\inner{\varphi_u}{\varphi_v}\\[2pt]
+                   \inner{\varphi_v}{\varphi_u}&\inner{\varphi_v}{\varphi_v}\end{pmatrix},
+  \qquad
+  \Iff=E\dd u^2+2F\dd u\dd v+G\dd v^2.
+\]
+\end{definicio}
+
+Com que $\Iff_p$ és definida positiva, $\det P=EG-F^2>0$. La identitat de
+Lagrange dóna $\norm{\varphi_u\wedge\varphi_v}^2=EG-F^2$, de manera que
+l'element d'àrea és $\sqrt{EG-F^2}\,\dd u\dd v$ i la longitud d'una corba
+$\gamma(t)=\varphi(u(t),v(t))$ val
+\[
+  \operatorname{long}(\gamma)=\int_a^b\sqrt{E\,u'^2+2F\,u'v'+G\,v'^2}\,\dd t.
+\]
+Escriurem indistintament $g_{ij}=\inner{\varphi_i}{\varphi_j}$ per als
+coeficients de $P$ i $(g^{ij})=P^{-1}$ per als de la matriu inversa.
+
+\section{L'aplicació de Gauss i l'endomorfisme de Weingarten}
+
+Sobre una superfície orientada disposem d'un camp normal unitari diferenciable
+$N\colon S\to\R^3$ amb $\norm{N}=1$. Com que la seva imatge cau dins de
+l'esfera unitat, el podem interpretar com una aplicació entre superfícies.
+
+\begin{definicio}[Aplicació de Gauss]
+L'\emph{aplicació de Gauss} de $S$ orientada és
+\[
+  N\colon S\longrightarrow S^2,\qquad
+  N=\frac{\varphi_u\wedge\varphi_v}{\norm{\varphi_u\wedge\varphi_v}}.
+\]
+\end{definicio}
+
+La clau de tot el que segueix és una identificació d'espais tangents. En un
+punt $p$, l'espai tangent a l'esfera en $N(p)$ és el pla ortogonal a $N(p)$:
+$T_{N(p)}S^2=\langle N(p)\rangle^\perp$. Però $N(p)$ és també el normal de $S$ en
+$p$, així que $\langle N(p)\rangle^\perp=T_pS$. Per tant
+\[
+  T_{N(p)}S^2=T_pS,
+\]
+i la diferencial de l'aplicació de Gauss $T_pN\colon T_pS\to T_{N(p)}S^2$
+esdevé un endomorfisme de $T_pS$.
+
+\begin{definicio}[Endomorfisme de Weingarten]
+L'\emph{endomorfisme de Weingarten} (o operador de forma) en $p$ és
+\[
+  W_p=-T_pN\colon T_pS\longrightarrow T_pS.
+\]
+\end{definicio}
+
+El signe negatiu és una convenció que farà positives moltes fórmules; el seu
+sentit quedarà clar amb la curvatura normal. Observem que
+$T_pN(\varphi_i)=\partial_{u_i}(N\circ\varphi)=N_{u_i}$, de manera que
+\[
+  W_p\varphi_i=-N_{u_i},\qquad i=1,2.
+\]
+
+El lema següent és el pivot tècnic de tot el capítol: relaciona les derivades
+del normal amb les derivades segones de $\varphi$.
+
+\begin{lema}\label{lema:pivot}
+Per a tot $i,j$ es té
+\[
+  \inner{N_{u_i}}{\varphi_j}=-\inner{N}{\varphi_{ij}}.
+\]
+\end{lema}
+
+\begin{proof}
+El normal és ortogonal a l'espai tangent, de manera que
+$\inner{N}{\varphi_j}=0$ idènticament sobre $U$. Derivant aquesta igualtat
+respecte de $u_i$ i aplicant la regla del producte,
+\[
+  \inner{N_{u_i}}{\varphi_j}+\inner{N}{\varphi_{ij}}=0,
+\]
+que és el que volíem.
+\end{proof}
+
+\section{La segona forma fonamental}
+
+Volem quantificar com $S$ s'allunya del seu pla tangent a prop d'un punt. La
+manera natural de fer-ho és mesurar la component normal de la desviació de
+segon ordre de $\varphi$.
+
+\subsection*{Motivació: el desenvolupament de Taylor}
+
+Fixat $q\in U$ amb $p=\varphi(q)$, el desenvolupament de Taylor de segon ordre
+d'una aplicació $\varphi\colon U\subseteq\R^2\to\R^3$ diu que, per a un
+increment $w=(w_1,w_2)$ petit,
+\[
+  \varphi(q+w)=\varphi(q)+\underbrace{\sum_i\varphi_{u_i}w_i}_{\text{part lineal}}
+  +\tfrac12\sum_{i,j}\varphi_{ij}w_iw_j+o(\norm{w}^2).
+\]
+La part lineal és exactament la diferencial $T_q\varphi(w)\in T_pS$; per tant la
+desviació de $\varphi(q+w)$ respecte del pla tangent és, en primer ordre no
+trivial, el terme quadràtic. Projectant-la sobre el normal unitari obtenim
+\[
+  \inner{N}{\,\varphi(q+w)-\varphi(q)-T_q\varphi(w)\,}
+  =\tfrac12\sum_{i,j}\inner{N}{\varphi_{ij}}\,w_iw_j+o(\norm{w}^2).
+\]
+El terme $\sum_{i,j}\varphi_{ij}w_iw_j$ juga aquí el paper del hessià d'una
+funció escalar; els coeficients $\inner{N}{\varphi_{ij}}$ són els que definiran
+la segona forma fonamental.
+
+\begin{definicio}[Segona forma fonamental]
+La \emph{segona forma fonamental} de $S$ en $p$ és la forma quadràtica de
+coeficients $h_{ij}=\inner{N}{\varphi_{ij}}$. Escrivint
+\[
+  e=\inner{N}{\varphi_{uu}},\quad
+  f=\inner{N}{\varphi_{uv}},\quad
+  g=\inner{N}{\varphi_{vv}},
+\]
+la seva matriu en la base $\{\varphi_u,\varphi_v\}$ és
+\[
+  Q=\begin{pmatrix}e&f\\f&g\end{pmatrix},\qquad
+  \IIff=e\dd u^2+2f\dd u\dd v+g\dd v^2.
+\]
+\end{definicio}
+
+Com que $\varphi_{uv}=\varphi_{vu}$ pel teorema de Schwarz, $Q$ és simètrica.
+A diferència de $P$, però, $Q$ no és necessàriament definida positiva ni tan
+sols regular. Canviant l'orientació ($N\mapsto-N$) tots els $h_{ij}$ canvien de
+signe, de manera que $\IIff$ està definida llevat de signe.
+
+\begin{exemple}
+En el pla totes les derivades segones de $\varphi$ són nul·les, per tant
+$\IIff=0$. En el cilindre de radi $a$ parametritzat per
+$\varphi(u,v)=(a\cos u,a\sin u,v)$, amb normal interior $N=(-\cos u,-\sin u,0)$,
+resulta $\IIff=a\dd u^2$: el cilindre es corba en la direcció angular i és pla
+en la direcció de l'eix.
+\end{exemple}
+
+\subsection*{Weingarten i la segona forma coincideixen}
+
+Els dos objectes que hem introduït, l'endomorfisme $W_p$ i la forma $\IIff_p$,
+són en realitat la mateixa informació.
+
+\begin{proposicio}\label{prop:IIW}
+Per a tot $v,w\in T_pS$,
+\[
+  \IIff_p(v,w)=\inner{W_pv}{w}.
+\]
+En conseqüència $W_p$ és autoadjunt respecte de la primera forma fonamental, i
+la seva matriu en la base $\{\varphi_u,\varphi_v\}$ és
+\[
+  \boxed{\,W=P^{-1}Q\,}.
+\]
+\end{proposicio}
+
+\begin{proof}
+N'hi ha prou de comprovar la igualtat sobre els vectors de la base. Fent servir
+$W_p\varphi_i=-N_{u_i}$ i el Lema~\ref{lema:pivot},
+\[
+  \inner{W_p\varphi_i}{\varphi_j}=-\inner{N_{u_i}}{\varphi_j}
+  =\inner{N}{\varphi_{ij}}=h_{ij}=\IIff_p(\varphi_i,\varphi_j).
+\]
+Per bilinealitat això dóna $\IIff_p(v,w)=\inner{W_pv}{w}$ per a tot $v,w$. Com
+que $h_{ij}=h_{ji}$, la forma és simètrica, i doncs
+$\inner{W_pv}{w}=\IIff_p(v,w)=\IIff_p(w,v)=\inner{W_pw}{v}=\inner{v}{W_pw}$: $W_p$
+és autoadjunt.
+
+Per a la fórmula matricial, siguin $v,w$ vectors amb columnes de coordenades
+$\bar v,\bar w$ en la base $\{\varphi_u,\varphi_v\}$. Aleshores
+$\IIff_p(v,w)=\bar v^{\,T}Q\,\bar w$ i, d'altra banda,
+$\inner{W_pv}{w}=(W\bar v)^{T}P\,\bar w=\bar v^{\,T}W^{T}P\,\bar w$. Com que això
+val per a tots $\bar v,\bar w$, obtenim $Q=W^{T}P$. Prenent transposades i fent
+servir que $P$ i $Q$ són simètriques, $Q=Q^{T}=PW$, d'on $W=P^{-1}Q$.
+\end{proof}
+
+Les igualtats $N_{u_i}=-W_p\varphi_i=-\sum_k w_i^{\,k}\varphi_k$, on
+$(w_i^{\,k})$ és la matriu $W=P^{-1}Q$, s'anomenen \emph{equacions de
+Weingarten}.
+
+\section{Curvatura normal i teorema de Meusnier}
+
+Sigui $\gamma\colon I\to S$ una corba parametritzada per l'arc,
+$\norm{\gamma'}=1$. Com que $\gamma'$ és tangent a $S$, tenim
+$\inner{\gamma'}{N}=0$, i $\{\gamma',N\wedge\gamma',N\}$ és una base ortonormal
+positiva de $\R^3$ al llarg de $\gamma$. A més $\gamma''\perp\gamma'$ (perquè
+$\norm{\gamma'}$ és constant), de manera que $\gamma''$ es descompon en la part
+normal i la part tangent a la superfície:
+\[
+  \gamma''=k_n\,N+k_g\,(N\wedge\gamma').
+\]
+
+\begin{definicio}[Curvatures normal i geodèsica]
+Els escalars
+\[
+  k_n=\inner{\gamma''}{N},\qquad k_g=\inner{\gamma''}{N\wedge\gamma'}
+\]
+són la \emph{curvatura normal} i la \emph{curvatura geodèsica} de $\gamma$. Es
+té $\kappa^2=k_n^2+k_g^2$, on $\kappa=\norm{\gamma''}$ és la curvatura de
+$\gamma$ com a corba de l'espai. Si $\kappa>0$ i $\theta$ és l'angle entre la
+normal principal de $\gamma$ i el normal $N$, aleshores $k_n=\kappa\cos\theta$ i
+$k_g=\pm\kappa\sin\theta$.
+\end{definicio}
+
+La part normal $k_n\,N$ és imposada per la superfície, mentre que la part
+geodèsica $k_g$ mesura la curvatura que percep un habitant de $S$. La
+proposició següent identifica $k_n$ amb la segona forma fonamental.
+
+\begin{proposicio}\label{prop:kn}
+Per a una corba parametritzada per l'arc,
+\[
+  k_n=\IIff_p(\gamma',\gamma')=\inner{W_p\gamma'}{\gamma'}.
+\]
+\end{proposicio}
+
+\begin{proof}
+Derivant la identitat $\inner{N\circ\gamma}{\gamma'}=0$ obtenim
+\[
+  \inner{(N\circ\gamma)'}{\gamma'}+\inner{N}{\gamma''}=0.
+\]
+Ara bé, $(N\circ\gamma)'=T_pN(\gamma')=-W_p\gamma'$ per la definició de
+Weingarten, així que
+\[
+  k_n=\inner{N}{\gamma''}=-\inner{(N\circ\gamma)'}{\gamma'}
+     =\inner{W_p\gamma'}{\gamma'}=\IIff_p(\gamma',\gamma'),
+\]
+on l'última igualtat és la Proposició~\ref{prop:IIW}.
+\end{proof}
+
+\begin{teorema}[Teorema de Meusnier]
+La curvatura normal $k_n$ en un punt $p$ només depèn del vector tangent unitari
+$v=\gamma'(0)$, i no de la corba concreta: $k_n=\IIff_p(v,v)$. En particular,
+totes les corbes de $S$ que passen per $p$ amb la mateixa tangent tenen la
+mateixa curvatura normal.
+\end{teorema}
+
+\begin{proof}
+Per la Proposició~\ref{prop:kn}, $k_n=\IIff_p(\gamma'(0),\gamma'(0))$, expressió
+que només depèn de $\gamma'(0)=v$ i no de $\gamma''(0)$ ni de cap altre tret de
+$\gamma$.
+\end{proof}
+
+\begin{observacio}
+Si prenem la \emph{secció normal} de $S$ en la direcció $v$, és a dir la corba
+$\gamma=S\cap\pi$ amb $\pi=\operatorname{span}\{v,N\}$, aleshores la normal
+principal de $\gamma$ és $\pm N$, de manera que $k_g=0$ i $\abs{k_n}=\kappa$.
+Així $\abs{\IIff_p(v,v)}$ és la curvatura de la secció normal en la direcció $v$,
+cosa que dóna sentit geomètric a la segona forma fonamental.
+\end{observacio}
+
+\section{Curvatures i direccions principals. Teorema d'Euler}
+
+Com que $W_p$ és un endomorfisme autoadjunt d'un espai euclidià de dimensió
+$2$, el teorema espectral en garanteix la diagonalització en una base
+ortonormal amb valors propis reals.
+
+\begin{definicio}[Curvatures i direccions principals]
+Els valors propis $k_1,k_2$ de $W_p$ són les \emph{curvatures principals} en
+$p$, i els seus subespais propis són les \emph{direccions principals}. Si
+$k_1\neq k_2$, les dues direccions principals són ortogonals.
+\end{definicio}
+
+Sigui $\{e_1,e_2\}$ una base ortonormal de $T_pS$ formada per direccions
+principals, amb $W_pe_i=k_ie_i$. Aleshores $\inner{e_i}{e_j}=\delta_{ij}$ i
+\[
+  \IIff_p(e_i,e_j)=\inner{W_pe_i}{e_j}=k_i\inner{e_i}{e_j}=k_i\delta_{ij}.
+\]
+
+\begin{teorema}[Teorema d'Euler]\label{teo:euler}
+Sigui $v=\cos\theta\,e_1+\sin\theta\,e_2$ un vector tangent unitari, on $\theta$
+és l'angle que forma amb la primera direcció principal. La curvatura normal en
+la direcció $v$ val
+\[
+  k_n(v)=k_1\cos^2\theta+k_2\sin^2\theta.
+\]
+\end{teorema}
+
+\begin{proof}
+Fent servir $W_pe_i=k_ie_i$,
+\[
+  W_pv=k_1\cos\theta\,e_1+k_2\sin\theta\,e_2,
+\]
+i per la Proposició~\ref{prop:kn} i l'ortonormalitat de $\{e_1,e_2\}$,
+\[
+  k_n(v)=\inner{W_pv}{v}
+        =k_1\cos^2\theta+k_2\sin^2\theta.\qedhere
+\]
+\end{proof}
+
+\begin{corollari}
+Si $k_1\ge k_2$, aleshores $k_1$ i $k_2$ són, respectivament, el màxim i el
+mínim de la curvatura normal sobre totes les direccions unitàries, assolits en
+les direccions principals corresponents.
+\end{corollari}
+
+\begin{proof}
+De $k_n(v)=k_1\cos^2\theta+k_2\sin^2\theta=k_2+(k_1-k_2)\cos^2\theta$ i
+$0\le\cos^2\theta\le1$ es dedueix $k_2\le k_n(v)\le k_1$, amb igualtats per a
+$\theta=0$ (direcció de $e_1$) i $\theta=\pi/2$ (direcció de $e_2$).
+\end{proof}
+
+\begin{observacio}[La indicatriu de Dupin]
+En les coordenades principals $(x,y)$ de $T_pS$, un vector $w=xe_1+ye_2$
+satisfà $\IIff_p(w,w)=k_1x^2+k_2y^2$. La \emph{indicatriu de Dupin} és el lloc
+geomètric
+\[
+  \{\,w\in T_pS:\ \IIff_p(w,w)=\pm1\,\}=\{\,k_1x^2+k_2y^2=\pm1\,\}.
+\]
+Quan $k_1,k_2$ tenen el mateix signe és una el·lipse, quan tenen signes
+oposats és un parell d'hipèrboles conjugades, i quan una de les dues curvatures
+s'anul·la és un parell de rectes paral·leles. Aquesta figura descriu la
+forma local de $S$: en les coordenades principals amb origen a $p$, $T_pS$ com a
+pla $XY$ i $N$ com a eix $Z$, la superfície és el graf
+\[
+  z\approx\tfrac12\bigl(k_1x^2+k_2y^2\bigr).
+\]
+\end{observacio}
+
+\section{Curvatura de Gauss i curvatura mitjana}
+
+\begin{definicio}[Curvatura de Gauss i curvatura mitjana]
+La \emph{curvatura de Gauss} i la \emph{curvatura mitjana} en $p$ són,
+respectivament,
+\[
+  K=\det W_p=k_1k_2,\qquad
+  H=\tfrac12\Tr W_p=\tfrac12(k_1+k_2).
+\]
+\end{definicio}
+
+Advertim que la definició correcta és $H=\tfrac12\Tr W_p$: la curvatura
+mitjana és la mitjana aritmètica de les curvatures principals. Les dues
+quantitats es calculen còmodament a partir de les matrius $P$ i $Q$.
+
+\begin{proposicio}[Fórmules de càlcul]\label{prop:KH}
+Es té
+\[
+  K=\frac{\det Q}{\det P}=\frac{eg-f^2}{EG-F^2},\qquad
+  H=\frac{eG-2fF+gE}{2(EG-F^2)},
+\]
+i les curvatures principals són les arrels de $k^2-2Hk+K=0$, és a dir
+$k_{1,2}=H\pm\sqrt{H^2-K}$.
+\end{proposicio}
+
+\begin{proof}
+De $W=P^{-1}Q$ (Proposició~\ref{prop:IIW}) surt immediatament que
+$K=\det W=\det(P^{-1}Q)$, és a dir $K=\det Q/\det P$. Per a $H$ calculem la
+traça de
+\[
+  W=P^{-1}Q=\frac{1}{EG-F^2}
+  \begin{pmatrix}G&-F\\-F&E\end{pmatrix}\begin{pmatrix}e&f\\f&g\end{pmatrix}
+  =\frac{1}{EG-F^2}
+  \begin{pmatrix}Ge-Ff&Gf-Fg\\-Fe+Ef&-Ff+Eg\end{pmatrix},
+\]
+d'on $\Tr W=\dfrac{Ge-2Ff+Eg}{EG-F^2}$ i $H=\tfrac12\Tr W$. Finalment $k_1,k_2$
+són els valors propis de $W$, arrels del polinomi característic
+$k^2-(\Tr W)k+\det W=k^2-2Hk+K$.
+\end{proof}
+
+\begin{observacio}
+Equivalentment, les curvatures principals són les solucions de l'equació de
+valors propis generalitzada $\det(Q-kP)=0$, és a dir
+\[
+  \begin{vmatrix}e-kE&f-kF\\ f-kF&g-kG\end{vmatrix}=0,
+\]
+i una direcció principal de coordenades $(a_1,a_2)$ satisfà
+$(Q-kP)\binom{a_1}{a_2}=0$. En canviar l'orientació, $Q$, $W$ i $H$ canvien de
+signe mentre que $K=\det W$ es manté.
+\end{observacio}
+
+\begin{definicio}[Classificació dels punts]
+Segons el signe de $K$ i $H$, un punt $p$ de $S$ és:
+\begin{itemize}[nosep]
+  \item \emph{el·líptic} si $K>0$ (les dues curvatures principals tenen el
+    mateix signe; la indicatriu és una el·lipse);
+  \item \emph{hiperbòlic} si $K<0$ (curvatures de signe oposat; forma de sella);
+  \item \emph{parabòlic} si $K=0$ però $H\neq0$ (una sola curvatura principal
+    no nul·la);
+  \item \emph{pla} si $K=0$ i $H=0$ (totes dues curvatures principals nul·les);
+  \item \emph{umbilical} si $k_1=k_2$, és a dir $W_p=k\,\Id$.
+\end{itemize}
+\end{definicio}
+
+\begin{exemple}
+A l'esfera de radi $a$ es té $W_p=\pm\tfrac1a\Id$ segons l'orientació, de manera
+que tots els punts són umbilicals amb $k_1=k_2=\pm1/a$ i
+$K=1/a^2>0$ (tots el·líptics). Al cilindre de radi $a$, $k_1=0$ i
+$k_2=\pm1/a$, per tant $K=0$ i $H\neq0$: tots els punts són parabòlics. El pla
+té $K=H=0$ a tot arreu.
+\end{exemple}
+
+Els punts umbilicals caracteritzen dues superfícies molt especials.
+
+\begin{proposicio}\label{prop:umbilic}
+Una superfície regular connexa amb tots els punts umbilicals és un obert d'un
+pla o bé un obert d'una esfera.
+\end{proposicio}
+
+\begin{proof}
+Treballem en una parametrització connexa. La hipòtesi diu que
+$W_p=\lambda(p)\,\Id$ per a una funció escalar $\lambda$; en termes de
+Weingarten,
+\[
+  N_u=-W_p\varphi_u=-\lambda\varphi_u,\qquad N_v=-\lambda\varphi_v.
+\]
+Derivant la primera respecte de $v$ i la segona respecte de $u$,
+\[
+  N_{uv}=-\lambda_v\varphi_u-\lambda\varphi_{uv},\qquad
+  N_{vu}=-\lambda_u\varphi_v-\lambda\varphi_{vu}.
+\]
+Com que $N_{uv}=N_{vu}$ i $\varphi_{uv}=\varphi_{vu}$, restant obtenim
+$\lambda_v\varphi_u=\lambda_u\varphi_v$. Però $\varphi_u,\varphi_v$ són
+linealment independents, així que $\lambda_u=\lambda_v=0$ i $\lambda$ és
+constant sobre la parametrització connexa.
+
+Si $\lambda=0$, aleshores $N_u=N_v=0$, per tant $N$ és un vector constant;
+llavors $\partial_u\inner{N}{\varphi}=\inner{N}{\varphi_u}=0$ i anàlogament en
+$v$, de manera que $\inner{N}{\varphi}$ és constant i la imatge de $\varphi$ cau
+en un pla.
+
+Si $\lambda\neq0$, considerem $c=\varphi+\tfrac1\lambda N$. Com que $\lambda$ és
+constant,
+\[
+  c_u=\varphi_u+\tfrac1\lambda N_u=\varphi_u-\varphi_u=0,\qquad c_v=0,
+\]
+de manera que $c$ és un punt fix i $\norm{\varphi-c}=\tfrac1{\abs\lambda}$: la
+superfície cau en l'esfera de centre $c$ i radi $1/\abs\lambda$. Finalment,
+enganxant parametritzacions connexes que se solapen s'estén la conclusió a tot
+$S$ connex: sobre cada solapament els dos plans (o les dues esferes) coincideixen.
+\end{proof}
+
+\begin{definicio}[Línies de curvatura i asimptòtiques]
+Una \emph{línia de curvatura} és una corba la tangent de la qual és a cada punt
+una direcció principal. Una \emph{línia asimptòtica} és una corba amb $k_n\equiv0$,
+és a dir $\IIff(\gamma',\gamma')=0$. Si $F=0$ i $f=0$ simultàniament, les línies
+coordenades són línies de curvatura (perquè $W=P^{-1}Q$ és aleshores diagonal),
+i el recíproc val fora dels punts umbilicals.
+\end{definicio}
+
+\begin{definicio}[Superfície mínima]
+$S$ és \emph{mínima} si $H\equiv0$, equivalentment $k_1+k_2=0$ a tot arreu. Es
+demostra que una superfície que minimitza l'àrea entre totes les que tenen una
+frontera fixada satisfà necessàriament $H\equiv0$; el catenoide
+$\varphi(u,v)=(a\cosh u\cos v,a\cosh u\sin v,au)$ n'és l'exemple clàssic no
+trivial.
+\end{definicio}
+
+\section{Els símbols de Christoffel i la fórmula de Gauss}
+
+Per abordar el Theorema Egregium necessitem expressar les derivades segones
+$\varphi_{ij}$ en la base $\{\varphi_u,\varphi_v,N\}$ de $\R^3$.
+
+\begin{proposicio}[Fórmula de Gauss i símbols de Christoffel]\label{prop:christoffel}
+Existeixen funcions $\Gamma^k_{ij}$, els \emph{símbols de Christoffel}, tals que
+\[
+  \varphi_{ij}=\sum_{k=1}^2\Gamma^k_{ij}\,\varphi_k+h_{ij}\,N,
+\]
+on $h_{ij}=\inner{\varphi_{ij}}{N}$ són els coeficients de la segona forma
+fonamental. A més
+\[
+  \Gamma^k_{ij}=\tfrac12\sum_l g^{kl}
+    \Bigl(\frac{\partial g_{jl}}{\partial u_i}
+         +\frac{\partial g_{il}}{\partial u_j}
+         -\frac{\partial g_{ij}}{\partial u_l}\Bigr),
+\]
+de manera que els $\Gamma^k_{ij}$ depenen només de la primera forma fonamental i
+de les seves derivades.
+\end{proposicio}
+
+\begin{proof}
+Com que $\{\varphi_1,\varphi_2,N\}$ és una base de $\R^3$ en cada punt, podem
+escriure $\varphi_{ij}=\sum_k\Gamma^k_{ij}\varphi_k+\lambda_{ij}N$ per a certs
+coeficients. Fent el producte escalar amb $N$ i usant
+$\inner{\varphi_k}{N}=0$ obtenim $\lambda_{ij}=\inner{\varphi_{ij}}{N}=h_{ij}$.
+
+Fent ara el producte escalar amb $\varphi_l$ obtenim
+\[
+  \inner{\varphi_{ij}}{\varphi_l}=\sum_k\Gamma^k_{ij}\,g_{kl}.
+\]
+Resta expressar el primer membre en termes de $g_{ij}$. Derivant
+$g_{jl}=\inner{\varphi_j}{\varphi_l}$ respecte de $u_i$ i les seves permutacions
+cícliques,
+\[
+  \partial_i g_{jl}=\inner{\varphi_{ij}}{\varphi_l}+\inner{\varphi_j}{\varphi_{il}},\quad
+  \partial_j g_{il}=\inner{\varphi_{ij}}{\varphi_l}+\inner{\varphi_i}{\varphi_{jl}},\quad
+  \partial_l g_{ij}=\inner{\varphi_{il}}{\varphi_j}+\inner{\varphi_i}{\varphi_{jl}}.
+\]
+Combinant $\partial_i g_{jl}+\partial_j g_{il}-\partial_l g_{ij}
+=2\inner{\varphi_{ij}}{\varphi_l}$, d'on
+$\inner{\varphi_{ij}}{\varphi_l}=\tfrac12(\partial_i g_{jl}+\partial_j g_{il}
+-\partial_l g_{ij})$. Substituint a $\sum_k\Gamma^k_{ij}g_{kl}
+=\inner{\varphi_{ij}}{\varphi_l}$ i multiplicant per la inversa $(g^{kl})=P^{-1}$
+s'aïllen els $\Gamma^k_{ij}$ tal com s'ha enunciat.
+\end{proof}
+
+\begin{observacio}[Fórmula matricial]
+Amb la notació $E,F,G$ i les seves derivades parcials, els sis símbols de
+Christoffel s'obtenen d'un sol producte matricial:
+\[
+  \begin{pmatrix}
+    \Gamma^1_{11}&\Gamma^1_{12}&\Gamma^1_{22}\\[2pt]
+    \Gamma^2_{11}&\Gamma^2_{12}&\Gamma^2_{22}
+  \end{pmatrix}
+  =P^{-1}
+  \begin{pmatrix}
+    \tfrac12 E_u & \tfrac12 E_v & F_v-\tfrac12 G_u\\[3pt]
+    F_u-\tfrac12 E_v & \tfrac12 G_u & \tfrac12 G_v
+  \end{pmatrix}.
+\]
+En coordenades ortogonals ($F=0$) es redueixen a
+$\Gamma^1_{11}=\tfrac{E_u}{2E}$, $\Gamma^1_{12}=\tfrac{E_v}{2E}$,
+$\Gamma^1_{22}=-\tfrac{G_u}{2E}$, $\Gamma^2_{11}=-\tfrac{E_v}{2G}$,
+$\Gamma^2_{12}=\tfrac{G_u}{2G}$, $\Gamma^2_{22}=\tfrac{G_v}{2G}$.
+\end{observacio}
+
+\begin{observacio}[El caràcter intrínsec]
+El fet decisiu és que els símbols de Christoffel es calculen només amb
+$E,F,G$ i les seves derivades, sense intervenció del normal ni de la segona
+forma fonamental. Són, per tant, quantitats intrínseques.
+\end{observacio}
+
+\section{El Theorema Egregium}
+
+Combinarem ara la fórmula de Gauss (Proposició~\ref{prop:christoffel}) amb les
+equacions de Weingarten $N_{u_i}=-\sum_k w_i^{\,k}\varphi_k$, on
+$(w_i^{\,k})=W=P^{-1}Q$, imposant la igualtat de derivades creuades
+$\partial_l\varphi_{ij}=\partial_j\varphi_{il}$, que és certa perquè
+$\varphi_{ijl}=\varphi_{ilj}$.
+
+\begin{teorema}[Equació de Gauss]\label{teo:gauss}
+Definint el tensor de curvatura
+\[
+  R^m_{\ ilj}:=\partial_l\Gamma^m_{ij}-\partial_j\Gamma^m_{il}
+    +\sum_k\bigl(\Gamma^k_{ij}\Gamma^m_{kl}-\Gamma^k_{il}\Gamma^m_{kj}\bigr),
+\]
+es compleix
+\[
+  R^m_{\ ilj}=h_{ij}w_l^{\,m}-h_{il}w_j^{\,m}.
+\]
+Baixant l'índex amb $g_{mn}$ i escrivint $R_{nilj}=\sum_m g_{mn}R^m_{\ ilj}$,
+\[
+  R_{nilj}=h_{ij}h_{ln}-h_{il}h_{jn}.
+\]
+El primer membre depèn només de la primera forma fonamental (a través dels
+símbols de Christoffel).
+\end{teorema}
+
+\begin{proof}
+Derivem la fórmula de Gauss respecte de $u_l$:
+\[
+  \partial_l\varphi_{ij}
+  =\sum_k(\partial_l\Gamma^k_{ij})\varphi_k+\sum_k\Gamma^k_{ij}\varphi_{kl}
+   +(\partial_l h_{ij})N+h_{ij}N_l.
+\]
+Ara substituïm $\varphi_{kl}=\sum_m\Gamma^m_{kl}\varphi_m+h_{kl}N$ i
+$N_l=-\sum_m w_l^{\,m}\varphi_m$, i agrupem per components. La component
+tangencial segons $\varphi_m$ és
+\[
+  \partial_l\Gamma^m_{ij}+\sum_k\Gamma^k_{ij}\Gamma^m_{kl}-h_{ij}w_l^{\,m}.
+\]
+La igualtat $\partial_l\varphi_{ij}=\partial_j\varphi_{il}$ obliga que aquesta
+expressió sigui simètrica en l'intercanvi $j\leftrightarrow l$; igualant-la amb
+la que s'obté intercanviant $j$ i $l$,
+\[
+  \partial_l\Gamma^m_{ij}+\sum_k\Gamma^k_{ij}\Gamma^m_{kl}-h_{ij}w_l^{\,m}
+  =\partial_j\Gamma^m_{il}+\sum_k\Gamma^k_{il}\Gamma^m_{kj}-h_{il}w_j^{\,m}.
+\]
+Reordenant els termes de Christoffel a un membre queda exactament
+$R^m_{\ ilj}=h_{ij}w_l^{\,m}-h_{il}w_j^{\,m}$. Per baixar l'índex fem servir que
+$\sum_m g_{nm}w_l^{\,m}=\sum_{m,p}g_{nm}g^{mp}h_{pl}=h_{nl}$, de manera que
+\[
+  R_{nilj}=h_{ij}\Bigl(\sum_m g_{nm}w_l^{\,m}\Bigr)
+          -h_{il}\Bigl(\sum_m g_{nm}w_j^{\,m}\Bigr)
+          =h_{ij}h_{ln}-h_{il}h_{jn}.
+\]
+El primer membre s'expressa amb $\Gamma^k_{ij}$ i les seves derivades, que
+depenen només de $E,F,G$.
+\end{proof}
+
+\begin{teorema}[Theorema Egregium de Gauss]
+La curvatura de Gauss s'expressa mitjançant el tensor de curvatura per
+\[
+  K=\frac{R_{1212}}{EG-F^2},
+\]
+i per tant $K$ depèn només de la primera forma fonamental. En conseqüència $K$
+és un invariant intrínsec de la superfície.
+\end{teorema}
+
+\begin{proof}
+Prenem els índexs $(n,i,l,j)=(1,2,1,2)$ a l'equació de Gauss baixada
+(Teorema~\ref{teo:gauss}):
+\[
+  R_{1212}=h_{22}h_{11}-h_{21}h_{12}=eg-f^2=\det Q.
+\]
+Per la fórmula de càlcul de la curvatura (Proposició~\ref{prop:KH}),
+$K=\det Q/\det P=(eg-f^2)/(EG-F^2)=R_{1212}/(EG-F^2)$. Ara bé, pel
+Teorema~\ref{teo:gauss} la quantitat $R_{1212}$ s'obté dels símbols de
+Christoffel i de les seves derivades, i el denominador $EG-F^2$ també és funció
+de la primera forma fonamental. Així $K$ queda determinada exclusivament per
+$E,F,G$.
+\end{proof}
+
+\begin{corollari}
+Tota isometria local preserva la curvatura de Gauss:
+$K_{S_1}(p)=K_{S_2}(f(p))$ per a tota isometria local $f\colon S_1\to S_2$. En
+particular no existeix cap isometria local entre un obert de l'esfera
+($K=1/a^2>0$) i un obert del pla ($K=0$): cap mapa de la Terra pot preservar
+alhora totes les distàncies.
+\end{corollari}
+
+\begin{proof}
+Una isometria local iguala les primeres formes fonamentals de $S_1$ i $S_2$ en
+punts corresponents. Com que $K$ depèn només d'aquesta forma pel Theorema
+Egregium, les curvatures coincideixen.
+\end{proof}
+
+\begin{observacio}[Un cas il·lustratiu]
+El pla i el cilindre tenen tots dos $E=1$, $F=0$, $G=1$ en coordenades
+adequades, per tant $K=0$ en ambdós casos i són localment isomètrics. Tanmateix
+les seves segones formes fonamentals difereixen (el cilindre té $k_2=1/a\neq0$).
+Això mostra que $K$ és intrínseca, però la segona forma fonamental i les
+curvatures principals no ho són.
+\end{observacio}
+
+\begin{observacio}[Fórmula de Brioschi]
+En expandir l'equació de Gauss s'obté una expressió tancada de $K$ només amb
+$E,F,G$ i les seves derivades. La forma general és la \emph{fórmula de Brioschi}:
+\[
+  K=\frac{
+    \begin{vmatrix}
+      -\tfrac12E_{vv}+F_{uv}-\tfrac12G_{uu} & \tfrac12E_u & F_u-\tfrac12E_v\\[3pt]
+      F_v-\tfrac12G_u & E & F\\[3pt]
+      \tfrac12G_v & F & G
+    \end{vmatrix}
+    -
+    \begin{vmatrix}
+      0 & \tfrac12E_v & \tfrac12G_u\\[3pt]
+      \tfrac12E_v & E & F\\[3pt]
+      \tfrac12G_u & F & G
+    \end{vmatrix}
+  }{(EG-F^2)^2}.
+\]
+En coordenades ortogonals ($F=0$) es redueix a l'expressió compacta
+\[
+  K=-\frac{1}{2\sqrt{EG}}\left(
+      \frac{\partial}{\partial u}\frac{G_u}{\sqrt{EG}}
+     +\frac{\partial}{\partial v}\frac{E_v}{\sqrt{EG}}\right),
+\]
+que fa palès, un cop més, el caràcter intrínsec de $K$.
+\end{observacio}
+
+\section{Les equacions de Codazzi--Mainardi i el teorema fonamental}
+
+La component tangencial de $\partial_l\varphi_{ij}=\partial_j\varphi_{il}$ ha
+donat l'equació de Gauss. La component normal proporciona la relació
+complementària entre les dues formes fonamentals.
+
+\begin{teorema}[Equacions de Codazzi--Mainardi]\label{teo:codazzi}
+Amb la notació anterior,
+\[
+  \frac{\partial h_{ij}}{\partial u_l}-\frac{\partial h_{il}}{\partial u_j}
+  =\sum_k\bigl(\Gamma^k_{il}h_{kj}-\Gamma^k_{ij}h_{kl}\bigr).
+\]
+En coordenades $(u,v)$ les dues equacions independents són
+\[
+  e_v-f_u=e\,\Gamma^1_{12}+f\,(\Gamma^2_{12}-\Gamma^1_{11})-g\,\Gamma^2_{11},
+  \qquad
+  f_v-g_u=e\,\Gamma^1_{22}+f\,(\Gamma^2_{22}-\Gamma^1_{12})-g\,\Gamma^2_{12}.
+\]
+\end{teorema}
+
+\begin{proof}
+Recuperem la component normal de $\partial_l\varphi_{ij}$ calculada a la prova
+del Teorema~\ref{teo:gauss}: en substituir
+$\varphi_{kl}=\sum_m\Gamma^m_{kl}\varphi_m+h_{kl}N$, el coeficient de $N$ és
+\[
+  \partial_l h_{ij}+\sum_k\Gamma^k_{ij}h_{kl}.
+\]
+La igualtat $\partial_l\varphi_{ij}=\partial_j\varphi_{il}$ imposa la simetria en
+$j\leftrightarrow l$ d'aquesta component, és a dir
+\[
+  \partial_l h_{ij}+\sum_k\Gamma^k_{ij}h_{kl}
+  =\partial_j h_{il}+\sum_k\Gamma^k_{il}h_{kj},
+\]
+que és exactament l'enunciat general. Les dues fórmules explícites s'obtenen
+prenent $(i,j,l)=(1,1,2)$ i $(i,j,l)=(2,1,2)$ i desenvolupant els sumatoris amb
+$h_{11}=e$, $h_{12}=f$, $h_{22}=g$.
+\end{proof}
+
+Les equacions de Gauss i de Codazzi--Mainardi són condicions de compatibilitat
+que les dues formes fonamentals de qualsevol superfície han de satisfer. El
+teorema fonamental de la teoria de superfícies afirma que aquestes condicions
+són també suficients: determinen una superfície llevat de moviment rígid.
+
+\begin{teorema}[Teorema fonamental de les superfícies, Bonnet]
+Siguin $U\subseteq\R^2$ obert i simplement connex, $(g_{ij})$ una família de
+funcions de classe $C^k$ simètrica i definida positiva, i $(h_{ij})$ una família
+simètrica de classe $C^k$, que satisfan les equacions de compatibilitat de
+Gauss (Teorema~\ref{teo:gauss}) i de Codazzi--Mainardi
+(Teorema~\ref{teo:codazzi}). Aleshores existeix una parametrització regular
+$\varphi\colon U\to\R^3$, única llevat d'un moviment rígid de l'espai, que té
+$(g_{ij})$ i $(h_{ij})$ com a primera i segona formes fonamentals.
+\end{teorema}
+
+\begin{proof}[Esquema de la demostració]
+Les fórmules de Gauss $\varphi_{ij}=\sum_k\Gamma^k_{ij}\varphi_k+h_{ij}N$ i de
+Weingarten $N_{u_i}=-\sum_k w_i^{\,k}\varphi_k$ formen un sistema d'equacions en
+derivades parcials de primer ordre per al referencial mòbil
+$(\varphi_1,\varphi_2,N)$, en què els coeficients es construeixen a partir de
+$(g_{ij})$ (via els símbols de Christoffel) i de $(h_{ij})$. Les condicions
+d'integrabilitat d'aquest sistema, imposades pel teorema de Frobenius (igualtat
+de derivades creuades del referencial), són precisament les equacions de Gauss
+i de Codazzi--Mainardi. Satisfetes aquestes, per a un referencial inicial
+ortonormal positiu donat existeix una única solució
+$(\varphi_1,\varphi_2,N)$. Aquesta compleix $\partial_i\varphi_j=\partial_j\varphi_i$,
+de manera que el camp $(\varphi_1,\varphi_2)$ és el gradient d'una aplicació
+$\varphi$ amb $\partial_i\varphi=\varphi_i$; integrant s'obté la superfície
+buscada. La unicitat llevat de moviment rígid prové de la llibertat en la tria
+del punt inicial i del referencial ortonormal positiu de partida.
+\end{proof}
+
+\begin{exemple}
+Considerem $\Iff=\dd u^2+\dd v^2$ i $\IIff=-\dd u^2$, és a dir
+$g_{ij}=\delta_{ij}$ i $h_{11}=-1$, $h_{12}=h_{22}=0$. Com que
+$(g_{ij})=\Id$, tots els símbols de Christoffel s'anul·len, l'equació de Gauss
+dóna $R_{1212}=0$ (coherent amb $eg-f^2=0$, $K=0$) i les equacions de
+Codazzi--Mainardi es redueixen a $0=0$. Les condicions de compatibilitat es
+compleixen, de manera que existeix una superfície amb aquestes formes: un
+cilindre, amb $\varphi_{uu}=-N$ i $\varphi_{uv}=\varphi_{vv}=0$.
+\end{exemple}

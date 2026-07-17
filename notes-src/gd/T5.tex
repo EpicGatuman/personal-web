@@ -1,0 +1,512 @@
+\chapter{El teorema de Gauss--Bonnet i el pla hiperbòlic}
+
+Els temes anteriors han posat de manifest una tensió fructífera: la curvatura de
+Gauss $K$ és, pel \emph{Theorema Egregium}, un invariant intrínsec (només depèn de
+la primera forma fonamental), mentre que magnituds com la curvatura geodèsica $k_g$
+d'una corba o els angles d'un polígon semblen, a primera vista, dades locals i
+metriques sense cap contingut topològic. El teorema de Gauss--Bonnet mostra que
+aquestes quantitats estan lligades de manera rígida: la integral de $K$ sobre una
+regió queda determinada, llevat de termes de vora, per la topologia de la regió.
+En la versió global l'enunciat és sorprenent: la integral de $K$ sobre una
+superfície compacta no depèn ni de la mètrica ni de la immersió, sinó únicament
+d'un enter, la característica d'Euler.
+
+Tancarem el curs aplicant aquestes idees al problema clàssic de les paral·leles.
+Construirem el pla hiperbòlic com una superfície abstracta de curvatura constant
+$K\equiv-1$, en què el cinquè postulat d'Euclides falla, i en donarem dos models
+concrets: el semiplà de Poincaré i l'hiperboloide de Minkowski.
+
+Al llarg del capítol $S\subseteq\R^3$ designa una superfície regular orientada, amb
+camp normal unitari $N$, primera forma fonamental $\Iff$ i curvatura de Gauss $K$.
+Per a una corba $\gamma$ continguda en $S$, recordem que la curvatura geodèsica és
+$k_g=\inner{\gamma''}{N\wedge\gamma'}$ quan $\gamma$ està parametritzada per l'arc.
+
+\section{El teorema de Gauss--Bonnet local}
+
+\subsection{Regions simples i polígons curvilinis}
+
+Necessitem primer una noció de \emph{regió} prou dòcil perquè s'hi puguin integrar
+funcions i perquè tingui una vora ben definida. La base topològica és el teorema de
+la corba de Jordan (una corba tancada simple del pla separa el pla en dues
+components, una d'acotada) i el teorema de Schoenflies (la component acotada és
+homeomorfa a un disc tancat).
+
+\begin{definicio}[Regió simple]
+Una \emph{regió simple} de $S$ és un subconjunt compacte $R\subseteq S$ de la forma
+$R=\sigma(D)$, on $\sigma\colon U\to S$ és una parametrització i $D\subseteq U$ és
+la unió d'una corba de Jordan i del seu interior acotat. Escrivim
+$\partial R=\sigma(\operatorname{Fr}D)$ per a la vora, que suposem sempre recorreguda
+en sentit positiu (deixant la regió a l'esquerra respecte de l'orientació de $S$).
+La regió és \emph{llisa} si $\partial R$ és una corba regular de classe $C^\infty$.
+\end{definicio}
+
+Sovint la vora no és llisa a tot arreu, sinó que presenta un nombre finit de
+cantonades. Formalitzem aquesta situació.
+
+\begin{definicio}[Polígon curvilini i angles exteriors]
+Una regió simple $R$ és un \emph{polígon curvilini} de $n$ costats si la seva vora
+$\partial R$ és una corba tancada, contínua i regular a trossos: existeixen
+instants $t_0<t_1<\dots<t_n=t_0$ (mòdul el període) tals que $\gamma|_{[t_{i-1},t_i]}$
+és regular i llisa, i en cada vèrtex $p_i=\gamma(t_i)$ els vectors tangents laterals
+$\gamma'(t_i^-)$ i $\gamma'(t_i^+)$ són no nuls. L'\emph{angle exterior} en $p_i$ és
+l'angle orientat $\varepsilon_i\in\,]-\pi,\pi[$ que va de $\gamma'(t_i^-)$ a
+$\gamma'(t_i^+)$, mesurat en $T_{p_i}S$ amb l'orientació donada per $N$. L'\emph{angle
+interior} és $\alpha_i=\pi-\varepsilon_i\in\,]0,2\pi[$.
+\end{definicio}
+
+\begin{observacio}
+El signe de $\varepsilon_i$ distingeix si la vora gira cap a l'interior de la regió
+($\varepsilon_i>0$, cantonada convexa) o cap enfora ($\varepsilon_i<0$, cantonada
+entrant). Cal excloure els punts de retrocés ($\varepsilon_i=\pm\pi$, tangents
+laterals oposats), que quedarien fora del rang $]-\pi,\pi[$.
+\end{observacio}
+
+\subsection{Els enunciats locals}
+
+El teorema local admet dues formulacions equivalents segons que la vora sigui
+llisa o tingui cantonades. El presentem, seguint el guió del curs, com un resultat
+enunciat: la demostració completa combina el teorema de Green a la carta amb la
+fórmula de Liouville per a $k_g$ en coordenades ortogonals i el teorema de rotació
+de la tangent (Umlaufsatz de Hopf), que aporta el terme $2\pi$.
+
+\begin{teorema}[Gauss--Bonnet local, vora llisa]\label{teo:gblocalllis}
+Sigui $R\subseteq S$ una regió simple llisa amb vora $\partial R$ orientada
+positivament. Aleshores
+\[
+   \int_{\partial R} k_g \dd\ell \;+\; \iint_{R} K \dd S \;=\; 2\pi .
+\]
+\end{teorema}
+
+\begin{teorema}[Gauss--Bonnet local, polígon curvilini]\label{teo:gblocalpol}
+Sigui $R\subseteq S$ un polígon curvilini de $n$ vèrtexs, amb angles exteriors
+$\varepsilon_1,\dots,\varepsilon_n$ i vora orientada positivament. Aleshores
+\[
+   \int_{\partial R} k_g \dd\ell \;+\; \sum_{i=1}^{n}\varepsilon_i \;+\;
+   \iint_{R} K \dd S \;=\; 2\pi ,
+\]
+on la integral de $k_g$ s'estén als trams llisos de la vora.
+\end{teorema}
+
+\begin{observacio}
+El teorema \ref{teo:gblocalllis} és el cas $n=0$ del teorema \ref{teo:gblocalpol}.
+Substituint els angles exteriors pels interiors $\alpha_i=\pi-\varepsilon_i$ i usant
+$\sum_i\varepsilon_i=n\pi-\sum_i\alpha_i$, la fórmula poligonal es reescriu de manera
+sovint més útil:
+\[
+   \int_{\partial R} k_g \dd\ell \;+\; \iint_{R} K \dd S
+   \;=\; \sum_{i=1}^{n}\alpha_i \;-\;(n-2)\pi .
+\]
+\end{observacio}
+
+\subsection{Conseqüències immediates}
+
+Quan la vora està feta de geodèsiques, el terme de curvatura geodèsica s'anul·la i
+el teorema es converteix en una relació purament entre angles, àrea i curvatura.
+
+\begin{corollari}[Polígon geodèsic]\label{cor:poligongeod}
+Si $R$ és un polígon curvilini els $n$ costats del qual són arcs de geodèsica, amb
+angles interiors $\alpha_1,\dots,\alpha_n$, aleshores
+\[
+   \sum_{i=1}^{n}\alpha_i \;=\;(n-2)\pi \;+\; \iint_{R} K \dd S .
+\]
+\end{corollari}
+
+\begin{proof}
+Al llarg de cada costat $k_g\equiv0$ per ser geodèsica, de manera que
+$\int_{\partial R}k_g\dd\ell=0$. La forma amb angles interiors del teorema
+\ref{teo:gblocalpol} dóna directament la igualtat.
+\end{proof}
+
+\begin{corollari}[Polígon euclidià]
+Si a més $K\equiv0$ (per exemple en un obert del pla), aleshores
+$\sum_{i=1}^{n}\alpha_i=(n-2)\pi$. En particular la suma dels angles d'un triangle
+pla és $\pi$.
+\end{corollari}
+
+\begin{proof}
+Immediat del corol·lari \ref{cor:poligongeod} amb $\iint_R K\dd S=0$.
+\end{proof}
+
+\begin{exemple}[Excés angular d'un triangle esfèric]
+A l'esfera unitat $S^2$ tenim $K\equiv1$. Un triangle geodèsic $\Delta$ (costats
+arcs de cercle màxim) amb angles interiors $\alpha_1,\alpha_2,\alpha_3$ compleix,
+per $n=3$,
+\[
+   \alpha_1+\alpha_2+\alpha_3 \;=\; \pi + \iint_{\Delta}K\dd S \;=\;
+   \pi + \operatorname{\text{Àrea}}(\Delta).
+\]
+La suma dels angles supera sempre $\pi$, i l'excés angular mesura exactament
+l'àrea. Aquest fet, impossible en geometria plana, il·lustra com la curvatura
+positiva ``obre'' els triangles.
+\end{exemple}
+
+\section{Triangulacions, la característica d'Euler i el teorema global}
+
+\subsection{Triangulacions i la característica d'Euler}
+
+Per passar del local al global cal descompondre la superfície en peces sobre les
+quals valgui el teorema local. La descomposició adequada és una triangulació.
+
+\begin{definicio}[Triangulació]
+Una \emph{triangulació} d'una superfície compacta $S$ és una descomposició
+$S=\bigcup_{j=1}^{C}T_j$ en un nombre finit de \emph{cares} $T_j$, cadascuna una
+regió simple homeomorfa a un disc tancat i limitada per un polígon de tres costats
+(les \emph{arestes}), de manera que dues cares diferents, o bé són disjuntes, o bé
+es tallen en una única aresta comuna, o bé en un únic \emph{vèrtex} comú. Denotem
+per $V$, $A$ i $C$ el nombre de vèrtexs, arestes i cares.
+\end{definicio}
+
+\begin{teorema}[Existència de triangulacions]
+Tota superfície compacta admet una triangulació finita, que a més es pot prendre
+amb totes les arestes geodèsiques.
+\end{teorema}
+
+\begin{definicio}[Característica d'Euler]
+La \emph{característica d'Euler} d'una superfície compacta triangulada és l'enter
+\[
+   \chi(S) \;=\; V - A + C .
+\]
+\end{definicio}
+
+\begin{teorema}[Invariància de $\chi$]\label{teo:chiinvariant}
+El nombre $\chi(S)$ no depèn de la triangulació escollida; és un invariant
+topològic de $S$.
+\end{teorema}
+
+\begin{exemple}
+Triangulant $S^2$ com la vora d'un octàedre s'obté $V=6$, $A=12$, $C=8$, i per tant
+$\chi(S^2)=6-12+8=2$. Qualsevol altra triangulació de l'esfera dóna el mateix valor.
+\end{exemple}
+
+\subsection{El teorema de Gauss--Bonnet global}
+
+\begin{teorema}[Gauss--Bonnet global]\label{teo:gbglobal}
+Sigui $S$ una superfície compacta, connexa i orientable. Aleshores
+\[
+   \iint_{S} K \dd S \;=\; 2\pi\,\chi(S).
+\]
+\end{teorema}
+
+\begin{proof}
+Fixem una triangulació de $S$ amb arestes geodèsiques, amb cares
+$T_1,\dots,T_C$, $A$ arestes i $V$ vèrtexs. Com que cada cara $T_j$ és un triangle
+geodèsic, el corol·lari \ref{cor:poligongeod} amb $n=3$ dóna
+\[
+   \iint_{T_j}K\dd S \;=\; \bigl(\alpha_{j,1}+\alpha_{j,2}+\alpha_{j,3}\bigr)-\pi,
+\]
+on $\alpha_{j,1},\alpha_{j,2},\alpha_{j,3}$ són els angles interiors de $T_j$.
+Sumant sobre totes les cares i usant que les regions cobreixen $S$ sense
+superposar-se (llevat de les arestes, de mesura nul·la),
+\[
+   \iint_{S}K\dd S \;=\; \sum_{j=1}^{C}\sum_{k=1}^{3}\alpha_{j,k} \;-\; \pi C .
+\]
+Reagrupem ara la suma de tots els angles interiors segons el vèrtex on incideixen.
+Com que $S$ no té vora, al voltant de cada vèrtex les cares que hi conflueixen
+omplen una volta completa, de manera que els seus angles hi sumen $2\pi$. Per tant
+\[
+   \sum_{j=1}^{C}\sum_{k=1}^{3}\alpha_{j,k} \;=\; 2\pi V .
+\]
+D'altra banda, cada triangle té exactament tres arestes i cada aresta és compartida
+per exactament dues cares, d'on la relació de comptatge $3C=2A$. Aquesta igualtat
+equival a $\pi C=2\pi A-2\pi C$. Substituint-la a l'expressió anterior,
+\[
+   \iint_{S}K\dd S \;=\; 2\pi V - \pi C \;=\; 2\pi V - (2\pi A - 2\pi C)
+   \;=\; 2\pi(V-A+C) \;=\; 2\pi\,\chi(S),
+\]
+tal com volíem.
+\end{proof}
+
+\begin{observacio}
+El resultat és notable per dues raons. Primer, el membre de l'esquerra és de
+naturalesa geomètrica i metrica, i sembla que hauria de dependre de com és de
+corbada la superfície en cada punt; el de la dreta és un enter purament topològic.
+Segon, per la invariància de $\chi$ (teorema \ref{teo:chiinvariant}), el valor de
+$\iint_S K\dd S$ no canvia si deformem la superfície de manera contínua: la
+curvatura es pot redistribuir, però la seva integral total resta rígidament fixada.
+\end{observacio}
+
+\subsection{Classificació topològica i conseqüències}
+
+\begin{teorema}[Classificació de les superfícies compactes]
+Tota superfície compacta, connexa i orientable de $\R^3$ és homeomorfa a una esfera
+amb $g$ nanses, amb $g\ge0$ un enter anomenat \emph{gènere}. La seva característica
+d'Euler és
+\[
+   \chi(S) \;=\; 2 - 2g .
+\]
+\end{teorema}
+
+Així $g=0$ correspon a l'esfera ($\chi=2$), $g=1$ al tor ($\chi=0$), i $g\ge2$ a
+superfícies amb $\chi<0$. Combinant aquest fet amb el teorema global s'obtenen
+conclusions geomètriques immediates.
+
+\begin{corollari}[Curvatura total d'una esfera topològica]
+Si $S$ és difeomorfa a l'esfera, aleshores $\iint_S K\dd S=4\pi$, sigui quina sigui
+la mètrica. En particular no existeix cap mètrica sobre $S^2$ amb $K\le0$ a tot
+arreu.
+\end{corollari}
+
+\begin{proof}
+Del teorema \ref{teo:gbglobal} amb $\chi=2$ surt $\iint_S K\dd S=4\pi>0$. Si fos
+$K\le0$ pertot, la integral seria $\le0$, contradicció.
+\end{proof}
+
+\begin{corollari}[El tor no admet curvatura de signe constant]
+Si $S$ és difeomorfa al tor, aleshores $\iint_S K\dd S=0$. Per tant $S$ té
+necessàriament punts de curvatura positiva i punts de curvatura negativa (llevat
+del cas trivial $K\equiv0$).
+\end{corollari}
+
+\begin{proof}
+Ara $\chi=0$, d'on $\iint_S K\dd S=0$. Si $K$ no s'anul·lés idènticament i tingués
+signe constant, la integral seria estrictament positiva o negativa, en contradicció
+amb el valor nul.
+\end{proof}
+
+\begin{observacio}
+Aquestes conseqüències mostren l'aspecte més profund del teorema: la topologia
+imposa \emph{restriccions} sobre les geometries possibles. Cap deformació d'un tor
+encabit a $\R^3$ el pot fer de curvatura positiva pertot, per molt que ho
+intentem, perquè el pressupost total de curvatura és zero.
+\end{observacio}
+
+\section{El pla hiperbòlic}
+
+\subsection{El problema de les paral·leles}
+
+Els \emph{Elements} d'Euclides es recolzen en el cinquè postulat, equivalent a
+l'enunciat: per un punt exterior a una recta passa una única paral·lela. Durant
+segles es va intentar deduir-lo dels altres axiomes, sense èxit. La geometria
+diferencial ofereix el marc natural per entendre'n la independència: interpretem
+les ``rectes'' com a geodèsiques i cerquem superfícies geodèsicament completes de
+curvatura constant. La curvatura $K>0$ dóna la geometria esfèrica (sense
+paral·leles); $K=0$, l'euclidiana; i $K<0$ hauria de donar una geometria on el
+postulat falla. El problema és que, pel teorema següent, aquesta darrera no es pot
+realitzar com a superfície de $\R^3$.
+
+\begin{teorema}[Hilbert, 1901]
+No existeix cap superfície completa de classe $C^2$ dins de $\R^3$ amb curvatura de
+Gauss constant $K\equiv-1$.
+\end{teorema}
+
+\begin{observacio}
+La pseudosfera (superfície de revolució generada per una tractriu) té $K\equiv-1$
+als seus punts regulars, però no és completa: presenta una vora singular i les
+geodèsiques hi topen en temps finit. La sortida, seguint Riemann, és abandonar la
+immersió a $\R^3$ i definir la geometria hiperbòlica de manera \emph{abstracta},
+mitjançant una primera forma fonamental sobre un obert del pla. Això és el model del
+semiplà de Poincaré.
+\end{observacio}
+
+\subsection{El model del semiplà de Poincaré}
+
+\begin{definicio}[Pla hiperbòlic]
+El \emph{pla hiperbòlic} és el semiplà superior
+\[
+   H=\{(x,y)\in\R^2 : y>0\}
+\]
+dotat de la primera forma fonamental (o mètrica riemanniana)
+\[
+   g \;=\; \frac{\dd x^2+\dd y^2}{y^2},
+   \qquad
+   (g_{ij}) = \frac{1}{y^2}\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\]
+Sovint s'identifica $H$ amb el semiplà $\operatorname{Im}(z)>0$ del pla complex.
+\end{definicio}
+
+\begin{observacio}
+La mètrica és el producte escalar euclidià reescalat pel factor $1/y^2$, que creix
+sense fita quan ens acostem a l'eix $\{y=0\}$. Com que el factor és un escalar
+positiu, els angles hiperbòlics coincideixen amb els euclidians: la mètrica és
+\emph{conforme} a l'euclidiana. En canvi les longituds i les àrees es distorsionen
+molt a prop de la frontera.
+\end{observacio}
+
+\begin{exemple}
+La longitud hiperbòlica del segment vertical $\gamma(t)=(x_0,t)$ amb $t\in[1,a]$ és
+\[
+   \operatorname{long}(\gamma)=\int_1^a \frac{\norm{\gamma'(t)}_{\text{eucl}}}{t}\dd t
+   =\int_1^a\frac{\dd t}{t}=\log a .
+\]
+A mesura que $a\to\infty$ la longitud divergeix; també divergeix si l'extrem
+inferior tendeix cap a $0$. Els punts propers a l'eix $\{y=0\}$ són, doncs,
+infinitament allunyats dels punts interiors: la frontera és ``a l'infinit''.
+\end{exemple}
+
+\begin{proposicio}[Curvatura de Gauss de $H$]\label{prop:Kmenys1}
+La curvatura de Gauss del pla hiperbòlic és constant, $K\equiv-1$.
+\end{proposicio}
+
+\begin{proof}
+Les coordenades $(x,y)$ són isotermes: $E=G=\lambda:=1/y^2$ i $F=0$. Per a una
+mètrica isoterma val la fórmula de la curvatura
+\[
+   K=-\frac{1}{2\lambda}\,\Delta\log\lambda,
+\]
+on $\Delta=\partial_x^2+\partial_y^2$ és el laplacià euclidià (cas particular de la
+fórmula de Brioschi per a $F=0$, $E=G$). Aquí $\log\lambda=-2\log y$, de manera que
+$\partial_x^2\log\lambda=0$ i $\partial_y^2\log\lambda=2/y^2$, i per tant
+$\Delta\log\lambda=2/y^2$. Substituint,
+\[
+   K=-\frac{1}{2\cdot y^{-2}}\cdot\frac{2}{y^2}
+   =-\frac{y^2}{2}\cdot\frac{2}{y^2}=-1 . \qedhere
+\]
+\end{proof}
+
+\begin{proposicio}[Geodèsiques de $H$]\label{prop:geodH}
+Les geodèsiques del pla hiperbòlic són exactament:
+\begin{enumerate}[label=(\roman*)]
+  \item les semirectes verticals $x=x_0$, $y>0$;
+  \item les semicircumferències $(x-x_0)^2+y^2=r^2$, $y>0$, centrades a l'eix
+        $\{y=0\}$.
+\end{enumerate}
+Dos punts diferents de $H$ es poden unir per una única geodèsica.
+\end{proposicio}
+
+\begin{observacio}
+Aquest resultat es pot justificar de manera econòmica per simetria. La reflexió
+$(x,y)\mapsto(2x_0-x,y)$ és una isometria de $H$ (deixa $g$ invariant) i el seu
+conjunt de punts fixos és la semirecta $x=x_0$; el conjunt de punts fixos d'una
+reflexió, quan és una corba, és sempre una geodèsica, de manera que les semirectes
+verticals ho són.
+Les isometries del tipus inversió (vegeu més avall) transformen semirectes verticals
+en semicircumferències centrades a l'eix, cosa que dóna la família (ii). El càlcul
+directe via l'equació de les geodèsiques, o via la relació de Clairaut sobre la
+pseudosfera amb el canvi $w=e^{-u}$ que porta la seva mètrica a $(\dd v^2+\dd
+w^2)/w^2$, condueix al mateix resultat.
+\end{observacio}
+
+\begin{proposicio}[Falla del postulat de les paral·leles]
+Donada una geodèsica $L$ de $H$ i un punt $a\notin L$, existeixen infinites
+geodèsiques que passen per $a$ i no tallen $L$.
+\end{proposicio}
+
+\begin{observacio}
+Geomètricament: si $L$ és una semicircumferència amb extrems $P,Q$ sobre l'eix
+$\{y=0\}$, qualsevol geodèsica per $a$ que tingui els seus dos extrems a l'eix fora
+de l'arc $PQ$ evita $L$; n'hi ha tot un ventall. El pla hiperbòlic satisfà, doncs,
+tots els axiomes d'Euclides llevat del cinquè, cosa que demostra la independència
+d'aquest darrer.
+\end{observacio}
+
+\begin{proposicio}
+El pla hiperbòlic $(H,g)$ és geodèsicament complet: tota geodèsica maximal està
+definida per a tot valor del paràmetre.
+\end{proposicio}
+
+\begin{proposicio}[Àrea dels polígons hiperbòlics]\label{prop:areaHip}
+Sigui $P\subseteq H$ un polígon geodèsic de $n$ vèrtexs amb angles interiors
+$\alpha_1,\dots,\alpha_n$. Aleshores
+\[
+   \operatorname{\text{Àrea}}(P)=(n-2)\pi-\sum_{i=1}^{n}\alpha_i .
+\]
+En particular, per a un triangle hiperbòlic d'angles $\alpha,\beta,\gamma$,
+\[
+   \operatorname{\text{Àrea}}=\pi-(\alpha+\beta+\gamma).
+\]
+\end{proposicio}
+
+\begin{proof}
+Apliquem el teorema de Gauss--Bonnet local en la seva versió per a polígons
+geodèsics (corol·lari \ref{cor:poligongeod}) amb $K\equiv-1$ (proposició
+\ref{prop:Kmenys1}):
+\[
+   \sum_{i=1}^{n}\alpha_i=(n-2)\pi+\iint_{P}K\dd S=(n-2)\pi-\operatorname{\text{Àrea}}(P).
+\]
+Aïllant l'àrea s'obté la fórmula. El cas $n=3$ dóna el triangle.
+\end{proof}
+
+\begin{observacio}
+La fórmula té dues conseqüències sorprenents. La suma dels angles d'un triangle
+hiperbòlic és sempre \emph{menor} que $\pi$ (el defecte angular és igual a l'àrea), i
+l'àrea d'un triangle queda determinada només pels seus angles i no pot superar mai
+$\pi$. No hi ha, doncs, triangles hiperbòlics arbitràriament grans amb angles fixats,
+en contrast total amb la geometria euclidiana.
+\end{observacio}
+
+\subsection{Isometries del semiplà}
+
+Les isometries del pla hiperbòlic són les aplicacions $H\to H$ que preserven la
+mètrica $g$ (i, per tant, les distàncies i les geodèsiques). Se'n descriuen unes
+quantes de manera elemental.
+
+\begin{proposicio}[Isometries elementals]\label{prop:isometriesH}
+Les aplicacions següents són isometries de $(H,g)$:
+\begin{enumerate}[label=(\roman*)]
+  \item les translacions horitzontals $T_a(x,y)=(x+a,y)$, $a\in\R$;
+  \item les dilatacions $D_\lambda(x,y)=(\lambda x,\lambda y)$, $\lambda>0$;
+  \item la reflexió $R(x,y)=(-x,y)$;
+  \item les inversions respecte de circumferències centrades a l'eix $\{y=0\}$, com
+        ara $R_0(x,y)=\dfrac{(x,y)}{x^2+y^2}$.
+\end{enumerate}
+\end{proposicio}
+
+\begin{proof}[Justificació dels casos elementals]
+Per a $T_a$ i $R$ la comprovació és immediata, ja que ni la diferencial ni la
+coordenada $y$ canvien i $g$ només depèn de $y$. Per a la dilatació $D_\lambda$,
+escrivint $(\bar x,\bar y)=(\lambda x,\lambda y)$ tenim
+$\dd\bar x^2+\dd\bar y^2=\lambda^2(\dd x^2+\dd y^2)$ i $\bar y^2=\lambda^2 y^2$, de
+manera que
+\[
+   \frac{\dd\bar x^2+\dd\bar y^2}{\bar y^2}
+   =\frac{\lambda^2(\dd x^2+\dd y^2)}{\lambda^2 y^2}
+   =\frac{\dd x^2+\dd y^2}{y^2},
+\]
+i el factor $\lambda^2$ es cancel·la. El cas de la inversió es comprova de manera
+anàloga amb un càlcul una mica més llarg.
+\end{proof}
+
+\begin{observacio}
+Identificant $H$ amb el semiplà complex superior, el grup complet d'isometries que
+preserven l'orientació és el grup de les transformacions de Möbius reals
+\[
+   z\longmapsto \frac{az+b}{cz+d},\qquad a,b,c,d\in\R,\quad ad-bc=1,
+\]
+és a dir $PSL(2,\R)$. Les translacions i les dilatacions anteriors en són casos
+particulars, i $PSL(2,\R)$ està generat per aquestes juntament amb l'aplicació
+$z\mapsto-1/z$ (holomorfa, i per tant directa). En canvi les inversions
+$z\mapsto1/\bar z$ i la reflexió $z\mapsto-\bar z$ són antiholomorfes: inverteixen
+l'orientació i \emph{no} pertanyen a $PSL(2,\R)$. El grup complet d'isometries,
+que inclou també aquestes, és $PGL(2,\R)\cong PSL(2,\R)\rtimes\Z/2$, i tota
+isometria directa és composició de translacions, dilatacions i un nombre
+\emph{parell} d'inversions o reflexions. Aquest grup actua transitivament sobre
+$H$ i sobre les geodèsiques, cosa que confirma l'homogeneïtat del pla hiperbòlic.
+\end{observacio}
+
+\subsection{El model de l'hiperboloide de Minkowski}
+
+Un segon model, especialment simètric, viu a l'espai de Minkowski i té l'avantatge
+que les geodèsiques hi apareixen com a seccions planes, en analogia perfecta amb els
+cercles màxims de l'esfera.
+
+\begin{definicio}[Espai de Minkowski i hiperboloide]
+L'\emph{espai de Minkowski} $\R^{2,1}$ és $\R^3$ dotat de la forma bilineal simètrica
+no definida
+\[
+   h \;=\; \dd x^2+\dd y^2-\dd z^2 .
+\]
+L'\emph{hiperboloide hiperbòlic} és el full superior
+\[
+   \mathbb{H}=\{(x,y,z)\in\R^3 : x^2+y^2-z^2=-1,\ z\ge 1\}.
+\]
+\end{definicio}
+
+\begin{proposicio}
+La restricció $g=\iota^{*}h$ de la forma de Minkowski a $\mathbb{H}$ (on $\iota$ és
+la inclusió) és definida positiva; per tant $(\mathbb{H},g)$ és una superfície
+riemanniana. A més $(\mathbb{H},g)$ és isomètric al pla hiperbòlic $(H,g)$, i les
+seves geodèsiques són les interseccions de $\mathbb{H}$ amb els plans que passen per
+l'origen.
+\end{proposicio}
+
+\begin{observacio}
+Tot i que $h$ no és definida positiva a $\R^3$, es restringeix a un producte escalar
+autèntic sobre cada pla tangent de $\mathbb{H}$, perquè el vector normal (en el sentit
+de Minkowski) a l'hiperboloide és de tipus temporal. El model de l'hiperboloide fa
+transparent l'analogia amb l'esfera: així com $S^2$ és el conjunt de vectors de norma
+euclidiana $1$ i les geodèsiques en són les seccions planes pel centre, $\mathbb{H}$
+és el conjunt de vectors de ``norma de Minkowski'' $-1$ (amb $z\ge1$) i les seves
+geodèsiques també són seccions planes centrals. Existeixen encara altres models
+equivalents, com el disc de Poincaré i el model de Beltrami--Klein, cadascun útil
+per a propòsits diferents.
+\end{observacio}

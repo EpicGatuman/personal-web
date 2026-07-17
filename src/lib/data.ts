@@ -1,196 +1,176 @@
+// Language-neutral facts. Localized copy (blurbs, notes, descriptions) lives in i18n.tsx, keyed by id.
+
 export const profile = {
-  name: "Matías",
-  handle: "matias",
-  location: "Barcelona, ES",
-  timezone: "Europe/Madrid",
-  email: "hi@matias.dev",
-  github: "EpicGatuman",
-  telegram: "@matzz",
+  name: "Matías Mora Molina",
+  short: "Matías Mora",
+  email: "matiasmoramolina17@gmail.com",
+  github: "matiasmoram",
+  githubUrl: "https://github.com/matiasmoram",
+  linkedin: "https://www.linkedin.com/in/matiasmoramolina/",
 };
-
-export const manifesto = `I build things that turn data into decisions. Most days that means stitching optimization, ML, and unglamorous infrastructure into something that actually ships.`;
-
-export const heroTagline = {
-  text: "Data scientist and mathematician working at the seam of optimization, forecasting, and the messy real world.",
-};
-
-export type Honour = {
-  rank: string;
-  title: string;
-  arena: string;
-  year: string;
-  opponents: string;
-  result: string;
-  status: "won" | "in-progress" | "filed";
-};
-
-export const honours: Honour[] = [
-  {
-    rank: "S",
-    title: "AA1 · Kaggle Liver",
-    arena: "UPC Barcelona",
-    year: "2025",
-    opponents: "30+ cohort teams",
-    result: "2nd place",
-    status: "won",
-  },
-  {
-    rank: "A",
-    title: "TDR Recommenders",
-    arena: "Universitat de Lleida",
-    year: "2022",
-    opponents: "All-Catalonia high-school cohort",
-    result: "UdL award",
-    status: "won",
-  },
-  {
-    rank: "??",
-    title: "Damm Smart Truck",
-    arena: "Interhack BCN, DDI Mollet",
-    year: "2026",
-    opponents: "Industry teams",
-    result: "In play",
-    status: "in-progress",
-  },
-];
-
-export const education = [
-  {
-    period: "2023 — now",
-    degree: "Dual Bachelor in Data Science Engineering and Mathematics",
-    school: "Universitat Politècnica de Catalunya (UPC) and FME Barcelona",
-    note: "CFIS-style dual track. Probability, optimization, and statistical learning by day, software by night.",
-  },
-  {
-    period: "2021 — 2023",
-    degree: "Batxillerat Científic and TDR",
-    school: "Institut, Catalonia",
-    note: "Research project on recommendation engines awarded by the Universitat de Lleida.",
-  },
-];
 
 export type Project = {
-  index: string;
+  id: string;
   title: string;
   year: string;
-  role: string;
-  href?: string;
-  blurb: string;
   tags: string[];
-  accent?: boolean;
-  award?: string;
+  href: string;
+  award?: boolean;
 };
 
 export const projects: Project[] = [
   {
-    index: "01",
+    id: "damm",
     title: "Damm Smart Truck",
     year: "2026",
-    role: "Interhack BCN, reto Damm / DDI Mollet",
-    href: "https://github.com/EpicGatuman/damm-smart-truck",
-    blurb:
-      "Joint route plus truck-loading optimizer for a real beverage distribution problem. Pairs OR-tools routing with a 3D bin-packing visualizer over Next.js, deck.gl, and three.js.",
-    tags: ["Next.js", "deck.gl", "three.js", "OR-tools"],
-    accent: true,
+    tags: ["Next.js", "deck.gl", "three.js", "OR-Tools"],
+    href: "https://github.com/matiasmoram/damm-smart-truck",
   },
   {
-    index: "02",
-    title: "ML Pipeline · Liver Disease",
+    id: "binefar",
+    title: "CD Binéfar Promotion Predictor",
+    year: "2026",
+    tags: ["Python", "Monte-Carlo", "Dixon-Coles"],
+    href: "https://github.com/matiasmoram/binefar-promotion-predictor",
+  },
+  {
+    id: "liver",
+    title: "Liver Disease ML Pipeline",
     year: "2025",
-    role: "AA1 Kaggle · UPC",
-    href: "https://github.com/EpicGatuman/ML_Pipeline_for_Liver_Disease_Prediction",
-    blurb:
-      "End-to-end ML competition pipeline: preprocessing, feature selection, imbalance handling, ensembles. Soft-voting classifier landed 2nd place against the cohort.",
-    tags: ["Python", "scikit-learn", "ensembles", "Kaggle"],
-    award: "2nd place",
+    tags: ["Python", "scikit-learn", "ensembles"],
+    href: "https://github.com/matiasmoram/ML_Pipeline_for_Liver_Disease_Prediction",
+    award: true,
   },
   {
-    index: "03",
-    title: "IPC Spain · Time Series",
+    id: "ipc",
+    title: "Spanish CPI Forecasting",
     year: "2025",
-    role: "Forecasting the Spanish CPI",
-    href: "https://github.com/EpicGatuman/Time_Series_Forecasting_IPC_Spain",
-    blurb:
-      "Univariate and multivariate forecasting of the Spanish Consumer Price Index using ARIMA, ETS, and regression with exogenous variables. Built with Marc Cascant.",
-    tags: ["R", "ARIMA", "ETS", "regression"],
+    tags: ["R", "ARIMA", "ETS"],
+    href: "https://github.com/matiasmoram/Time_Series_Forecasting_IPC_Spain",
   },
   {
-    index: "04",
-    title: "Drug Consumption · MVA",
+    id: "drug",
+    title: "Drug Consumption · Multivariate Analysis",
     year: "2025",
-    role: "Multivariate analysis · UPC",
-    href: "https://github.com/EpicGatuman/Drug_Consumption_Multivariate_Analysis",
-    blurb:
-      "Dimensionality reduction, clustering, and classification on psychological and demographic data. Focus on interpretability and real-world insight over leaderboard points.",
-    tags: ["Python", "PCA", "clustering", "classification"],
+    tags: ["Python", "PCA", "clustering"],
+    href: "https://github.com/matiasmoram/Drug_Consumption_Multivariate_Analysis",
   },
   {
-    index: "05",
+    id: "packing",
     title: "2D Strip Packing",
     year: "2024",
-    role: "Metaheuristics · UPC",
-    href: "https://github.com/EpicGatuman/PracticaAP3",
-    blurb:
-      "Exhaustive, greedy, and custom metaheuristic approaches to the 2D strip-packing problem. The conceptual prequel to Damm Smart Truck's 3D loading puzzle.",
     tags: ["C++", "metaheuristics", "OR"],
+    href: "https://github.com/matiasmoram/PracticaAP3",
   },
   {
-    index: "06",
-    title: "tdrmotorsrecomanacio",
+    id: "tdr",
+    title: "Recommender Systems · Research",
     year: "2022",
-    role: "Recommendation engines · TDR",
-    href: "https://github.com/EpicGatuman/tdrmotorsrecomanacio",
-    blurb:
-      "High-school research on the social impact of recommendation engines. Awarded by the Universitat de Lleida.",
     tags: ["research", "recommenders"],
-    award: "UdL award",
+    href: "https://github.com/matiasmoram/tdrmotorsrecomanacio",
+    award: true,
   },
 ];
 
-export const stack = [
-  "Python",
-  "R",
-  "TypeScript",
-  "C++",
-  "scikit-learn",
-  "PyTorch",
-  "NumPy",
-  "Pandas",
-  "ARIMA",
-  "OR-Tools",
-  "Next.js",
-  "React",
-  "Tailwind",
-  "deck.gl",
-  "Three.js",
-  "Motion",
-  "PostgreSQL",
-  "Docker",
-  "Linux",
-  "Git",
-  "LaTeX",
-  "Quarto",
-  "Claude Code",
-  "MCP",
+export type Role = {
+  id: string;
+  org: string;
+  location: string;
+  period: string;
+};
+
+export const experience: Role[] = [
+  { id: "prosper", org: "Prosper AI", location: "Barcelona", period: "Jun 2026 - Present" },
+  { id: "laborPt", org: "LaborAI", location: "Remote", period: "Sep 2025 - Jan 2026" },
+  { id: "laborFt", org: "LaborAI", location: "Madrid", period: "Jun 2025 - Sep 2025" },
+  { id: "ta", org: "UPC · Calculus II", location: "Barcelona", period: "2026 - 2027" },
+  { id: "tutor", org: "Maths & Physics tutoring", location: "Lleida", period: "2020 - 2023" },
+  { id: "netsfera", org: "Netsfera", location: "Lleida", period: "2022 - 2024" },
 ];
 
-export const nowItems = [
+export type Edu = {
+  id: string;
+  school: string;
+  period: string;
+  stats?: { value: string; kind: "gpa" | "ects" | "scholarship" | "grade" }[];
+};
+
+export const education: Edu[] = [
   {
-    label: "Building",
-    value:
-      "the Damm Smart Truck demo for Interhack BCN 2026, two days out from the deadline",
+    id: "cfis",
+    school: "Universitat Politècnica de Catalunya · CFIS",
+    period: "2023 - Present",
+    stats: [
+      { value: "8.69 / 10", kind: "gpa" },
+      { value: "230.5 ECTS", kind: "ects" },
+      { value: "50%", kind: "scholarship" },
+    ],
   },
   {
-    label: "Studying",
-    value:
-      "applied optimization and probabilistic forecasting at UPC Barcelona",
+    id: "bac",
+    school: "Col·legi Claver · Jesuïtes Lleida",
+    period: "2021 - 2023",
+    stats: [
+      { value: "13.8 / 14", kind: "grade" },
+      { value: "10 / 10", kind: "gpa" },
+    ],
   },
   {
-    label: "Reading",
-    value: "anything on durable workflows and small-team operating manuals",
+    id: "ushs",
+    school: "U.S. High School Dual Diploma · Florida",
+    period: "2020 - 2023",
   },
-  {
-    label: "Location",
-    value: "Barcelona, between Sant Cugat and Mollet",
-  },
+];
+
+// Matrícula d'Honor distinctions (top ~10% of the cohort), from the CFIS transcript.
+export const distinctions: string[] = [
+  "Databases",
+  "Algorithmics & Programming I",
+  "Computer Architecture I",
+  "Information Theory",
+  "Topology",
+  "Ordinary Differential Equations",
+  "Probability Theory",
+  "Partial Differential Equations",
+  "Quantum Computing",
+];
+
+export const awards: string[] = ["udl", "pedrera", "cangur", "debate", "volunteer"];
+
+export const skills = {
+  math: [
+    "Analysis",
+    "Probability",
+    "Differential equations",
+    "Differential geometry",
+    "Combinatorics",
+    "Numerical methods",
+  ],
+  interests: [
+    "PDEs",
+    "Probability theory",
+    "Mathematical machine learning",
+    "Geometry",
+    "Combinatorial structures",
+  ],
+  tools: [
+    "Python",
+    "R",
+    "C++",
+    "SQL",
+    "TypeScript",
+    "NumPy",
+    "pandas",
+    "scikit-learn",
+    "Git",
+    "Docker",
+    "LaTeX",
+  ],
+};
+
+export const languages: { name: string; levelKey: string }[] = [
+  { name: "Català", levelKey: "native" },
+  { name: "Español", levelKey: "native" },
+  { name: "English", levelKey: "professional" },
+  { name: "Deutsch", levelKey: "basic" },
 ];

@@ -1,0 +1,44 @@
+% Estil compartit dels apunts d'Equacions en Derivades Parcials (EDP)
+% Apunts originals de Matías Mora Molina · CFIS-UPC
+\usepackage[catalan]{babel}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{enumitem}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.6cm}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{B24A2E}
+\usepackage[colorlinks=true, linkcolor=accent, urlcolor=accent, citecolor=accent]{hyperref}
+
+% ---- Entorns de teorema ----
+\theoremstyle{definition}
+\newtheorem{definicio}{Definició}[section]
+\newtheorem{exemple}[definicio]{Exemple}
+\newtheorem{observacio}[definicio]{Observació}
+
+\theoremstyle{plain}
+\newtheorem{teorema}[definicio]{Teorema}
+\newtheorem{proposicio}[definicio]{Proposició}
+\newtheorem{lema}[definicio]{Lema}
+\newtheorem{corollari}[definicio]{Corol·lari}
+
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+% ---- Notació d'EDP ----
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\grad}{\nabla}
+\newcommand{\lap}{\Delta}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdt}{\partial_t}
+\newcommand{\pdx}{\partial_x}
+\DeclareMathOperator{\supp}{supp}
+\let\div\relax
+\DeclareMathOperator{\div}{div}
+\DeclareMathOperator{\erf}{erf}

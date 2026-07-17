@@ -1,0 +1,692 @@
+\chapter{Corbes}
+
+Aquest primer tema estudia els objectes geomètrics unidimensionals de
+$\R^n$: les corbes. La idea intuïtiva d'una corba és la de la trajectòria
+descrita per un punt que es mou en l'espai. Formalitzarem aquesta idea amb
+el punt de vista \emph{paramètric}, que és el més flexible i el que millor
+es generalitza a dimensions superiors, i n'extraurem els invariants que
+descriuen la forma local d'una corba: la curvatura i la torsió. El resultat
+central del tema, el teorema fonamental de les corbes, afirma que aquests
+dos invariants determinen la corba llevat de moviments rígids.
+
+\section{Definicions i propietats}
+
+Abans de definir formalment què és una corba, val la pena entendre per què
+triem el punt de vista paramètric. Una corba plana es pot descriure de tres
+maneres: de manera \emph{explícita} com a gràfica $y=f(x)$, de manera
+\emph{implícita} com a conjunt de nivell $F(x,y)=0$, o de manera
+\emph{paramètrica}. La forma explícita és massa restrictiva (una
+circumferència no és la gràfica de cap funció), la forma implícita és
+sovint difícil de manejar i, sobretot, cap de les dues es generalitza bé:
+una sola equació en tres variables defineix una superfície, no una corba.
+En canvi, el punt de vista paramètric s'estén sense esforç a qualsevol
+dimensió i captura de manera natural la idea de moviment.
+
+\begin{definicio}[Corba parametritzada]
+Una \emph{corba parametritzada} de $\R^n$ és una aplicació contínua
+$\gamma\colon I\to\R^n$, on $I\subseteq\R$ és un interval. Diem que $\gamma$
+és de classe $C^k$ si $\gamma\in C^k(I,\R^n)$. Habitualment prendrem $I$
+obert i $\gamma$ prou diferenciable (de classe $C^k$ amb $k$ gran, o $C^\infty$).
+El conjunt imatge $\gamma(I)\subseteq\R^n$ s'anomena \emph{traça} de la corba.
+\end{definicio}
+
+Convé distingir la corba (l'aplicació $\gamma$, que porta la informació del
+moviment) de la seva traça (el conjunt de punts recorreguts). Sovint, per
+abús de llenguatge, parlarem de \guillemotleft la corba\guillemotright{}
+referint-nos a la seva traça.
+
+\begin{definicio}[Corba regular]
+Una corba $\gamma\colon I\to\R^n$ de classe $C^1$ és \emph{regular} si
+$\gamma'(t)\neq 0$ per a tot $t\in I$.
+\end{definicio}
+
+La condició de regularitat exclou punts on el moviment s'atura
+instantàniament, que és on poden aparèixer singularitats de la traça
+(com ara cúspides).
+
+\begin{exemple}\label{ex:corbes-classiques}
+Les corbes següents són totes regulars:
+\begin{enumerate}[label=(\alph*)]
+\item Recta: $\gamma(t)=p+tv$, amb $v\neq 0$; aquí $\gamma'(t)=v\neq0$.
+\item Circumferència de radi $c>0$: $\gamma(t)=(c\cos t,c\sin t)$, amb
+$\gamma'(t)=c(-\sin t,\cos t)$ de norma $c>0$.
+\item Hèlix circular: $\gamma(t)=(c\cos t,c\sin t,ht)$.
+\item Espiral logarítmica: $\gamma(t)=(e^{at}\cos t,e^{at}\sin t)$.
+\end{enumerate}
+En canvi, la corba $\gamma(t)=(t^2,t^3)$ \emph{no} és regular: $\gamma'(0)=0$,
+i la traça presenta una cúspide a l'origen.
+\end{exemple}
+
+\begin{definicio}[Canvi de paràmetre i reparametrització]
+Siguin $I,J$ intervals oberts. Un \emph{canvi de paràmetre} és un
+difeomorfisme $\varphi\colon J\to I$, és a dir, una aplicació bijectiva de
+classe $C^k$ amb $\varphi'(s)\neq 0$ per a tot $s$ (de manera que $\varphi^{-1}$
+també és $C^k$). Donada una corba $\gamma\colon I\to\R^n$, la corba
+$\tilde\gamma=\gamma\circ\varphi\colon J\to\R^n$ és una \emph{reparametrització}
+de $\gamma$.
+\end{definicio}
+
+Com que $\varphi'$ és contínua i no s'anul·la, té signe constant. Diem que la
+reparametrització \emph{conserva l'orientació} si $\varphi'>0$ i que la
+\emph{inverteix} si $\varphi'<0$.
+
+\begin{observacio}
+Si $\gamma$ és regular i $\varphi$ és un canvi de paràmetre, aleshores
+$\tilde\gamma=\gamma\circ\varphi$ també és regular: per la regla de la cadena
+$$\tilde\gamma'(s)=\varphi'(s)\,\gamma'(\varphi(s)),$$
+i cap dels dos factors s'anul·la. La regularitat és, doncs, invariant per
+reparametritzacions.
+\end{observacio}
+
+\begin{definicio}[Vector tangent]
+El \emph{vector tangent} (o vector velocitat) de $\gamma$ en $t$ és
+$\gamma'(t)\in\R^n$. Si $\gamma'(t)\neq 0$, la \emph{recta tangent} a la corba
+en el punt $\gamma(t)$ és la recta que passa per $\gamma(t)$ amb direcció
+$\gamma'(t)$.
+\end{definicio}
+
+Geomètricament, una corba regular té dos sentits de recorregut possibles; un
+canvi de paràmetre amb $\varphi'>0$ conserva el sentit del vector tangent i un
+amb $\varphi'<0$ l'inverteix.
+
+\section{Longitud d'una corba. El paràmetre arc}
+
+\begin{definicio}[Longitud]
+Sigui $\gamma\colon[a,b]\to\R^n$ una corba i sigui
+$P=\{a=t_0<t_1<\dots<t_N=b\}$ una partició de $[a,b]$. La longitud de la
+poligonal inscrita associada a $P$ és
+$$\operatorname{long}(\gamma,P)=\sum_{i=1}^N\norm{\gamma(t_i)-\gamma(t_{i-1})}.$$
+La \emph{longitud} de $\gamma$ és el suprem
+$\operatorname{long}(\gamma)=\sup_P\operatorname{long}(\gamma,P)$ sobre totes les
+particions.
+\end{definicio}
+
+La longitud és \emph{additiva} respecte de la subdivisió de l'interval i és
+\emph{invariant per reparametritzacions} (fins i tot per homeomorfismes
+monòtons): $\operatorname{long}(\gamma\circ\varphi)=\operatorname{long}(\gamma)$.
+Per a corbes diferenciables, el suprem es calcula amb una integral.
+
+\begin{proposicio}\label{prop:longitud-integral}
+Si $\gamma\colon[a,b]\to\R^n$ és de classe $C^1$, aleshores
+$$\operatorname{long}(\gamma)=\int_a^b\norm{\gamma'(t)}\dd t.$$
+\end{proposicio}
+
+\begin{proof}
+Per a la desigualtat $\operatorname{long}(\gamma,P)\le\int_a^b\norm{\gamma'}$,
+apliquem el teorema fonamental del càlcul a cada subinterval:
+$$\norm{\gamma(t_i)-\gamma(t_{i-1})}=\norm{\int_{t_{i-1}}^{t_i}\gamma'(t)\dd t}
+\le\int_{t_{i-1}}^{t_i}\norm{\gamma'(t)}\dd t,$$
+i sumem sobre $i$. Prenent suprem, $\operatorname{long}(\gamma)\le\int_a^b\norm{\gamma'}$.
+
+Per a la desigualtat contrària, usem que $\gamma'$ és uniformement contínua en
+el compacte $[a,b]$: donat $\varepsilon>0$ existeix $\delta>0$ tal que
+$\norm{\gamma'(t)-\gamma'(t')}<\varepsilon$ sempre que $\abs{t-t'}<\delta$. Per a
+una partició de norma menor que $\delta$, en cada subinterval
+$$\int_{t_{i-1}}^{t_i}\norm{\gamma'(t)}\dd t
+\le\norm{\gamma(t_i)-\gamma(t_{i-1})}+2\varepsilon(t_i-t_{i-1}),$$
+gràcies a la desigualtat triangular aplicada a
+$\gamma'(t)=\gamma'(\xi_i)+(\gamma'(t)-\gamma'(\xi_i))$ amb $\xi_i$ un punt del
+subinterval. Sumant, $\int_a^b\norm{\gamma'}\le\operatorname{long}(\gamma,P)+2\varepsilon(b-a)$,
+i com que $\varepsilon$ és arbitrari, $\int_a^b\norm{\gamma'}\le\operatorname{long}(\gamma)$.
+\end{proof}
+
+\begin{definicio}[Funció longitud d'arc]
+Sigui $\gamma\colon I\to\R^n$ regular de classe $C^1$ i fixem un punt base
+$t_0\in I$. La \emph{funció longitud d'arc} és
+$$s(t)=\int_{t_0}^t\norm{\gamma'(z)}\dd z.$$
+\end{definicio}
+
+\begin{definicio}[Paràmetre arc]
+Diem que $\gamma$ està \emph{parametritzada per l'arc} si $\norm{\gamma'(t)}=1$
+per a tot $t$. En aquest cas $\operatorname{long}(\gamma|_{[a,b]})=b-a$, i és
+costum denotar el paràmetre per $s$.
+\end{definicio}
+
+El paràmetre arc és el paràmetre \emph{intrínsec} de la corba: recórrer la
+corba a velocitat unitat és tant com mesurar la posició per la distància
+recorreguda al llarg de la traça. La propietat clau és que tota corba regular
+admet una tal parametrització.
+
+\begin{teorema}[Reparametrització per l'arc]\label{thm:reparam-arc}
+Tota corba regular $\gamma\colon I\to\R^n$ de classe $C^k$ ($k\ge 1$) admet una
+reparametrització per l'arc: si $s\colon I\to J$ és la funció longitud d'arc,
+aleshores $\tilde\gamma=\gamma\circ s^{-1}\colon J\to\R^n$ està parametritzada
+per l'arc. A més, qualsevol altre paràmetre arc és de la forma
+$\tilde s=\pm s+c$ (amb $+$ si es conserva l'orientació i $-$ si s'inverteix).
+\end{teorema}
+
+\begin{proof}
+Per la regularitat, $s'(t)=\norm{\gamma'(t)}>0$, de manera que $s$ és
+estrictament creixent i un difeomorfisme $C^k$ de $I$ sobre $J=s(I)$. Sigui
+$\psi=s^{-1}$; per la regla de la derivada de la inversa, $\psi'=1/(s'\circ\psi)$.
+Aleshores
+$$\tilde\gamma'(s)=\gamma'(\psi(s))\,\psi'(s)
+=\frac{\gamma'(\psi(s))}{\norm{\gamma'(\psi(s))}},$$
+que té norma $1$. Per a la unicitat, si $\tilde\gamma=\gamma\circ\varphi$ és
+també per l'arc, derivant $\norm{\tilde\gamma'}=1$ dona
+$\abs{\varphi'}\,\norm{\gamma'(\varphi)}=1$, però $\norm{\gamma'(\varphi)}=1/\abs{\psi'}$,
+d'on $\tfrac{d}{d\tilde s}s(\varphi(\tilde s))=\pm 1$ i per tant
+$\tilde s=\pm s+c$.
+\end{proof}
+
+\begin{exemple}[Circumferència]
+Per a $\gamma(t)=(c\cos t,c\sin t)$ tenim $\norm{\gamma'}=c$, de manera que
+$s=ct$ i la reparametrització per l'arc és
+$\tilde\gamma(s)=\bigl(c\cos\tfrac sc,\,c\sin\tfrac sc\bigr)$.
+\end{exemple}
+
+\begin{exemple}[Paràbola]\label{ex:parabola-arc}
+Per a $\gamma(t)=(t,t^2)$ tenim $\norm{\gamma'(t)}=\sqrt{1+4t^2}$, i doncs
+$s(t)=\int_0^t\sqrt{1+4z^2}\dd z$. Aquesta integral té primitiva elemental,
+però la seva inversa $t(s)$ no és pràctica. Aquest fet és típic: rarament es
+pot invertir $s(t)$ de manera tancada. La solució, que desenvoluparem a la
+secció següent, és no invertir mai $s(t)$ i treballar directament amb
+$$\frac{ds}{dt}=\sqrt{1+4t^2},\qquad\frac{dt}{ds}=\frac{1}{\sqrt{1+4t^2}}.$$
+\end{exemple}
+
+\section{Curvatura}
+
+Per motivar la curvatura, considerem una corba $\gamma$ parametritzada per
+l'arc i el seu desenvolupament de Taylor al voltant de $s_0$:
+$$\gamma(s_0+h)=\gamma(s_0)+\gamma'(s_0)\,h+\tfrac12\gamma''(s_0)\,h^2+O(h^3).$$
+Els dos primers termes descriuen la recta tangent; la desviació de la corba
+respecte d'aquesta recta està governada, a primer ordre no trivial, per
+$\gamma''(s_0)$. La curvatura mesura precisament la magnitud d'aquesta desviació.
+
+\begin{definicio}[Curvatura]
+Per a una corba $\gamma$ parametritzada per l'arc, la \emph{curvatura} en $s$ és
+$$\kappa(s)=\norm{\gamma''(s)}.$$
+\end{definicio}
+
+\begin{proposicio}\label{prop:kappa-recta}
+Una corba regular té traça continguda en una recta si i només si $\kappa\equiv0$.
+\end{proposicio}
+
+\begin{proof}
+Suposem $\gamma$ per l'arc. Si la traça és una recta, $\gamma(s)=p+sv$ amb
+$\norm v=1$, de manera que $\gamma''\equiv0$ i $\kappa\equiv0$. Recíprocament,
+si $\kappa\equiv0$ aleshores $\gamma''\equiv0$; integrant dues vegades,
+$\gamma(s)=p+sv$ amb $v=\gamma'(s_0)$, que és una recta. Com que la curvatura
+no depèn de la parametrització per l'arc triada (vegeu
+l'observació \ref{obs:kappa-invariant}), el resultat val per a qualsevol
+parametrització regular.
+\end{proof}
+
+En la pràctica la corba no ve donada per l'arc, sinó per un paràmetre
+qualsevol $t$. La idea clau, deguda essencialment a la regla de la cadena, és
+la següent: si volem una derivada respecte de $s$, escrivim
+$\frac{d}{ds}=\frac{dt}{ds}\frac{d}{dt}=\frac{1}{\norm{\gamma'}}\frac{d}{dt}$, és a
+dir, \guillemotleft mantenim $t$ i multipliquem per $t'(s)$\guillemotright. Amb
+això s'obtenen fórmules còmodes que eviten la integral intractable de
+l'exemple \ref{ex:parabola-arc}.
+
+\begin{proposicio}[Curvatura en paràmetre arbitrari]\label{prop:kappa-arbitrari}
+Sigui $\gamma$ una corba regular en un paràmetre qualsevol $t$. Aleshores
+$$\kappa=\frac{\norm{\gamma'\times\gamma''}}{\norm{\gamma'}^3}\quad(n=3),
+\qquad
+\kappa=\frac{\abs{x'y''-y'x''}}{(x'^2+y'^2)^{3/2}}\quad(\text{corbes planes}).$$
+\end{proposicio}
+
+\begin{proof}
+Escrivim $v=\norm{\gamma'}=ds/dt$. Amb $\dot\gamma=\gamma'$ i les derivades
+respecte de $t$, la regla de la cadena dona
+$$\frac{d\gamma}{ds}=\frac{\dot\gamma}{v},\qquad
+\frac{d^2\gamma}{ds^2}=\frac{d}{ds}\!\left(\frac{\dot\gamma}{v}\right)
+=\frac{1}{v}\frac{d}{dt}\!\left(\frac{\dot\gamma}{v}\right)
+=\frac{(\dot\gamma\cdot\dot\gamma)\ddot\gamma-(\dot\gamma\cdot\ddot\gamma)\dot\gamma}{v^4},$$
+on hem usat $\dot v=(\dot\gamma\cdot\ddot\gamma)/v$. Aleshores
+$\kappa=\norm{d^2\gamma/ds^2}$. En dimensió $3$, aplicant la identitat del doble
+producte vectorial $a\times(b\times c)=(a\cdot c)b-(a\cdot b)c$ amb
+$p=\dot\gamma\times(\ddot\gamma\times\dot\gamma)=(\dot\gamma\cdot\dot\gamma)\ddot\gamma-(\dot\gamma\cdot\ddot\gamma)\dot\gamma$,
+tenim que el numerador és $p$; a més
+$\norm p=\norm{\dot\gamma}\,\norm{\ddot\gamma\times\dot\gamma}$ perquè
+$\ddot\gamma\times\dot\gamma\perp\dot\gamma$. Substituint $v=\norm{\dot\gamma}$
+s'obté la fórmula anunciada. El cas pla surt de considerar la corba dins de
+$\R^3$ amb tercera coordenada nul·la: $\gamma'\times\gamma''=(0,0,x'y''-y'x'')$.
+\end{proof}
+
+\begin{exemple}[Circumferència de radi $R$]
+Per a $\gamma(s)=(R\cos\tfrac sR,R\sin\tfrac sR)$ (per l'arc) es té
+$\kappa=\norm{\gamma''}=1/R$: com més petit el radi, més gran la curvatura,
+tal com esperàvem.
+\end{exemple}
+
+\begin{exemple}[Paràbola, represa]
+Amb la proposició \ref{prop:kappa-arbitrari} i sense cap integral, per a
+$\gamma(t)=(t,t^2)$ tenim $\gamma'=(1,2t)$, $\gamma''=(0,2)$, i doncs
+$$\kappa(t)=\frac{\abs{1\cdot2-2t\cdot0}}{(1+4t^2)^{3/2}}
+=\frac{2}{(1+4t^2)^{3/2}}.$$
+La curvatura és màxima al vèrtex $t=0$ i decreix cap a $0$ als extrems.
+\end{exemple}
+
+\begin{observacio}\label{obs:kappa-invariant}
+La curvatura no depèn del paràmetre arc concret que triem. En efecte, si
+$\tilde s=\pm s+c$, aleshores $\tilde\gamma''=\gamma''$ i per tant
+$\kappa$ és la mateixa. Igualment, $\kappa$ és invariant per moviments rígids
+(vegeu el lema \ref{lema:invariancia-moviments}).
+\end{observacio}
+
+\section{Corbes planes}
+
+Comencem amb un lema elemental però omnipresent: la regla del producte per al
+producte escalar. És el motor de gairebé totes les derivacions de Frenet que
+seguiran.
+
+\begin{lema}\label{lema:producte-escalar}
+Siguin $v,w\colon I\to\R^n$ de classe $C^1$. Aleshores:
+\begin{enumerate}[label=(\roman*)]
+\item $\dfrac{d}{dt}\inner{v}{w}=\inner{v'}{w}+\inner{v}{w'}$;
+\item si $\norm{v}\equiv1$, aleshores $\inner{v}{v'}=0$ (és a dir, $v'\perp v$).
+\end{enumerate}
+\end{lema}
+
+\begin{proof}
+La part (i) és la regla del producte aplicada component a component. Per a (ii),
+si $\norm v^2=\inner vv\equiv1$, derivant amb (i) obtenim
+$2\inner{v}{v'}=0$.
+\end{proof}
+
+Sigui ara $\gamma\colon I\to\R^2$ regular, parametritzada per l'arc.
+
+\begin{definicio}[Dièdre de Frenet en el pla]
+El \emph{vector tangent unitari} és $T(s)=\gamma'(s)$. El \emph{vector normal
+unitari} $N(s)$ és l'únic vector unitari tal que $(T,N)$ és una base ortonormal
+positiva; explícitament, $N$ és $T$ girat un angle $+\pi/2$,
+$$N=\begin{pmatrix}0&-1\\1&0\end{pmatrix}T.$$
+\end{definicio}
+
+Per la part (ii) del lema \ref{lema:producte-escalar}, $T'\perp T$, de manera
+que $T'$ és múltiple de $N$. Això justifica la definició següent.
+
+\begin{definicio}[Curvatura amb signe]
+La \emph{curvatura amb signe} és l'escalar $k(s)$ tal que $T'(s)=k(s)N(s)$. La
+curvatura sense signe és $\kappa=\abs k=\norm{T'}=\norm{\gamma''}$.
+\end{definicio}
+
+La distinció respecte del cas general és que ara la curvatura porta signe: el
+signe de $k$ indica cap a quin costat gira la corba (positiu cap a l'esquerra,
+en el sentit de $N$), mentre que la magnitud indica com de ràpid gira.
+
+\begin{observacio}
+Existeix un altre conveni força habitual en què es pren $k=\norm{T'}\ge0$ i
+$N=T'/\norm{T'}$. Amb aquell conveni la curvatura mai no és negativa i el
+normal apunta sempre cap al costat còncau. Convé tenir-ho present: una solució
+amb el signe canviat pot ser simplement l'altre conveni.
+\end{observacio}
+
+\begin{proposicio}[Fórmules de Frenet en el pla]\label{prop:frenet-pla}
+Per a una corba plana regular parametritzada per l'arc,
+$$T'=kN,\qquad N'=-kT,\qquad
+(T'\;N')=(T\;N)\begin{pmatrix}0&-k\\k&0\end{pmatrix}.$$
+\end{proposicio}
+
+\begin{proof}
+La primera igualtat és la definició de $k$. Per a la segona, com que
+$\norm N\equiv1$ tenim $N'\perp N$ (lema \ref{lema:producte-escalar}), i per tant
+$N'=\lambda T$ per a cert escalar $\lambda$. Derivant la relació
+$\inner{T}{N}=0$ obtenim $\inner{T'}{N}+\inner{T}{N'}=0$, és a dir
+$k+\lambda=0$, d'on $\lambda=-k$.
+\end{proof}
+
+\begin{observacio}
+En paràmetre arbitrari, la curvatura amb signe d'una corba plana és
+$$k=\frac{x'y''-y'x''}{(x'^2+y'^2)^{3/2}}$$
+(sense valor absolut), i $\kappa=\abs k$.
+\end{observacio}
+
+\begin{exemple}[Espiral logarítmica]
+Considerem $\gamma(t)=(e^t\cos t,e^t\sin t)$. Es té
+$\norm{\gamma'(t)}=\sqrt2\,e^t$, de manera que
+$s(t)=\sqrt2(e^t-1)$ (prenent $t_0=0$). Un càlcul amb la fórmula anterior dona
+$$k(s)=\frac{1}{s+\sqrt2}.$$
+Quan $t\to-\infty$ la corba espiraleja cap a l'origen: la longitud d'aquesta
+branca és finita (igual a $\sqrt2$) i la curvatura tendeix a infinit.
+\end{exemple}
+
+Introduïm ara l'\emph{angle de gir}, que codifica la direcció del tangent.
+
+\begin{proposicio}[Angle de gir]\label{prop:angle-gir}
+Sigui $\gamma\colon I\to\R^2$ regular per l'arc i sigui $\theta_0$ tal que
+$\gamma'(s_0)=(\cos\theta_0,\sin\theta_0)$. Aleshores existeix una única funció
+contínua $\theta\colon I\to\R$ (de la mateixa classe que $\gamma'$) amb
+$$\gamma'(s)=(\cos\theta(s),\sin\theta(s)),\qquad\theta(s_0)=\theta_0,$$
+i a més $k(s)=\theta'(s)$.
+\end{proposicio}
+
+\begin{proof}
+Identifiquem $\R^2\cong\mathbb{C}$ i considerem l'aplicació de recobriment
+$\pi\colon\R\to S^1$, $\theta\mapsto e^{i\theta}$. Com que $\gamma'\colon I\to S^1$
+és una aplicació contínua (de fet $C^{k-1}$) i $I$ és simplement connex, el
+teorema d'aixecament de camins dona una única funció contínua $\theta$ amb
+$e^{i\theta(s)}=\gamma'(s)$ i $\theta(s_0)=\theta_0$; l'aixecament té la mateixa
+regularitat que $\gamma'$. Derivant $\gamma'=e^{i\theta}$ obtenim
+$\gamma''=i\theta'e^{i\theta}=\theta'\,(iT)=\theta'N$, i comparant amb
+$T'=kN$ resulta $k=\theta'$.
+\end{proof}
+
+\begin{teorema}[Teorema fonamental de les corbes planes]\label{thm:fonamental-pla}
+Sigui $I\subseteq\R$ un interval obert i $k\colon I\to\R$ de classe $C^\infty$.
+\begin{enumerate}[label=(\alph*)]
+\item Existeix una corba $\gamma\colon I\to\R^2$ parametritzada per l'arc amb
+curvatura amb signe $k$.
+\item Si $\tilde\gamma$ és una altra tal corba, aleshores $\tilde\gamma=M\circ\gamma$
+per a un moviment rígid directe (isometria que conserva l'orientació) $M$ de
+$\R^2$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(a) Fixem $s_0\in I$ i definim
+$$\theta(s)=\int_{s_0}^s k(u)\dd u,\qquad
+\gamma(s)=\left(\int_{s_0}^s\cos\theta(u)\dd u,\ \int_{s_0}^s\sin\theta(u)\dd u\right).$$
+Aleshores $\gamma'=(\cos\theta,\sin\theta)$ té norma $1$, així que $\gamma$ està
+per l'arc, i per la proposició \ref{prop:angle-gir} la seva curvatura amb signe
+és $\theta'=k$.
+
+(b) Sigui $\tilde\gamma$ una altra corba per l'arc amb curvatura $k$ i sigui
+$\tilde\theta$ el seu angle de gir. Com que $\tilde\theta'=k=\theta'$, tenim
+$\tilde\theta=\theta+\alpha$ per a una constant $\alpha$. Per tant
+$\tilde\gamma'=e^{i\alpha}\gamma'$ (multiplicació complexa, que és la rotació
+$R_\alpha$), i integrant, $\tilde\gamma=R_\alpha\gamma+b$ per a un vector
+constant $b$. L'aplicació $M(x)=R_\alpha x+b$ és el moviment rígid directe
+buscat.
+\end{proof}
+
+\subsection*{Corbes tancades i curvatura total}
+
+\begin{definicio}[Corba tancada]
+Una corba regular $\gamma\colon\R\to\R^2$ és \emph{tancada} de període $L$ si és
+$L$-periòdica (amb totes les derivades). És \emph{simple} si $\gamma|_{[0,L)}$
+és injectiva. Sempre podem suposar-la parametritzada per l'arc, i aleshores
+$L=\operatorname{long}(\gamma|_{[0,L)})$ és la longitud total.
+\end{definicio}
+
+\begin{proposicio}[Curvatura total]\label{prop:curvatura-total}
+Per a una corba regular per l'arc, tancada de període $L$,
+$$\int_0^L k(s)\dd s=2\pi m,\qquad m\in\Z.$$
+\end{proposicio}
+
+\begin{proof}
+Per la proposició \ref{prop:angle-gir}, $\int_0^L k=\theta(L)-\theta(0)$. Com que
+$\gamma'$ és $L$-periòdica, $e^{i\theta(L)}=\gamma'(L)=\gamma'(0)=e^{i\theta(0)}$,
+de manera que $\theta(L)-\theta(0)$ és un múltiple enter de $2\pi$.
+\end{proof}
+
+L'enter $m$ s'anomena \emph{índex de rotació} de la corba: compta el nombre net
+de voltes que dona el vector tangent. El resultat clàssic següent el fixa per a
+corbes simples.
+
+\begin{teorema}[Teorema de rotació de les tangents]\label{thm:rotacio}
+Si a més $\gamma$ és simple i està orientada positivament (en sentit
+antihorari), aleshores $m=1$, és a dir $\int_0^L k\dd s=2\pi$.
+\end{teorema}
+
+\begin{proof}[Idea de la demostració (Hopf)]
+L'índex $m$ és el grau de l'aplicació $s\mapsto T(s)=e^{i\theta(s)}$ de la
+circumferència $\R/L\Z$ en $S^1$. La idea de Hopf consisteix a considerar
+l'aplicació secant $e(s_1,s_2)=\frac{\gamma(s_2)-\gamma(s_1)}{\norm{\gamma(s_2)-\gamma(s_1)}}$
+sobre el triangle $\{0\le s_1\le s_2\le L\}$, que estén amb continuïtat el
+tangent (a la diagonal $s_1=s_2$). Prenent com a punt base un punt d'ordenada
+mínima, sobre el qual tota la corba queda a un costat, es calcula que el grau
+val $+1$. Els detalls topològics es poden trobar a qualsevol text de geometria
+diferencial de corbes i superfícies.
+\end{proof}
+
+\section{Corbes a l'espai}
+
+Sigui ara $\gamma\colon I\to\R^3$ regular, parametritzada per l'arc, amb
+$\kappa(s)=\norm{\gamma''(s)}>0$ per a tot $s$. Una corba que compleix aquesta
+darrera condició s'anomena \emph{birregular} (o corba de Frenet). La hipòtesi
+$\kappa>0$ garanteix que el vector normal està ben definit.
+
+\begin{definicio}[Tríedre de Frenet]
+Per a una corba birregular per l'arc definim:
+\begin{itemize}
+\item el \emph{tangent unitari} $T=\gamma'$;
+\item el \emph{normal principal} $N=\dfrac{T'}{\norm{T'}}=\dfrac{\gamma''}{\kappa}$,
+de manera que $T'=\kappa N$;
+\item el \emph{binormal} $B=T\times N$.
+\end{itemize}
+El sistema $(T,N,B)$ és una base ortonormal positiva de $\R^3$, anomenada
+\emph{tríedre de Frenet}.
+\end{definicio}
+
+Del lema \ref{lema:producte-escalar} surt que $B'\perp B$; a més, com que
+$B'=T'\times N+T\times N'=\kappa\,N\times N+T\times N'=T\times N'$, tenim
+$B'\perp T$. Per tant $B'$ és múltiple de $N$.
+
+\begin{definicio}[Torsió]
+La \emph{torsió} és l'escalar $\tau(s)$ tal que $B'(s)=-\tau(s)N(s)$.
+\end{definicio}
+
+Intuïtivament, la torsió mesura com de ràpid la corba s'aparta del seu pla
+osculador: el signe de $\tau$ indica cap a quin costat s'inclina aquest pla a
+mesura que avancem al llarg de la corba.
+
+\begin{teorema}[Fórmules de Frenet--Serret]\label{thm:frenet-serret}
+Per a una corba birregular parametritzada per l'arc $\gamma\colon I\to\R^3$,
+$$T'=\kappa N,\qquad N'=-\kappa T+\tau B,\qquad B'=-\tau N,$$
+o en forma matricial
+$$(T'\;N'\;B')=(T\;N\;B)\begin{pmatrix}0&-\kappa&0\\\kappa&0&-\tau\\0&\tau&0\end{pmatrix}.$$
+\end{teorema}
+
+\begin{proof}
+La primera i la tercera igualtats són les definicions de $\kappa$ i $\tau$. Per
+a la del mig, escrivim $N=B\times T$ i derivem:
+$$N'=B'\times T+B\times T'=(-\tau N)\times T+B\times(\kappa N)
+=\tau\,(T\times N)+\kappa\,(B\times N)=\tau B-\kappa T,$$
+on hem usat $N\times T=-B$ i $B\times N=-T$ (que se segueixen de ser $(T,N,B)$
+una base ortonormal positiva). La matriu és antisimètrica, cosa que reflecteix
+que el tríedre roman ortonormal en tot moment.
+\end{proof}
+
+\begin{observacio}
+La torsió, com la curvatura, és independent del paràmetre arc triat. A més, per
+la proposició \ref{prop:kappa-recta}, $\kappa\equiv0$ caracteritza les rectes.
+\end{observacio}
+
+\begin{proposicio}\label{prop:planar-tau}
+Una corba birregular $\gamma\colon I\to\R^3$ té traça continguda en un pla si i
+només si $\tau\equiv0$.
+\end{proposicio}
+
+\begin{proof}
+Si la traça és plana, el pla osculador $\operatorname{span}\{T,N\}$ és sempre el
+mateix pla i el binormal $B$, normal a aquest pla, és constant; per tant
+$B'=0$, és a dir $\tau\equiv0$. Recíprocament, si $\tau\equiv0$ aleshores $B'=0$,
+de manera que $B$ és un vector constant $B_0$. Considerem la funció
+$f(s)=\inner{\gamma(s)-\gamma(s_0)}{B_0}$: la seva derivada és
+$\inner{T}{B_0}=0$, així que $f$ és constant i val $0$ en $s_0$. Per tant
+$\inner{\gamma(s)-\gamma(s_0)}{B_0}=0$ per a tot $s$, és a dir, la traça és dins
+del pla que passa per $\gamma(s_0)$ amb normal $B_0$.
+\end{proof}
+
+Com en el cas pla, sovint la corba ve donada en un paràmetre arbitrari. Les
+fórmules següents eviten de nou el pas per l'arc.
+
+\begin{proposicio}[Tríedre i invariants en paràmetre arbitrari]\label{prop:frenet-arbitrari}
+Per a una corba birregular $\gamma$ en un paràmetre qualsevol,
+$$T=\frac{\gamma'}{\norm{\gamma'}},\qquad
+B=\frac{\gamma'\times\gamma''}{\norm{\gamma'\times\gamma''}},\qquad
+N=B\times T,$$
+$$\kappa=\frac{\norm{\gamma'\times\gamma''}}{\norm{\gamma'}^3},\qquad
+\tau=\frac{(\gamma'\times\gamma'')\cdot\gamma'''}{\norm{\gamma'\times\gamma''}^2}.$$
+Els plans associats són l'\emph{osculador} $\operatorname{span}\{T,N\}$, el
+\emph{normal} $\operatorname{span}\{N,B\}$ i el \emph{rectificant}
+$\operatorname{span}\{T,B\}$.
+\end{proposicio}
+
+\begin{proof}
+La fórmula de $\kappa$ ja és la proposició \ref{prop:kappa-arbitrari}. Per a la
+resta escrivim $\gamma'=vT$ amb $v=\norm{\gamma'}$; derivant i usant
+Frenet--Serret,
+$$\gamma''=v'T+v^2\kappa N,\qquad
+\gamma'''=(v''-v^3\kappa^2)T+(3vv'\kappa+v^2\kappa')N+v^3\kappa\tau B.$$
+D'aquí $\gamma'\times\gamma''=v^3\kappa\,(T\times N)=v^3\kappa B$, cosa que dona
+les expressions de $B$ i de $\kappa$. Finalment
+$(\gamma'\times\gamma'')\cdot\gamma'''=v^3\kappa\cdot v^3\kappa\tau=v^6\kappa^2\tau
+=\norm{\gamma'\times\gamma''}^2\tau$, d'on la fórmula de $\tau$.
+\end{proof}
+
+\begin{exemple}[Hèlix circular]
+Sigui $\gamma(t)=(a\cos t,a\sin t,bt)$ amb $a>0$, i escrivim $c=\sqrt{a^2+b^2}$.
+Llavors $\gamma'=(-a\sin t,a\cos t,b)$ té norma constant $c$, de manera que la
+corba està parametritzada per un múltiple de l'arc. Amb $\gamma''=(-a\cos t,-a\sin t,0)$
+i $\gamma'''=(a\sin t,-a\cos t,0)$, la proposició \ref{prop:frenet-arbitrari}
+dona
+$$\kappa=\frac{a}{a^2+b^2},\qquad\tau=\frac{b}{a^2+b^2},$$
+totes dues constants. Recíprocament, es pot demostrar que les úniques corbes
+amb curvatura i torsió constants no nul·les són les hèlices circulars.
+\end{exemple}
+
+\begin{lema}[Invariància per moviments rígids]\label{lema:invariancia-moviments}
+Sigui $M(x)=Rx+a$ un moviment rígid de $\R^3$ amb $R\in SO(3)$, i sigui
+$\tilde\gamma=M\circ\gamma$. Aleshores $\tilde\gamma$ és birregular per l'arc,
+$(\tilde T,\tilde N,\tilde B)=(RT,RN,RB)$, i $\tilde\kappa=\kappa$,
+$\tilde\tau=\tau$.
+\end{lema}
+
+\begin{proof}
+Com que $R$ és ortogonal, $\tilde\gamma'=R\gamma'$ té la mateixa norma que
+$\gamma'$, i doncs $\tilde\gamma$ està per l'arc i $\tilde T=RT$. Derivant,
+$\tilde\gamma''=R\gamma''$, així que $\tilde\kappa=\norm{R\gamma''}=\norm{\gamma''}=\kappa$
+i $\tilde N=R\gamma''/\kappa=RN$. Com que $R\in SO(3)$ preserva el producte
+vectorial, $\tilde B=\tilde T\times\tilde N=R(T\times N)=RB$. Finalment, de
+$\tilde B'=RB'=R(-\tau N)=-\tau\tilde N$ surt $\tilde\tau=\tau$.
+\end{proof}
+
+\section{El teorema d'existència i unicitat}
+
+El teorema fonamental de les corbes a l'espai afirma que la curvatura i la
+torsió, com a funcions del paràmetre arc, determinen la corba llevat de
+moviments rígids. La demostració es recolza en un lema d'àlgebra lineal sobre
+sistemes d'equacions diferencials amb matriu antisimètrica.
+
+\begin{lema}\label{lema:ortogonal-ODE}
+Sigui $A(s)$ una família $C^k$ de matrius antisimètriques $3\times3$. La solució
+del problema de valor inicial $G'=A G$, $G(s_0)=I_3$, és una matriu ortogonal
+per a tot $s$.
+\end{lema}
+
+\begin{proof}
+Sigui $H=GG^{\mathsf T}$. Derivant,
+$$H'=G'G^{\mathsf T}+G(G')^{\mathsf T}=AGG^{\mathsf T}+GG^{\mathsf T}A^{\mathsf T}
+=AH-HA,$$
+usant $A^{\mathsf T}=-A$. Ara bé, la funció constant $H\equiv I_3$ també resol
+aquesta equació lineal $H'=AH-HA$ amb la mateixa condició inicial $H(s_0)=I_3$
+(ja que $AI-IA=0$). Per la unicitat de solucions d'equacions diferencials
+lineals, $H\equiv I_3$, és a dir $GG^{\mathsf T}=I_3$ i $G$ és ortogonal.
+\end{proof}
+
+\begin{teorema}[Teorema fonamental de les corbes a l'espai]\label{thm:fonamental-espai}
+Siguin $\kappa,\tau\colon I\to\R$ funcions de classe $C^\infty$ amb $\kappa>0$.
+\begin{enumerate}[label=(\alph*)]
+\item Existeix una corba $\gamma\colon I\to\R^3$ parametritzada per l'arc amb
+curvatura $\kappa$ i torsió $\tau$.
+\item Aquesta corba és única llevat de moviments rígids directes: si
+$\tilde\gamma$ n'és una altra, aleshores $\tilde\gamma=M\circ\gamma$ amb
+$M(x)=Rx+a$, $R\in SO(3)$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(a) Considerem el sistema lineal de Frenet--Serret per a la matriu
+$G=(T\;N\;B)$ (columnes els vectors del tríedre):
+$$G'=G\,A(s),\qquad
+A(s)=\begin{pmatrix}0&-\kappa&0\\\kappa&0&-\tau\\0&\tau&0\end{pmatrix},$$
+amb condició inicial $G(s_0)=I_3$ (el tríedre inicial és la base canònica).
+Com que $A$ és $C^\infty$, el sistema té una única solució $G$ definida a tot
+$I$. Transposant convenientment, l'aplicació del lema \ref{lema:ortogonal-ODE}
+(a $G^{\mathsf T}$, que satisfà $(G^{\mathsf T})'=A^{\mathsf T}G^{\mathsf T}=-A\,G^{\mathsf T}$
+amb $-A$ antisimètrica) garanteix que $G(s)$ és ortogonal per a tot $s$; a més,
+com que $\det G(s_0)=1$ i $\det G$ és continu, $G(s)\in SO(3)$ sempre. Per tant
+les columnes $T,N,B$ formen un tríedre ortonormal positiu en tot punt. Definim
+$$\gamma(s)=\gamma(s_0)+\int_{s_0}^s T(u)\dd u.$$
+Aleshores $\gamma'=T$ té norma $1$ (està per l'arc), $\gamma''=T'=\kappa N$ dona
+curvatura $\kappa$, i de $B'=-\tau N$ surt torsió $\tau$.
+
+(b) Sigui $\tilde\gamma$ una altra tal corba amb tríedre $(\tilde T,\tilde N,\tilde B)$.
+Fixem $s_0$; existeix una rotació $R\in SO(3)$ que envia el tríedre de $\gamma$
+en $s_0$ al de $\tilde\gamma$ en $s_0$. Aplicant el moviment
+$M(x)=R(x-\gamma(s_0))+\tilde\gamma(s_0)$ a $\gamma$ obtenim una corba
+$M\circ\gamma$ amb el mateix tríedre inicial que $\tilde\gamma$ i les mateixes
+$\kappa,\tau$ (lema \ref{lema:invariancia-moviments}). Els dos tríedres
+satisfan el mateix sistema lineal $G'=GA$ amb la mateixa condició inicial;
+per unicitat coincideixen a tot $I$. En particular tenen el mateix tangent, i
+com que a més comparteixen un punt, $M\circ\gamma=\tilde\gamma$.
+\end{proof}
+
+\begin{observacio}[Forma canònica local]
+Del teorema es dedueix una imatge local uniforme de qualsevol corba. Prenent el
+tríedre de Frenet en $s=0$ com a base canònica i desenvolupant per Taylor amb
+les fórmules de Frenet--Serret, s'obté
+$$x(s)=s-\tfrac{\kappa^2}{6}s^3+\cdots,\quad
+y(s)=\tfrac{\kappa}{2}s^2+\tfrac{\kappa'}{6}s^3+\cdots,\quad
+z(s)=\tfrac{\kappa\tau}{6}s^3+\cdots,$$
+on $\kappa,\kappa',\tau$ s'avaluen en $s=0$. Localment, doncs, tota corba
+s'assembla a una cúbica alabejada: la component $y$ (quadràtica) recull la
+curvatura i la component $z$ (cúbica) recull la torsió.
+\end{observacio}
+
+\section{El teorema dels quatre vèrtexs}
+
+Tanquem el tema amb un resultat clàssic sobre la forma global de les corbes
+planes tancades. Recordem que per a una corba plana tenim la curvatura amb
+signe $k$.
+
+\begin{definicio}[Vèrtex]
+Sigui $\gamma\colon[0,L]\to\R^2$ una corba tancada regular parametritzada per
+l'arc. Un \emph{vèrtex} és un punt crític de la curvatura amb signe, és a dir, un punt
+$s_0$ on $k'(s_0)=0$.
+\end{definicio}
+
+Tota corba tancada té almenys dos vèrtexs, corresponents al màxim i al mínim de
+$k$; el teorema afirma que de fet n'hi ha almenys quatre. La demostració es basa
+en el lema integral següent.
+
+\begin{lema}\label{lema:B-quatre-vertexs}
+Sigui $\gamma=(x,y)\colon[0,L]\to\R^2$ tancada regular per l'arc. Per a
+qualssevol constants $A,B,C$,
+$$\int_0^L\bigl(A\,x(s)+B\,y(s)+C\bigr)\,k'(s)\dd s=0.$$
+\end{lema}
+
+\begin{proof}
+Integrem per parts. Com que $\gamma$ i $k$ són $L$-periòdiques, els termes de
+vora s'anul·len i
+$$\int_0^L(Ax+By+C)k'\dd s=-\int_0^L(Ax'+By')k\dd s.$$
+Ara bé, de les fórmules de Frenet en el pla, amb $T=(x',y')$ i $N=(-y',x')$,
+tenim $T'=kN$, és a dir $x''=-k y'$ i $y''=k x'$. Per tant
+$k x'=y''$ i $k y'=-x''$, i
+$$-\int_0^L(Ax'+By')k\dd s=-\int_0^L\bigl(A\,y''-B\,x''\bigr)\dd s
+=-\bigl[A\,y'-B\,x'\bigr]_0^L=0,$$
+de nou per periodicitat.
+\end{proof}
+
+\begin{teorema}[Teorema dels quatre vèrtexs]\label{thm:quatre-vertexs}
+Tota corba plana simple, tancada, regular i convexa té almenys quatre vèrtexs.
+\end{teorema}
+
+\begin{proof}
+La funció $k$ és contínua i $L$-periòdica, de manera que assoleix un màxim en un
+punt $P$ i un mínim en un punt $Q$; aquests són dos vèrtexs. Suposem, per arribar
+a contradicció, que són els únics. Aleshores, recorrent la corba, $k$ creix des
+del mínim fins al màxim en un arc i decreix en l'altre: la recta $PQ$ divideix la
+corba en dos arcs en cadascun dels quals $k'$ té signe constant (i signes
+oposats entre ells).
+
+Sigui $Ax+By+C=0$ l'equació de la recta $PQ$. La funció $s\mapsto Ax(s)+By(s)+C$
+s'anul·la exactament a $P$ i $Q$ i, per la convexitat de la corba, té signe
+constant a cadascun dels dos arcs (la corba convexa queda tota a un mateix costat
+de cada recta secant només en els punts de tall). Escollint els signes de
+$A,B,C$ adequadament, el producte $(Ax+By+C)\,k'$ té el \emph{mateix} signe als
+dos arcs i no és idènticament nul. Per tant
+$$\int_0^L(Ax+By+C)\,k'\dd s\neq0,$$
+en contradicció amb el lema \ref{lema:B-quatre-vertexs}. Així, $P$ i $Q$ no poden
+ser els únics vèrtexs, i n'hi ha almenys quatre.
+\end{proof}
+
+\begin{observacio}
+El teorema és cert per a tota corba plana simple, tancada i regular, sense la
+hipòtesi de convexitat, però la demostració del cas general és considerablement
+més delicada.
+\end{observacio}

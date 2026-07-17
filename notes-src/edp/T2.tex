@@ -1,0 +1,798 @@
+\chapter{L'equació d'ones}
+
+Aquest capítol estudia l'equació d'ones unidimensional. Partirem d'un model
+físic concret, la corda vibrant, per deduir l'equació; en resoldrem el problema
+de valors inicials mitjançant la fórmula de d'Alembert; n'analitzarem les
+propietats qualitatives (dependència, influència, causalitat, ones viatgeres);
+tractarem el cas amb terme font i, tot seguit, una versió no lineal via un
+argument de punt fix; abordarem els dominis amb vora (corda semi-infinita i
+finita) pel mètode de les reflexions; i acabarem amb la conservació de l'energia
+i la unicitat en un obert de $\R^n$.
+
+Al llarg del capítol $u=u(x,t)$ designa la incògnita, $c>0$ una constant amb
+dimensions de velocitat, i escrivim indistintament $u_t=\pdt u$,
+$u_{tt}=\partial_t^2 u$, $u_x=\pdx u$, $u_{xx}=\partial_x^2 u$.
+
+\section{Deducció de l'equació}
+
+Considerem una corda elàstica i tibada, homogènia o no, que en repòs ocupa
+l'eix real. Suposem que cada punt es mou només en direcció vertical, i que
+$u(x,t)$ mesura el desplaçament vertical del punt d'abscissa $x$ a l'instant $t$.
+Sigui $\rho(x)>0$ la densitat lineal de massa i $T_0>0$ el mòdul de la tensió,
+que suposarem constant al llarg de la corda i tangent a aquesta en cada punt.
+
+\subsection{Balanç de forces}
+
+Aïllem el tram $[a,b]$ de la corda. La força vertical neta sobre aquest tram és
+la diferència entre les components verticals de la tensió als dos extrems. Si
+$\theta$ denota l'angle que forma la corda amb l'horitzontal, la component
+vertical de la tensió és $T_0\sin\theta$. Com que el pendent de la corba és
+$\tan\theta = u_x$ i només hi ha desplaçament vertical, tenim
+\[
+  \sin\theta = \frac{u_x}{\sqrt{1+u_x^2}},
+\]
+de manera que la força vertical sobre $[a,b]$ val
+\[
+  F_{[a,b]}(t)
+  = T_0\,\frac{u_x(b,t)}{\sqrt{1+u_x(b,t)^2}}
+  - T_0\,\frac{u_x(a,t)}{\sqrt{1+u_x(a,t)^2}}.
+\]
+Observem que la funció $\xi\mapsto \xi/\sqrt{1+\xi^2}$ té derivada
+$(1+\xi^2)^{-3/2}$, de manera que, per regla de la cadena,
+\[
+  \pdx\!\left(\frac{u_x}{\sqrt{1+u_x^2}}\right)
+  = \frac{u_{xx}}{(1+u_x^2)^{3/2}}.
+\]
+Pel teorema fonamental del càlcul,
+\[
+  F_{[a,b]}(t) = T_0\int_a^b \frac{u_{xx}(x,t)}{(1+u_x(x,t)^2)^{3/2}}\dd x.
+\]
+
+\subsection{Segona llei de Newton}
+
+La massa del tram $[a,b]$ és $\int_a^b\rho(x)\dd x$ i l'acceleració vertical del
+punt $x$ és $u_{tt}(x,t)$. Igualant força i massa per acceleració,
+\[
+  T_0\int_a^b \frac{u_{xx}(x,t)}{(1+u_x(x,t)^2)^{3/2}}\dd x
+  = \int_a^b \rho(x)\,u_{tt}(x,t)\dd x.
+\]
+Com que això val per a qualsevol tram $[a,b]$, els integrands han de coincidir, i
+obtenim l'equació de la corda vibrant, no lineal:
+\[
+  \boxed{\;\rho(x)\,u_{tt}
+  = T_0\,\frac{u_{xx}}{(1+u_x^2)^{3/2}}\;}
+  \qquad x\in\R,\; t\in\R.
+\]
+La no linealitat prové del terme $u_x^2$ del denominador.
+
+\subsection{Linealització}
+
+Per a oscil·lacions petites, el pendent $u_x$ és petit i podem aproximar
+\[
+  (1+u_x^2)^{-3/2} = 1 - \tfrac32 u_x^2 + O(u_x^4) \approx 1.
+\]
+Descartant els termes d'ordre superior queda $\rho\, u_{tt}= T_0\, u_{xx}$, és a
+dir, l'\emph{equació d'ones lineal homogènia}
+\[
+  \boxed{\;u_{tt} - c^2 u_{xx} = 0\;},
+  \qquad c^2 := \frac{T_0}{\rho} > 0.
+\]
+Quan $\rho$ és constant, $c$ ho és també. Dimensionalment, $u_{tt}$ té unitats de
+$\mathrm{m}/\mathrm{s}^2$ i $u_{xx}$ de $1/\mathrm{m}$, de manera que $c$ té
+unitats de velocitat, $c=\sqrt{T_0/\rho}$; veurem que $c$ és, en efecte, la
+velocitat de propagació de les pertorbacions.
+
+\section{El problema de Cauchy i la fórmula de d'Alembert}
+
+Fixem $c>0$ constant. Donades una posició inicial $g$ i una velocitat inicial
+$h$, el problema de valors inicials (o de Cauchy) per a l'equació d'ones és
+\begin{equation}\label{eq:cauchy}
+  \tag{2.1}
+  \begin{cases}
+    u_{tt} - c^2 u_{xx} = 0, & x\in\R,\; t>0,\\
+    u(x,0) = g(x), & x\in\R,\\
+    u_t(x,0) = h(x), & x\in\R.
+  \end{cases}
+\end{equation}
+
+\subsection{Resolució per factorització de l'operador}
+
+L'operador d'ones factoritza com a producte de dos operadors de transport. En
+efecte, si $u\in C^2$, pel teorema de Schwarz els termes creuats es cancel·len i
+\[
+  (\pdt - c\pdx)(\pdt + c\pdx)\,u
+  = u_{tt} + c\,u_{tx} - c\,u_{xt} - c^2 u_{xx}
+  = u_{tt} - c^2 u_{xx}.
+\]
+Introduïm la variable auxiliar $v := (\pdt + c\pdx)u = u_t + c\,u_x$. L'equació
+$u_{tt}-c^2u_{xx}=0$ equival aleshores a
+\[
+  v_t - c\,v_x = 0,
+\]
+una equació de transport a velocitat $-c$. La seva solució general és constant
+al llarg de les rectes $x+ct=\text{const}$, és a dir $v(x,t)=\psi(x+ct)$ per a
+una certa funció $\psi$ (determinada per la dada inicial de $v$).
+
+Ens queda per resoldre l'equació de transport, ara no homogènia,
+\[
+  u_t + c\,u_x = \psi(x+ct).
+\]
+La solució general es compon de la solució homogènia $\varphi(x-ct)$ més una
+solució particular. Buscant $u$ per integració al llarg de les
+característiques $x-ct=\text{const}$ (variació de constants),
+\[
+  u(x,t) = \varphi(x-ct) + \int_0^t \psi\big(x - c(t-s) + cs\big)\dd s.
+\]
+Amb el canvi $y = x - ct + 2cs$, $\dd y = 2c\dd s$, la integral esdevé
+\[
+  u(x,t) = \varphi(x-ct) + \frac{1}{2c}\int_{x-ct}^{x+ct}\psi(y)\dd y.
+\]
+Ara imposem les condicions inicials. De $u(x,0)=g(x)$ surt $\varphi=g$. Derivant
+respecte de $t$ i avaluant a $t=0$,
+\[
+  u_t(x,0) = -c\,\varphi'(x) + \psi(x) = h(x)
+  \quad\Longrightarrow\quad
+  \psi = h + c\,g'.
+\]
+Substituint,
+\[
+  u(x,t) = g(x-ct) + \frac{1}{2c}\int_{x-ct}^{x+ct}\big(h(y)+c\,g'(y)\big)\dd y.
+\]
+El terme $\frac{1}{2c}\int_{x-ct}^{x+ct} c\,g'(y)\dd y
+= \tfrac12\big(g(x+ct)-g(x-ct)\big)$ per Barrow; sumat a $g(x-ct)$ dona
+$\tfrac12\big(g(x+ct)+g(x-ct)\big)$. Arribem així a la fórmula següent.
+
+\begin{teorema}[Fórmula de d'Alembert]\label{th:dalembert}
+Per a $g\in C^2(\R)$ i $h\in C^1(\R)$, la solució de \eqref{eq:cauchy} ve donada
+per
+\[
+  \boxed{\;u(x,t)
+  = \tfrac12\big[g(x+ct)+g(x-ct)\big]
+  + \frac{1}{2c}\int_{x-ct}^{x+ct} h(y)\dd y.\;}
+\]
+\end{teorema}
+
+\subsection{Resolució per canvi de variables}
+
+Un camí alternatiu diagonalitza l'operador amb les coordenades
+característiques. Posem
+\[
+  y := x + ct, \qquad z := x - ct,
+\]
+i escrivim $\tilde u(y,z) := u(x,t)$, amb $x=\tfrac{y+z}{2}$ i
+$t=\tfrac{y-z}{2c}$. Per regla de la cadena,
+\[
+  \tilde u_y = \tfrac12 u_x + \tfrac1{2c}u_t,
+  \qquad
+  \tilde u_{yz} = \frac{1}{4c^2}\big(c^2 u_{xx} - u_{tt}\big) = 0,
+\]
+on la darrera igualtat és l'equació d'ones. Per tant $\tilde u_y$ no depèn de
+$z$, o sigui $\tilde u_y = \phi'(y)$, i integrant en $y$,
+\[
+  \tilde u(y,z) = \phi(y) + \psi(z),
+  \qquad\text{és a dir}\qquad
+  u(x,t) = \phi(x+ct) + \psi(x-ct)
+\]
+per a certes funcions $\phi,\psi$. Aquesta és ja la forma general de la solució.
+Imposant les condicions inicials, amb $H$ una primitiva de $h$ ($H'=h$),
+\[
+  \begin{cases}
+    g = \phi + \psi,\\
+    h = c(\phi' - \psi'),
+  \end{cases}
+  \quad\Longrightarrow\quad
+  \phi = \tfrac12 g + \tfrac1{2c}H - c_0,
+  \quad
+  \psi = \tfrac12 g - \tfrac1{2c}H + c_0,
+\]
+amb $c_0$ una constant que es cancel·la en sumar. Com que
+$H(x+ct)-H(x-ct)=\int_{x-ct}^{x+ct}h$, recuperem exactament la fórmula del
+Teorema~\ref{th:dalembert}.
+
+\subsection{Bon plantejament del problema}
+
+\begin{proposicio}[Existència, unicitat i estabilitat]\label{prop:benposat}
+Siguin $c>0$, $g\in C^2(\R)$ i $h\in C^1(\R)$. Aleshores \eqref{eq:cauchy} té una
+única solució clàssica $u\in C^2(\R\times\R)$, donada per la fórmula de
+d'Alembert. A més, el problema és estable: si $u_1,u_2$ resolen
+\eqref{eq:cauchy} amb dades $(g_1,h_1)$ i $(g_2,h_2)$ respectivament, aleshores
+per a tot $t\in[-T,T]$
+\[
+  \norm{u_1(\cdot,t) - u_2(\cdot,t)}_\infty
+  \le \norm{g_1-g_2}_\infty + T\,\norm{h_1-h_2}_\infty.
+\]
+\end{proposicio}
+
+\begin{proof}
+\emph{Unicitat.} El raonament per factorització mostra que tota solució clàssica
+ha de coincidir amb la fórmula de d'Alembert: cada pas (l'equació de transport
+per a $v$ i després per a $u$) determina la solució de manera única a partir de
+les dades. Per tant no pot haver-hi dues solucions diferents.
+
+\emph{Existència.} Es comprova per càlcul directe que la funció donada per la
+fórmula de d'Alembert és de classe $C^2$ (perquè $g\in C^2$ i $h\in C^1$) i
+satisfà l'equació i les dues condicions inicials. En particular,
+$u(x,0)=\tfrac12[g(x)+g(x)]+0=g(x)$ i, derivant sota el signe integral,
+$u_t(x,0)=\tfrac{c}{2}[g'(x)-g'(x)]+\tfrac{1}{2c}\big(h(x)\cdot c + h(x)\cdot c\big)=h(x)$.
+
+\emph{Estabilitat.} Sigui $w:=u_1-u_2$; per linealitat, $w$ és la solució de
+d'Alembert amb dades $g_1-g_2$ i $h_1-h_2$. Aleshores, per a $t\in[-T,T]$,
+\[
+  \abs{w(x,t)}
+  \le \tfrac12\abs{g_1-g_2}(x+ct) + \tfrac12\abs{g_1-g_2}(x-ct)
+  + \frac{1}{2c}\int_{x-ct}^{x+ct}\abs{h_1-h_2}(y)\dd y.
+\]
+Les dues primeres fites sumen $\norm{g_1-g_2}_\infty$; la integral té longitud
+$2c\abs{t}$, de manera que el tercer terme és
+$\le \frac{1}{2c}\,2c\abs{t}\,\norm{h_1-h_2}_\infty \le T\,\norm{h_1-h_2}_\infty$.
+Prenent el suprem en $x$ s'obté la desigualtat buscada.
+\end{proof}
+
+\begin{definicio}[Problema ben plantejat]
+Un problema d'equacions en derivades parcials es diu \emph{ben plantejat} (en el
+sentit de Hadamard) si té existència de solució, unicitat, i dependència
+contínua de la solució respecte de les dades i els paràmetres.
+\end{definicio}
+
+\begin{observacio}
+Per la Proposició~\ref{prop:benposat}, el problema \eqref{eq:cauchy} està ben
+plantejat. L'estabilitat no és un luxe teòric: en el càlcul numèric mai
+introduïm les dades exactes, sinó aproximacions decimals finites, i la
+dependència contínua és el que garanteix que un petit error en les dades
+produeixi un petit error en la solució.
+\end{observacio}
+
+\section{Dependència, influència i ones viatgeres}
+
+\subsection{Domini de dependència i rang d'influència}
+
+La fórmula de d'Alembert diu que el valor $u(x,t)$ (amb $t>0$) depèn únicament
+de:
+\begin{itemize}
+  \item la posició inicial $g$ als dos punts $x-ct$ i $x+ct$;
+  \item la velocitat inicial $h$ a tot l'interval $[x-ct,\,x+ct]$.
+\end{itemize}
+Aquest interval s'anomena \emph{domini de dependència} del punt $(x,t)$. El que
+passi fora d'ell a l'instant inicial no afecta gens el valor de la solució a
+$(x,t)$.
+
+Recíprocament, fixat un punt $z\in\R$ a l'instant inicial, les dades $g,h$ en $z$
+només poden influir en els punts $(x,t)$ amb $t>0$ tals que $z\in[x-ct,x+ct]$, és
+a dir
+\[
+  z - ct \le x \le z + ct.
+\]
+Aquest sector triangular s'anomena \emph{rang d'influència} de $z$.
+
+\subsection{Principi de causalitat}
+
+\begin{observacio}[Velocitat finita de propagació]
+Una pertorbació de les dades localitzada al punt $z$ no es percep al punt $x$
+fins a l'instant $t = \abs{x-z}/c$. Dit d'una altra manera, la informació no
+viatja mai a velocitat superior a $c$. Aquest és el \emph{principi de
+causalitat} de l'equació d'ones.
+\end{observacio}
+
+\subsection{Ones viatgeres}
+
+Reescrivim la fórmula de d'Alembert com a superposició de dos perfils que es
+desplacen. Definim
+\[
+  F(\xi) := \tfrac12\Big[g(\xi) + \tfrac1c\int_0^{\xi}h\Big],
+  \qquad
+  G(\xi) := \tfrac12\Big[g(\xi) - \tfrac1c\int_0^{\xi}h\Big].
+\]
+Aleshores $F(x+ct)+G(x-ct)$ reprodueix exactament la fórmula de d'Alembert:
+els termes en $g$ donen $\tfrac12[g(x+ct)+g(x-ct)]$, i els termes en $h$ donen
+$\tfrac1{2c}\big(\int_0^{x+ct}h - \int_0^{x-ct}h\big)=\tfrac1{2c}\int_{x-ct}^{x+ct}h$.
+Per tant
+\[
+  u(x,t) = F(x+ct) + G(x-ct).
+\]
+La solució general és la superposició d'una ona que viatja cap a l'esquerra,
+$F(x+ct)$, i una que viatja cap a la dreta, $G(x-ct)$, ambdues a velocitat $c$.
+Les funcions $F,G$ són arbitràries i queden fixades per les condicions inicials.
+
+\begin{exemple}
+Si $h=0$ (la corda parteix del repòs amb forma $g$),
+\[
+  u(x,t) = \tfrac12\big[g(x+ct)+g(x-ct)\big].
+\]
+El perfil inicial es parteix en dues còpies de meitat d'alçada que s'allunyen a
+velocitat $c$, una cap a l'esquerra i l'altra cap a la dreta.
+\end{exemple}
+
+\section{Equació no homogènia: la fórmula de d'Alembert--Duhamel}
+
+Afegim ara un terme font $f=f(x,t)$, que representa una acceleració externa
+aplicada a la corda:
+\begin{equation}\label{eq:nohomo}
+  \tag{2.2}
+  \begin{cases}
+    u_{tt} - c^2 u_{xx} = f(x,t), & x\in\R,\; t\in\R,\\
+    u(x,0) = g(x), & x\in\R,\\
+    u_t(x,0) = h(x), & x\in\R.
+  \end{cases}
+\end{equation}
+
+\subsection{El semigrup associat}
+
+Convé veure l'equació com una equació de primer ordre en el temps per al parell
+$w:=(u,\,u_t)^\top$. Motivem-ho amb l'anàleg d'equacions diferencials
+ordinàries: per a $u_{tt}=Au+f(t)$ amb $A$ una matriu, posant $v:=u_t$ i
+$w=(u,v)^\top$ s'obté el sistema de primer ordre
+\[
+  w_t = \tilde A\, w + \tilde f(t),
+  \qquad
+  \tilde A = \begin{pmatrix} 0 & \mathrm{Id}\\ A & 0\end{pmatrix},
+  \quad
+  \tilde f = \begin{pmatrix} 0\\ f\end{pmatrix},
+  \quad
+  w(0) = \begin{pmatrix} g\\ h\end{pmatrix},
+\]
+que la fórmula de variació de constants resol com
+\[
+  w(t) = e^{t\tilde A}\,w(0) + \int_0^t e^{(t-s)\tilde A}\,\tilde f(s)\dd s.
+\]
+Per a l'equació d'ones fem el mateix amb $A = c^2\partial_{xx}$: l'equació
+$u_{tt}-c^2u_{xx}=f$ equival a $w_t=\tilde A w+\tilde f$ amb $w(x,0)=(g,h)^\top$.
+El paper de $e^{t\tilde A}$ el fa el \emph{semigrup} $T_t$ del problema
+homogeni, definit gràcies a la Proposició~\ref{prop:benposat} per
+\[
+  \Big(T_t\begin{pmatrix} g\\ h\end{pmatrix}\Big)(x)
+  := w(x,t) = \begin{pmatrix} u(x,t)\\ u_t(x,t)\end{pmatrix},
+\]
+amb $u$ la solució de d'Alembert de dades $(g,h)$.
+
+\begin{proposicio}[$T_t$ és lineal i fitat]\label{prop:semigrup}
+Per a cada $t\in\R$, l'operador $T_t$ és lineal i, restringit a $t\in[-T,T]$,
+fitat uniformement de l'espai de Banach $C_b^1(\R)\times C_b^0(\R)$ en si mateix,
+amb la norma $\norm{(g,h)}:=\norm{g}_\infty+\norm{g'}_\infty+\norm{h}_\infty$.
+\end{proposicio}
+
+\begin{proof}
+La linealitat és immediata de la fórmula de d'Alembert. Escrivint
+explícitament les dues components,
+\[
+  \big(T_t(g,h)^\top\big)(x)
+  = \begin{pmatrix}
+      \tfrac12[g(x+ct)+g(x-ct)] + \tfrac1{2c}\int_{x-ct}^{x+ct}h\\[4pt]
+      \tfrac{c}{2}[g'(x+ct)-g'(x-ct)] + \tfrac12[h(x+ct)+h(x-ct)]
+    \end{pmatrix},
+\]
+on la segona component és $u_t$, obtinguda derivant la primera respecte de $t$.
+Com que $T_t(g,h)^\top=(u,u_t)$ viu a $C_b^1\times C_b^0$, la seva norma és
+$\norm{u}_\infty+\norm{u_x}_\infty+\norm{u_t}_\infty$; cal doncs fitar també
+$u_x=\tfrac12[g'(x+ct)+g'(x-ct)]+\tfrac1{2c}[h(x+ct)-h(x-ct)]$. Fitant terme a
+terme,
+\[
+  \begin{aligned}
+    \norm{u(\cdot,t)}_\infty &\le \norm{g}_\infty + \abs{t}\,\norm{h}_\infty,\\
+    \norm{u_x(\cdot,t)}_\infty &\le \norm{g'}_\infty + \tfrac1c\,\norm{h}_\infty,\\
+    \norm{u_t(\cdot,t)}_\infty &\le c\,\norm{g'}_\infty + \norm{h}_\infty.
+  \end{aligned}
+\]
+Sumant, per a $\abs{t}\le T$,
+\[
+  \begin{aligned}
+    \norm{T_t(g,h)^\top}
+    &\le \norm{g}_\infty + (1+c)\norm{g'}_\infty
+      + \big(\abs{t} + 1 + \tfrac1c\big)\norm{h}_\infty\\
+    &\le \big(2 + c + \tfrac1c + T\big)\,\norm{(g,h)},
+  \end{aligned}
+\]
+de manera que $T_t$ està fitat uniformement en $t\in[-T,T]$.
+\end{proof}
+
+\subsection{La fórmula de d'Alembert--Duhamel}
+
+Aplicant la variació de constants al parell $w$, el primer terme
+$T_t w(0)$ dona la part de d'Alembert; al segon terme, $T_{t-s}$ actua sobre la
+dada $(0,\,f(\cdot,s))$, és a dir sobre una posició inicial nul·la i una
+velocitat inicial $f(\cdot,s)$. La component $u$ d'aquest terme és, per
+d'Alembert, $\frac{1}{2c}\int_{x-c(t-s)}^{x+c(t-s)}f(y,s)\dd y$. Integrant en $s$
+obtenim el resultat següent.
+
+\begin{teorema}[Fórmula de d'Alembert--Duhamel]\label{th:duhamel}
+La component $u$ de la solució de \eqref{eq:nohomo} és
+\[
+  \boxed{\;
+  u(x,t) = \tfrac12\big[g(x+ct)+g(x-ct)\big]
+  + \frac{1}{2c}\int_{x-ct}^{x+ct} h(y)\dd y
+  + \frac{1}{2c}\int_0^t\!\!\int_{x-c(t-s)}^{x+c(t-s)} f(y,s)\dd y\dd s.\;}
+\]
+\end{teorema}
+
+\begin{definicio}[Triangle característic]
+Per a $t>0$, el conjunt
+\[
+  \mathcal T(x,t) := \big\{(y,s)\in\R^2 : 0<s<t,\; x-c(t-s)<y<x+c(t-s)\big\}
+\]
+és el \emph{triangle característic} de vèrtex $(x,t)$ i base $[x-ct,x+ct]$
+sobre $s=0$. El tercer terme de la fórmula de Duhamel s'escriu de manera
+compacta $\frac{1}{2c}\iint_{\mathcal T(x,t)} f$.
+\end{definicio}
+
+\begin{observacio}
+La construcció té sentit també per a $t<0$: aleshores el triangle
+característic queda per sota de $s=0$ i la integral doble s'entén amb els
+límits invertits en conseqüència.
+\end{observacio}
+
+\begin{proposicio}[Bon plantejament de \eqref{eq:nohomo}]\label{prop:duhamel}
+Siguin $c>0$, $g\in C^2(\R)$, $h\in C^1(\R)$ i $f\in C^1(\R\times\R)$. Aleshores
+\eqref{eq:nohomo} té una única solució clàssica $u\in C^2(\R\times\R)$, donada per
+la fórmula de d'Alembert--Duhamel, i el problema és estable.
+\end{proposicio}
+
+\begin{proof}
+\emph{Unicitat.} Si $u_1,u_2$ resolen \eqref{eq:nohomo}, la diferència
+$v:=u_1-u_2$ resol el problema homogeni \eqref{eq:cauchy} amb dades nul·les;
+per la Proposició~\ref{prop:benposat}, $v\equiv 0$.
+
+\emph{Existència.} Escrivim $u=u_1+u_2$, amb $u_1$ la part de d'Alembert (que
+resol el problema homogeni amb dades $g,h$) i $u_2$ el terme de Duhamel. Cal
+veure que $u_2$ resol l'equació amb dades inicials nul·les. Posant
+$F(x,t,s):=\int_{x-c(t-s)}^{x+c(t-s)} f(y,s)\dd y$, tenim
+$u_2=\frac{1}{2c}\int_0^t F(x,t,s)\dd s$. Derivant respecte de $t$ (regla de
+Leibniz, amb $F(x,t,t)=0$ perquè l'interval d'integració degenera),
+\[
+  (u_2)_t(x,t)
+  = \frac{1}{2c}\int_0^t F_t(x,t,s)\dd s
+  = \frac{1}{2}\int_0^t \big[f(x+c(t-s),s) + f(x-c(t-s),s)\big]\dd s.
+\]
+D'aquí $(u_2)_t(x,0)=0$, i com $u_2(x,0)=0$, les dues dades inicials
+s'anul·len. Derivant un cop més i comparant amb $c^2(u_2)_{xx}$ es comprova que
+$(u_2)_{tt}-c^2(u_2)_{xx}=f$. Per tant $u=u_1+u_2$ resol \eqref{eq:nohomo}.
+
+\emph{Regularitat.} Com que $g\in C^2$ i $h\in C^1$, $u_1\in C^2$; com que
+$f\in C^1$, el terme $u_2$ és també $C^2$, de manera que $u\in C^2(\R\times\R)$.
+
+\emph{Estabilitat.} A l'argument de la Proposició~\ref{prop:benposat} s'hi afegeix
+la contribució del terme font. Com que l'àrea del triangle característic és
+$\mathrm{Area}(\mathcal T(x,t))=\tfrac12(2c\abs{t})\abs{t}=c\,t^2\le c\,T^2$,
+\[
+  \Big|\frac{1}{2c}\iint_{\mathcal T} f_1 - \frac{1}{2c}\iint_{\mathcal T} f_2\Big|
+  \le \frac{1}{2c}\,c\,T^2\,\norm{f_1-f_2}_\infty
+  = \tfrac{T^2}{2}\,\norm{f_1-f_2}_\infty,
+\]
+la qual cosa dona dependència contínua també respecte del terme font.
+\end{proof}
+
+\section{Una equació d'ones no lineal}
+
+Considerem ara un problema on el terme font depèn de la mateixa solució:
+\[
+  \begin{cases}
+    u_{tt} - c^2 u_{xx} = G[u], \\
+    u(\cdot,0) = g, \quad u_t(\cdot,0) = h,
+  \end{cases}
+\]
+on $G$ és un operador localment Lipschitz (per exemple, $G[u]=G(u)$ amb $G$ una
+funció Lipschitz). La idea és transformar el problema en una equació de punt
+fix i aplicar el teorema de l'aplicació contractiva.
+
+Convé remarcar per què no podem aplicar directament el mètode de Picard al
+sistema de primer ordre $w_t=\tilde A w+\tilde G[w]$: l'operador $\tilde A$ conté
+la derivada segona $\partial_{xx}$, que no és un operador fitat i, per tant, no
+proporciona una aplicació de Lipschitz sobre la qual iterar. En canvi, el
+semigrup $T_t$ \emph{sí} que és fitat (Proposició~\ref{prop:semigrup}), i és
+aquest fet el que fa possible el punt fix. Prenent $f:=G[u]$ a la fórmula de
+d'Alembert--Duhamel, definim l'operador
+\begin{equation}\label{eq:puntfix}
+  \tag{2.3}
+  N[u](x,t)
+  := \tfrac12\big[g(x+ct)+g(x-ct)\big]
+  + \frac{1}{2c}\int_{x-ct}^{x+ct} h(y)\dd y
+  + \frac{1}{2c}\int_0^t\!\!\int_{x-c(t-s)}^{x+c(t-s)} G[u](y,s)\dd y\dd s.
+\end{equation}
+
+\begin{definicio}[Solució en sentit integral]
+Diem que $u$ és \emph{solució en sentit integral} del problema no lineal si
+$u=N[u]$, amb $N$ definit a \eqref{eq:puntfix}.
+\end{definicio}
+
+\begin{observacio}[Estratègia]
+Si $u$ resol l'equació no lineal en sentit clàssic, aleshores resol
+\eqref{eq:nohomo} amb $f:=G[u]$; com que la solució d'aquell problema és única i
+val $N[u]$, es dedueix $u=N[u]$. Recíprocament, per trobar una solució n'hi ha
+prou de veure que $N$ és una contracció en algun espai de Banach per a
+$\abs{t}\le t_0$ amb $t_0$ prou petit; el teorema del punt fix de Banach dona
+aleshores un únic $u$ amb $u=N[u]$. El caràcter localment Lipschitz de $G$ i el
+factor $\tfrac{T^2}{2}$ de la fita del terme de Duhamel (que es fa petit amb
+$t_0$) són el que permet la contracció. La regularitat clàssica de la solució es
+recupera després treballant sobre la mateixa igualtat $u=N[u]$, dins de la qual
+apareixen primitives que suavitzen.
+\end{observacio}
+
+\section{La corda semi-infinita}
+
+Passem a dominis amb vora. Considerem la corda $x\in[0,\infty)$ amb un extrem
+fix o lliure a $x=0$. La tècnica clau és el \emph{mètode de les reflexions}:
+estendre les dades a tot $\R$ amb una simetria adequada, resoldre a $\R$ per
+d'Alembert--Duhamel, i restringir. El fonament és el lema d'invariància següent.
+
+\subsection{Invariàncies de l'equació}
+
+\begin{lema}[Preservació de paritat i periodicitat]\label{lema:invar}
+Sigui $u$ l'única solució de \eqref{eq:nohomo} a $\R\times\R$. Si $g$, $h$ i
+$f(\cdot,t)$ (per a tot $t$) són funcions parelles (respectivament senars,
+respectivament $L$-periòdiques) en $x$, aleshores $u(\cdot,t)$ és parella
+(respectivament senar, respectivament $L$-periòdica) per a tot $t$.
+\end{lema}
+
+\begin{proof}
+Provem el cas parell; els altres són anàlegs. Definim $v(x,t):=u(-x,t)$. Com que
+$g,h$ són parelles, $v(x,0)=g(-x)=g(x)$ i $v_t(x,0)=h(-x)=h(x)$. A més
+$v_{tt}(x,t)=u_{tt}(-x,t)$ i $v_{xx}(x,t)=u_{xx}(-x,t)$, de manera que
+\[
+  v_{tt} - c^2 v_{xx} = (u_{tt}-c^2u_{xx})(-x,t) = f(-x,t) = f(x,t).
+\]
+Així $v$ resol el mateix problema \eqref{eq:nohomo} que $u$; per unicitat,
+$u(x,t)=v(x,t)=u(-x,t)$, és a dir $u(\cdot,t)$ és parella.
+
+Per al cas senar es pren $v(x,t):=-u(-x,t)$, i per al $L$-periòdic
+$v(x,t):=u(x+L,t)$. En tots dos casos $v$ resol el mateix problema que $u$ i
+s'aplica la unicitat. El resultat també val respecte d'un punt $x_0$ qualsevol,
+prenent $v(x,t):=\pm\,u(2x_0-x,t)$.
+\end{proof}
+
+\subsection{Condició de Dirichlet}
+
+El problema amb extrem fix ($u(0,t)=0$) és
+\begin{equation}\label{eq:dirichlet}
+  \tag{2.4}
+  \begin{cases}
+    u_{tt} - c^2 u_{xx} = f(x,t), & x>0,\; t\in\R,\\
+    u(0,t) = 0, & t\in\R,\\
+    u(x,0) = g(x),\quad u_t(x,0) = h(x), & x>0.
+  \end{cases}
+\end{equation}
+La condició $u(0,t)=0$ és una condició de \emph{Dirichlet}: prescriu el valor de
+la solució a la vora. La continuïtat de la solució clàssica fins a la vora obliga
+a les condicions de compatibilitat $g(0)=0$ i $h(0)=0$.
+
+La clau és el fet següent: si les dades s'estenen a $\R$ de manera senar, la
+solució és senar i, per tant, s'anul·la a $x=0$.
+
+\begin{observacio}
+Si $g,h\in C$ i $f(\cdot,t)$ són senars en $x$, pel Lema~\ref{lema:invar} la
+solució de \eqref{eq:nohomo} compleix $u(x,t)=-u(-x,t)$; fent $x\to 0$,
+$u(0,t)=-u(0,t)$, d'on $u(0,t)=0$ per a tot $t$. Aquesta és exactament la
+condició de Dirichlet homogènia.
+\end{observacio}
+
+Definim doncs les extensions senars
+\[
+  g_s(x) := \begin{cases} g(x) & x\ge 0,\\ -g(-x) & x<0,\end{cases}
+  \qquad
+  h_s(x) := \begin{cases} h(x) & x\ge 0,\\ -h(-x) & x<0,\end{cases}
+\]
+i anàlogament $f_s(\cdot,t)$, i resolem el problema estès a tot $\R$:
+\begin{equation}\label{eq:reflectit}
+  \tag{2.5}
+  \begin{cases}
+    \tilde u_{tt} - c^2 \tilde u_{xx} = f_s(x,t), & x\in\R,\; t\in\R,\\
+    \tilde u(x,0) = g_s(x), \quad \tilde u_t(x,0) = h_s(x), & x\in\R.
+  \end{cases}
+\end{equation}
+
+Perquè les extensions siguin prou regulars i \eqref{eq:reflectit} caigui sota la
+Proposició~\ref{prop:duhamel}, cal analitzar els límits laterals a $x=0$. Una
+funció senar de classe $C^2$ ha de complir que ella i la seva derivada segona
+s'anul·lin a l'origen. El càlcul de límits laterals dona:
+\begin{itemize}
+  \item $g_s\in C^2(\R)$ si i només si $g\in C^2([0,\infty))$, $g(0)=0$ i
+        $g''(0)=0$;
+  \item $h_s\in C^1(\R)$ si i només si $h\in C^1([0,\infty))$ i $h(0)=0$;
+  \item $f_s\in C^1(\R\times\R)$ si i només si $f\in C^1([0,\infty)\times\R)$ i
+        $f(0,t)=0$ per a tot $t$.
+\end{itemize}
+
+\begin{proposicio}[Existència i unicitat per a \eqref{eq:dirichlet}]
+Siguin $c>0$, $g\in C^2([0,\infty))$, $h\in C^1([0,\infty))$ i
+$f\in C^1([0,\infty)\times\R)$ amb $g(0)=g''(0)=h(0)=0$ i $f(0,t)=0$ per a tot
+$t$. Aleshores \eqref{eq:dirichlet} té una única solució clàssica
+$u\in C^2([0,\infty)\times\R)$.
+\end{proposicio}
+
+\begin{proof}
+\emph{Existència.} Les condicions de sobre garanteixen que $g_s,h_s,f_s$
+satisfan les hipòtesis de la Proposició~\ref{prop:duhamel}, que dona una solució
+$\tilde u\in C^2(\R\times\R)$ de \eqref{eq:reflectit}. Com que les dades esteses
+són senars, pel Lema~\ref{lema:invar} $\tilde u(\cdot,t)$ és senar, i per tant
+$\tilde u(0,t)=0$. La restricció $u:=\tilde u|_{[0,\infty)\times\R}$ resol
+\eqref{eq:dirichlet}.
+
+\emph{Unicitat.} Si $u_1,u_2$ són solucions, $v:=u_1-u_2$ resol
+\eqref{eq:dirichlet} amb dades i font nul·les. Per a $t>0$, factoritzem
+$0=v_{tt}-c^2v_{xx}=(\pdt-c\pdx)w$ amb $w:=v_t+c\,v_x$. Com que $w(x,0)=0$, per
+transport $w\equiv0$ al quadrant $x,t>0$. Aleshores $v_t+c\,v_x=0$ amb
+$v(x,0)=0$ (per a $x>0$) i $v(0,t)=0$ (per a $t>0$); les característiques que
+entren al quadrant provenen totes de dades nul·les, de manera que $v\equiv0$.
+Per a $t<0$ es raona igual invertint l'ordre de la factorització. Així
+$v\equiv0$ a $[0,\infty)\times\R$.
+\end{proof}
+
+\begin{observacio}
+Si alguna de les condicions de compatibilitat falla, encara es pot construir per
+d'Alembert--Duhamel una expressió per a $u$ mitjançant reflexions; en general
+$u\notin C^2$, però sovint és solució en sentit integral.
+\end{observacio}
+
+\begin{exemple}[Reflexió Dirichlet, $h=f=0$]
+Aleshores $u(x,t)=\tfrac12[g_s(x-ct)+g_s(x+ct)]$, i per a $x\ge0$, $t\ge0$,
+\[
+  u(x,t) = \begin{cases}
+    \tfrac12[g(x-ct)+g(x+ct)] & x\ge ct,\\[3pt]
+    \tfrac12[-g(ct-x)+g(x+ct)] & x\le ct.
+  \end{cases}
+\]
+L'ona que arriba a l'extrem fix es reflecteix canviant de signe (inversió).
+\end{exemple}
+
+\subsection{Condició de Neumann}
+
+Si en comptes de fixar l'extrem imposem que la corda hi arribi horitzontalment,
+$u_x(0,t)=0$, obtenim la condició de \emph{Neumann}, que prescriu el pendent a la
+vora:
+\begin{equation}\label{eq:neumann}
+  \tag{2.6}
+  \begin{cases}
+    u_{tt} - c^2 u_{xx} = f(x,t), & x>0,\; t\in\R,\\
+    u_x(0,t) = 0, & t\in\R,\\
+    u(x,0) = g(x),\quad u_t(x,0) = h(x), & x>0.
+  \end{cases}
+\end{equation}
+Ara la simetria adequada és la \emph{parella}: es prenen les extensions parelles
+$g_p,h_p,f_p$. En efecte, si $\tilde u(\cdot,t)$ és parella (pel
+Lema~\ref{lema:invar}) i de classe $C^1$, aleshores $\tilde u_x(\cdot,t)$ és
+senar, i tota funció senar contínua s'anul·la a l'origen: $\tilde u_x(0,t)=0$.
+
+\begin{exemple}[Reflexió Neumann, $h=f=0$]
+$u(x,t)=\tfrac12[g_p(x-ct)+g_p(x+ct)]$, i per a $x\ge0$, $t\ge0$,
+\[
+  u(x,t) = \begin{cases}
+    \tfrac12[g(x-ct)+g(x+ct)] & x\ge ct,\\[3pt]
+    \tfrac12[g(ct-x)+g(x+ct)] & x\le ct.
+  \end{cases}
+\]
+Ara l'ona es reflecteix a l'extrem sense inversió de signe.
+\end{exemple}
+
+\subsection{Vores no homogènies}
+
+Si la condició de vora no és homogènia, es redueix al cas homogeni restant una
+funció auxiliar:
+\begin{itemize}
+  \item Dirichlet $u(0,t)=d(t)$: es pren $v(x,t):=u(x,t)-d(t)$, que compleix
+        $v(0,t)=0$ i resol l'equació amb font $f-d''(t)$ i dades ajustades; es
+        resol $v$ per reflexions senars i es recupera $u=v+d$.
+  \item Neumann $u_x(0,t)=n(t)$: es pren $v(x,t):=u(x,t)-n(t)\,x$, que compleix
+        $v_x(0,t)=0$; es resol per reflexions parelles i $u=v+n(t)\,x$.
+\end{itemize}
+
+\section{La corda finita}
+
+Per a la corda $x\in[0,L]$ amb condicions als dos extrems, el mètode de
+reflexions s'aplica dues vegades, la qual cosa produeix extensions periòdiques.
+
+\subsection{Dirichlet als dos extrems}
+
+Amb $u(0,t)=u(L,t)=0$, cal estendre les dades de manera senar respecte de $x=0$
+\emph{i} respecte de $x=L$. Per a $g:[0,L]\to\R$ amb $g(0)=g(L)=0$, es reflecteix
+primer de manera senar sobre $[-L,L]$,
+\[
+  g_s(x) := \begin{cases} g(x) & 0\le x\le L,\\ -g(-x) & -L\le x<0,\end{cases}
+\]
+i després s'estén de manera $2L$-periòdica a tot $\R$, obtenint $g_{s,e}$. Aquesta
+extensió és senar respecte de tots dos punts $x=0$ i $x=L$. Anàlogament es
+construeixen $h_{s,e}$ i $f_{s,e}$. Resolent a $\R$ per d'Alembert--Duhamel, la
+solució $u_{s,e}(\cdot,t)$ és senar respecte de $x=0$ i de $x=L$, de manera que
+\[
+  u_{s,e}(0,t) = 0,
+  \qquad
+  u_{s,e}(L,t) = 0,
+\]
+(la segona per la simetria $u_{s,e}(L+y,t)=-u_{s,e}(L-y,t)$). La restricció
+$u:=u_{s,e}|_{[0,L]\times[0,\infty)}$ resol el problema.
+
+\subsection{Neumann i condicions mixtes}
+
+Per a Neumann als dos extrems, $u_x(0,t)=u_x(L,t)=0$, es procedeix igual però amb
+reflexió parella i extensió $2L$-periòdica. Per a condicions mixtes, per exemple
+$u(0,t)=0$ i $u_x(L,t)=0$, cal reflexió senar a $x=0$ i parella a $x=L$; la
+combinació de les dues simetries porta a una extensió $4L$-periòdica.
+
+\subsection{Vores no homogènies}
+
+Com en el cas semi-infinit, es resta una funció que cancel·li les condicions de
+vora. Per exemple:
+\begin{itemize}
+  \item Dirichlet $u(0,t)=d_0(t)$, $u(L,t)=d_L(t)$: la interpolació lineal
+        $v(x,t):=u(x,t)-\big[d_0(t)\tfrac{L-x}{L}+d_L(t)\tfrac{x}{L}\big]$ compleix
+        $v(0,t)=v(L,t)=0$.
+  \item Neumann $u_x(0,t)=n_0(t)$, $u_x(L,t)=n_L(t)$: es pren
+        $v(x,t):=u(x,t)-\big[n_0(t)\,x + \tfrac{n_L(t)-n_0(t)}{L}\tfrac{x^2}{2}\big]$,
+        que compleix $v_x(0,t)=v_x(L,t)=0$.
+\end{itemize}
+En cada cas es resol el problema homogeni per a $v$ i es recupera $u$.
+
+\section{Conservació de l'energia i unicitat en $\R^n$}
+
+Finalment situem-nos en dimensió superior. Sigui $\Omega\subset\R^n$ un obert i
+considerem la membrana vibrant amb condició de vora homogènia:
+\begin{equation}\label{eq:membrana}
+  \tag{2.7}
+  \begin{cases}
+    u_{tt} - c^2\lap u = 0, & x\in\Omega,\; t>0,\\
+    u(x,t)=0\ (\text{Dirichlet}) \ \text{ o bé }\ \partial_\nu u(x,t)=0\
+      (\text{Neumann}), & x\in\partial\Omega,\; t>0,\\
+    u(x,0) = g(x), & x\in\Omega,\\
+    u_t(x,0) = h(x), & x\in\Omega,
+  \end{cases}
+\end{equation}
+on $\partial_\nu u := \nu\cdot\grad u$ és la derivada normal exterior a
+$\partial\Omega$. El cas $n=1$ recupera la corda; en general $\Omega$ és la
+projecció de la membrana sobre $\R^n$.
+
+\begin{teorema}[Conservació de l'energia]\label{th:energia}
+Sigui $\Omega\subset\R^n$ un obert fitat amb $\partial\Omega$ de Lipschitz, i
+sigui $u\in C^2(\Omega\times(0,T))\cap C^1(\overline\Omega\times[0,T])$ una
+solució de \eqref{eq:membrana}. Aleshores l'energia total
+\[
+  E(t) := \int_\Omega \tfrac12\big(u_t^2 + c^2\abs{\grad u}^2\big)(x,t)\dd x
+\]
+és constant en $t\in[0,T]$.
+\end{teorema}
+
+\begin{proof}
+Derivem sota el signe integral i fem servir la identitat
+$\partial_t\big(\tfrac12\abs{\grad u}^2\big)=\grad u_t\cdot\grad u
+=\div(u_t\,\grad u)-u_t\lap u$:
+\[
+  E'(t)
+  = \int_\Omega \Big[u_t u_{tt} + c^2\big(\div(u_t\,\grad u) - u_t\lap u\big)\Big]\dd x
+  = \int_\Omega u_t\,(u_{tt} - c^2\lap u)\dd x
+  + c^2\int_\Omega \div(u_t\,\grad u)\dd x.
+\]
+El primer integrand s'anul·la perquè $u$ resol l'equació. Al segon terme
+apliquem el teorema de la divergència:
+\[
+  c^2\int_\Omega \div(u_t\,\grad u)\dd x
+  = c^2\int_{\partial\Omega} u_t\,(\grad u\cdot\nu)\dd S.
+\]
+Aquest terme de vora s'anul·la en tots dos casos: amb condició de Neumann,
+$\grad u\cdot\nu=\partial_\nu u=0$ a $\partial\Omega$; amb condició de Dirichlet,
+$u(\cdot,t)=0$ a $\partial\Omega$ per a tot $t$, i derivant respecte de $t$ surt
+$u_t(\cdot,t)=0$ a $\partial\Omega$. Per tant $E'(t)=0$ i $E$ és constant.
+\end{proof}
+
+\begin{corollari}[Unicitat en $\Omega\subset\R^n$]
+Sigui $\Omega\subset\R^n$ un obert fitat amb $\partial\Omega$ de Lipschitz.
+El problema
+\[
+  \begin{cases}
+    u_{tt} - c^2\lap u = f(x,t), & (x,t)\in\Omega\times(0,\infty),\\
+    u = d\ (\text{Dirichlet}) \ \text{ o bé }\ \partial_\nu u = n\ (\text{Neumann}),
+      & (x,t)\in\partial\Omega\times(0,\infty),\\
+    u(x,0) = g(x),\quad u_t(x,0) = h(x), & x\in\Omega,
+  \end{cases}
+\]
+té com a molt una solució clàssica
+$u\in C^2(\Omega\times(0,\infty))\cap C^1(\overline\Omega\times[0,\infty))$.
+\end{corollari}
+
+\begin{proof}
+Si $u_1,u_2$ són solucions, $v:=u_1-u_2$ resol el mateix problema amb
+$f=0$, $g=h=0$ i condició de vora homogènia ($d=0$ o $n=0$). Pel
+Teorema~\ref{th:energia}, l'energia de $v$ es conserva; però
+\[
+  E(0) = \int_\Omega \tfrac12\big(v_t^2 + c^2\abs{\grad v}^2\big)(x,0)\dd x = 0,
+\]
+perquè $v_t(\cdot,0)=0$ i $v(\cdot,0)=0$ (d'on $\grad v(\cdot,0)=0$). Així
+$E(t)=0$ per a tot $t\ge0$. Com que l'integrand és continu i no negatiu, ha de
+ser idènticament nul: $v_t^2+c^2\abs{\grad v}^2\equiv0$. En particular
+$v_t\equiv0$, de manera que $v(x,t)$ és constant en $t$; però $v(x,0)=0$, així
+que $v\equiv0$ i $u_1=u_2$.
+\end{proof}

@@ -1,35 +1,29 @@
 import { Nav } from "@/components/nav";
 import { Hero } from "@/components/hero";
-import { Manifesto } from "@/components/manifesto";
-import { Terminal } from "@/components/terminal";
+import { Intro } from "@/components/intro";
 import { Work } from "@/components/work";
-import { Honours } from "@/components/honours";
+import { Experience } from "@/components/experience";
 import { Education } from "@/components/education";
-import { Stack } from "@/components/stack";
-import { Now } from "@/components/now";
+import { Awards } from "@/components/awards";
+import { Skills } from "@/components/skills";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
-import { Starfield } from "@/components/starfield";
-import { Ticker } from "@/components/ticker";
 
 export default function Home() {
   return (
     <>
-      <Starfield />
       <Nav />
-      <main className="relative pb-10">
+      <main className="relative">
         <Hero />
-        <Manifesto />
-        <Terminal />
+        <Intro />
         <Work />
-        <Honours />
+        <Experience />
         <Education />
-        <Stack />
-        <Now />
+        <Awards />
+        <Skills />
         <Contact />
       </main>
       <Footer />
-      <Ticker />
     </>
   );
 }

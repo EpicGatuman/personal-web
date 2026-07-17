@@ -1,0 +1,612 @@
+\chapter{La fórmula de Cauchy i aplicacions}
+
+El teorema de Cauchy afirma que la integral d'una funció holomorfa al llarg d'un
+contorn tancat que es pot contraure dins del domini és nul·la. D'aquesta
+propietat, aparentment modesta, se'n deriva amb poc esforç la \emph{fórmula
+integral de Cauchy}, que reconstrueix el valor d'una funció holomorfa en un punt
+a partir dels seus valors sobre una circumferència que l'envolta. La força
+d'aquesta fórmula és considerable: en aquest tema la farem servir per demostrar
+que tota funció holomorfa és analítica (i recíprocament), per obtenir fites de
+les derivades, i per deduir resultats tan globals com el teorema de Liouville, el
+teorema fonamental de l'àlgebra, el principi del mòdul màxim, el teorema de la
+funció oberta i el comportament local d'una funció holomorfa a prop d'un punt.
+
+Al llarg del capítol, per $D(z_0,r)$ entenem el disc obert de centre $z_0$ i radi
+$r$, per $\overline{D(z_0,r)}$ el disc tancat, i per $C(z_0,r)$ la circumferència
+$\{z:\abs{z-z_0}=r\}$ orientada positivament (en sentit antihorari).
+
+\section{La fórmula integral de Cauchy}
+
+La demostració de la fórmula descansa sobre un fet auxiliar: la integral d'una
+funció holomorfa és la mateixa sobre dues circumferències encaixades sempre que
+la funció sigui holomorfa a l'anell que delimiten.
+
+\begin{lema}[Invariància per deformació entre dues circumferències encaixades]\label{lema:anell}
+Siguin $\overline{D(z,r)}\subset D(z_0,R)$ dos discs i $U$ un obert que conté l'anell tancat
+$\overline{D(z_0,R)}\setminus D(z,r)$. Si $f:U\to\C$ és holomorfa a $U$, aleshores
+\[
+  \int_{C(z_0,R)} f = \int_{C(z,r)} f,
+\]
+on totes dues circumferències estan orientades positivament.
+\end{lema}
+
+\begin{proof}
+Fixem $\delta>0$ petit i construïm un contorn tancat $\gamma_\delta$ retallant
+les dues circumferències per un ``passadís'' d'amplada $\delta$: recorrem
+$C(z_0,R)$ en sentit positiu excepte un petit arc, baixem per un segment
+$S_{1,\delta}$ fins a $C(z,r)$, recorrem $C(z,r)$ en sentit \emph{negatiu} (deixant
+l'anell a l'esquerra) i tornem per un segment $S_{2,\delta}$ paral·lel al primer.
+El contorn $\gamma_\delta$ i el seu interior queden continguts en un obert
+simplement connex on $f$ és holomorfa, de manera que el teorema de Cauchy dóna
+\[
+  \int_{\gamma_\delta} f = 0.
+\]
+Quan $\delta\to0$, els dos segments $S_{1,\delta}$ i $S_{2,\delta}$ es recorren en
+sentits oposats sobre traces que tendeixen a coincidir; com que $f$ és contínua,
+les seves contribucions es cancel·len. En el límit queda
+\[
+  0 = \int_{C(z_0,R)} f - \int_{C(z,r)} f,
+\]
+on el signe negatiu recull que $C(z,r)$ s'havia recorregut en sentit negatiu dins
+$\gamma_\delta$. Això és exactament la igualtat de l'enunciat.
+\end{proof}
+
+\begin{teorema}[Fórmula integral de Cauchy]\label{teo:cauchy}
+Sigui $f:U\to\C$ holomorfa en un obert $U$ que conté el disc tancat
+$\overline{D(z_0,R)}$. Aleshores, per a tot $z\in D(z_0,R)$,
+\[
+  f(z) = \frac{1}{2\pi i}\int_{C(z_0,R)} \frac{f(w)}{w-z}\dd w.
+\]
+\end{teorema}
+
+\begin{proof}
+Fixem $z\in D(z_0,R)$ i considerem
+\[
+  F(w) = \frac{f(w)}{w-z},
+\]
+que és holomorfa a $U\setminus\{z\}$. Per a $r>0$ prou petit, $\overline{D(z,r)}\subset D(z_0,R)$
+i $F$ és holomorfa a l'anell entre $C(z,r)$ i $C(z_0,R)$. Pel Lema~\ref{lema:anell},
+\[
+  \int_{C(z_0,R)} F = \int_{C(z,r)} F .
+\]
+Descomponem l'integrand sobre $C(z,r)$:
+\[
+  F(w) = \underbrace{\frac{f(w)-f(z)}{w-z}}_{=:F_1(w)} + \frac{f(z)}{w-z}.
+\]
+La funció $F_1$ té límit $f'(z)$ quan $w\to z$ (existeix perquè $f$ és derivable a
+$z$), així que és fitada en $\overline{D(z,r)}$, diguem per $M_1$. En conseqüència,
+\[
+  \abs*{\int_{C(z,r)} F_1} \le M_1\cdot 2\pi r \xrightarrow[r\to0]{} 0.
+\]
+Per al segon sumand, parametritzant $w=z+re^{it}$, $t\in[0,2\pi]$, es té
+$\dd w = ire^{it}\dd t$, d'on
+\[
+  \int_{C(z,r)} \frac{f(z)}{w-z}\dd w
+  = f(z)\int_0^{2\pi} \frac{ire^{it}}{re^{it}}\dd t
+  = f(z)\cdot 2\pi i,
+\]
+per a qualsevol $r>0$. Ajuntant els dos trossos,
+\[
+  \int_{C(z_0,R)} F = \int_{C(z,r)} F = 2\pi i\, f(z) + \varepsilon(r),
+  \qquad \abs{\varepsilon(r)}\le 2\pi r M_1 .
+\]
+El membre de l'esquerra no depèn de $r$; fent $r\to0$ desapareix $\varepsilon(r)$ i
+s'obté la fórmula.
+\end{proof}
+
+\begin{observacio}[Propietat del valor mitjà]
+Prenent $z=z_0$ i parametritzant $C(z_0,r)$ com $w=z_0+re^{it}$, la fórmula de
+Cauchy es redueix a
+\[
+  f(z_0) = \frac{1}{2\pi}\int_0^{2\pi} f\bigl(z_0+re^{it}\bigr)\dd t .
+\]
+És a dir, el valor d'una funció holomorfa al centre d'un disc és la mitjana dels
+seus valors sobre la vora. Aquesta \emph{propietat del valor mitjà} serà la clau
+del principi del mòdul màxim.
+\end{observacio}
+
+\subsection{Holomorfia implica analiticitat}
+
+La fórmula de Cauchy permet desenvolupar qualsevol funció holomorfa en sèrie de
+potències, cosa que d'un cop garanteix que és infinitament derivable i dóna una
+expressió integral per a totes les seves derivades.
+
+\begin{teorema}[Analiticitat local i fórmula de Cauchy per a les derivades]\label{teo:taylor}
+Sigui $f:U\to\C$ holomorfa i $z_0\in U$. Si $R>0$ és tal que
+$\overline{D(z_0,R)}\subset U$, aleshores $f$ admet a $D(z_0,R)$ el
+desenvolupament en sèrie de potències
+\[
+  f(z) = \sum_{n\ge0} a_n (z-z_0)^n,
+  \qquad
+  a_n = \frac{1}{2\pi i}\int_{C(z_0,R)} \frac{f(w)}{(w-z_0)^{n+1}}\dd w .
+\]
+En particular $f$ és infinitament derivable a $D(z_0,R)$ i
+\[
+  f^{(n)}(z_0) = \frac{n!}{2\pi i}\int_{C(z_0,R)} \frac{f(w)}{(w-z_0)^{n+1}}\dd w .
+\]
+\end{teorema}
+
+\begin{proof}
+Fixem $z\in D(z_0,R)$ i escrivim $r=\abs{z-z_0}<R$. Per a $w\in C(z_0,R)$ tenim
+$\abs{(z-z_0)/(w-z_0)}=r/R<1$, de manera que podem desenvolupar el nucli de Cauchy
+en sèrie geomètrica:
+\[
+  \frac{1}{w-z}
+  = \frac{1}{(w-z_0)-(z-z_0)}
+  = \frac{1}{w-z_0}\cdot\frac{1}{1-\frac{z-z_0}{w-z_0}}
+  = \sum_{n\ge0} \frac{(z-z_0)^n}{(w-z_0)^{n+1}} .
+\]
+Com que $f$ és contínua sobre el compacte $C(z_0,R)$, hi és fitada per algun $M$, i
+cada terme compleix
+\[
+  \abs*{\frac{f(w)\,(z-z_0)^n}{(w-z_0)^{n+1}}}
+  \le \frac{M}{R}\left(\frac{r}{R}\right)^n .
+\]
+La sèrie numèrica $\sum_n \tfrac{M}{R}(r/R)^n$ convergeix, així que pel criteri M de
+Weierstrass la sèrie de funcions de $w$ convergeix uniformement sobre $C(z_0,R)$.
+Això legitima l'intercanvi entre integral i suma a la fórmula de Cauchy:
+\[
+  f(z) = \frac{1}{2\pi i}\int_{C(z_0,R)} \frac{f(w)}{w-z}\dd w
+       = \sum_{n\ge0}\left(\frac{1}{2\pi i}\int_{C(z_0,R)} \frac{f(w)}{(w-z_0)^{n+1}}\dd w\right)(z-z_0)^n .
+\]
+Obtenim doncs $f(z)=\sum_n a_n (z-z_0)^n$ amb els coeficients de l'enunciat. Una
+sèrie de potències és infinitament derivable dins del seu disc de convergència i
+els seus coeficients són $a_n=f^{(n)}(z_0)/n!$; igualant amb l'expressió integral
+en resulta la fórmula per a $f^{(n)}(z_0)$.
+\end{proof}
+
+El recíproc, que una funció que integra a zero sobre triangles ha de ser
+holomorfa, és el teorema de Morera.
+
+\begin{teorema}[Morera]\label{teo:morera}
+Sigui $f:U\to\C$ contínua tal que $\int_{\partial T} f = 0$ per a tot triangle $T$
+contingut en $U$. Aleshores $f$ és holomorfa a $U$.
+\end{teorema}
+
+\begin{proof}
+La qüestió és local, així que fixem un disc $D\subset U$. Sobre un disc, la
+condició $\int_{\partial T} f=0$ per a tot triangle permet construir, pel teorema
+fonamental del càlcul en versió complexa, una primitiva $F$ de $f$ a $D$: definint
+$F(z)=\int_{[z_c,z]} f$ (integral sobre el segment des d'un punt base $z_c$), la
+hipòtesi assegura que $F$ està ben definida i que $F'=f$. Aleshores $F$ és
+holomorfa a $D$ i, pel Teorema~\ref{teo:taylor}, és infinitament derivable; en
+particular la seva derivada $f=F'$ també és holomorfa a $D$. Com que $D\subset U$
+era arbitrari, $f$ és holomorfa a tot $U$.
+\end{proof}
+
+Reunim ara les diverses cares de la holomorfia en un sol enunciat.
+
+\begin{corollari}[Caracteritzacions de la holomorfia]\label{cor:equiv}
+Sigui $f:U\to\C$ contínua. Les afirmacions següents són equivalents:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $f$ és holomorfa a $U$;
+  \item $f$ és analítica a $U$ (desenvolupable localment en sèrie de potències);
+  \item $\int_\gamma f = 0$ per a tot contorn tancat $\gamma$ amb imatge continguda en un disc tancat $D\subset U$;
+  \item $f$ té primitiva a cada disc tancat $D\subset U$;
+  \item escrivint $f=u+iv$, les funcions $u,v$ tenen derivades parcials contínues que satisfan les equacions de Cauchy--Riemann;
+  \item l'aplicació $\tilde f:\R^2\to\R^2$ de components $(u,v)$ és de classe $C^1$ i la seva diferencial $d\tilde f(z)$ és $\C$-lineal en cada punt;
+  \item per a cada disc tancat $\overline{D(z_0,R)}\subset U$ i tot $z\in D(z_0,R)$ es compleix
+  \[
+    f(z)=\frac{1}{2\pi i}\int_{C(z_0,R)}\frac{f(w)}{w-z}\dd w .
+  \]
+\end{enumerate}
+\end{corollari}
+
+\begin{proof}
+Indiquem les implicacions. \textbf{(i)$\Rightarrow$(ii)} és el
+Teorema~\ref{teo:taylor}. \textbf{(ii)$\Rightarrow$(i)}: una sèrie de potències és
+derivable terme a terme dins del seu disc de convergència, per tant una funció
+analítica és holomorfa. \textbf{(i)$\Rightarrow$(iii)} és el teorema de Cauchy;
+\textbf{(iii)$\Rightarrow$(i)} és el teorema de Morera (Teorema~\ref{teo:morera}),
+observant que la integral sobre la vora d'un triangle és un cas particular.
+\textbf{(iii)$\Rightarrow$(iv)} i \textbf{(iv)$\Rightarrow$(i)} són les dues cares
+del teorema fonamental del càlcul complex: integral nul·la sobre contorns tancats
+equival a l'existència de primitiva, i tenir primitiva holomorfa implica ser-ho
+per (i)$\Rightarrow$(ii). Les equivalències \textbf{(i)$\Leftrightarrow$(v)$\Leftrightarrow$(vi)}
+són la caracterització de la derivabilitat complexa vista en discutir el concepte
+de derivada: la $\C$-linealitat de la diferencial real és precisament Cauchy--Riemann.
+Finalment \textbf{(i)$\Rightarrow$(vii)} és la fórmula de Cauchy
+(Teorema~\ref{teo:cauchy}) i \textbf{(vii)$\Rightarrow$(ii)} és el desenvolupament en
+sèrie geomètrica de la prova del Teorema~\ref{teo:taylor}.
+\end{proof}
+
+\begin{observacio}
+L'equivalència holomorfia $\Leftrightarrow$ analiticitat trasllada al món
+holomorf tota la maquinària de les sèries de potències: prolongació analítica,
+ordre dels zeros i principi d'identitat. Els recollim tot seguit.
+\end{observacio}
+
+\begin{proposicio}[Ordre d'un zero]\label{prop:ordre}
+Sigui $f:U\to\C$ holomorfa i no constant en un obert connex $U$, i sigui $z_0\in U$
+amb $f(z_0)=0$. Aleshores existeixen un enter $m\ge1$ i una funció holomorfa
+$g:U\to\C$ amb $g(z_0)\ne0$ tals que
+\[
+  f(z) = (z-z_0)^m g(z).
+\]
+L'enter $m$, anomenat \emph{ordre del zero} $z_0$ i denotat $\operatorname{ord}_{z_0} f = m$,
+és el menor índex amb $a_m\ne0$ al desenvolupament de Taylor de $f$ a $z_0$. En
+conseqüència, els zeros d'una funció holomorfa no idènticament nul·la són punts
+aïllats.
+\end{proposicio}
+
+\begin{proposicio}[Principi d'identitat]\label{prop:identitat}
+Siguin $f,g:U\to\C$ holomorfes en un obert connex $U$. Si $f=g$ sobre un
+subconjunt $A\subset U$ que té algun punt d'acumulació dins $U$, aleshores $f=g$ a
+tot $U$.
+\end{proposicio}
+
+\begin{observacio}
+Si $f$ s'anul·la en tot un entorn de $z_0$, el principi d'identitat força $f\equiv0$
+a la component connexa que conté $z_0$, i escrivim $\operatorname{ord}_{z_0} f = \infty$.
+Descartat aquest cas, els zeros d'una funció holomorfa no nul·la són sempre
+aïllats.
+\end{observacio}
+
+\subsection{Funció inversa, logaritme i arrels}
+
+La infinita derivabilitat, juntament amb el teorema de la funció inversa real,
+dóna la versió holomorfa d'aquest teorema.
+
+\begin{teorema}[Funció inversa holomorfa]\label{teo:inversa}
+Sigui $f:U\to\C$ holomorfa i $z_0\in U$ amb $f'(z_0)\ne0$. Aleshores existeixen
+entorns oberts $V$ de $z_0$ i $W$ de $w_0=f(z_0)$ tals que $f:V\to W$ és bijectiva,
+la inversa $f^{-1}:W\to V$ és holomorfa i
+\[
+  (f^{-1})'(w_0) = \frac{1}{f'(z_0)} .
+\]
+\end{teorema}
+
+\begin{proof}
+Escrivim $f=u+iv$ i identifiquem $f$ amb l'aplicació $\tilde f:U\subset\R^2\to\R^2$
+de components $(u,v)$. Com que $f$ és holomorfa, $\tilde f$ és de classe $C^1$ i la
+seva diferencial en cada punt és la multiplicació per $f'$, vista com a matriu
+\[
+  D\tilde f(z_0) = \begin{pmatrix} u_x & u_y \\ v_x & v_y \end{pmatrix},
+  \qquad
+  \det D\tilde f(z_0) = u_x v_y - u_y v_x = \abs{f'(z_0)}^2 ,
+\]
+on l'última igualtat surt de les equacions de Cauchy--Riemann
+($u_x=v_y$, $u_y=-v_x$). Per hipòtesi $f'(z_0)\ne0$, així que
+$\det D\tilde f(z_0)=\abs{f'(z_0)}^2>0$. El teorema de la funció inversa a $\R^2$
+proporciona entorns $V,W$ amb $\tilde f:V\to W$ bijectiva i $\tilde f^{-1}$ de
+classe $C^1$, amb diferencial $D\tilde f^{-1}(w_0)=\bigl(D\tilde f(z_0)\bigr)^{-1}$.
+La inversa d'una matriu $\C$-lineal és $\C$-lineal, de manera que $\tilde f^{-1}$
+satisfà Cauchy--Riemann i correspon a una funció holomorfa $f^{-1}$; la seva
+diferencial és la multiplicació per $1/f'(z_0)$, és a dir $(f^{-1})'(w_0)=1/f'(z_0)$.
+\end{proof}
+
+\begin{teorema}[Logaritme holomorf]\label{teo:log}
+Sigui $f:U\to\C$ holomorfa en un obert simplement connex $U$ amb $f(z)\ne0$ per a
+tot $z\in U$. Aleshores existeix una funció holomorfa $F:U\to\C$ tal que
+$e^{F(z)}=f(z)$ per a tot $z\in U$. Escrivim $F=\Log f$, i
+\[
+  F'(z) = \frac{f'(z)}{f(z)} .
+\]
+\end{teorema}
+
+\begin{proof}
+Com que $f$ no s'anul·la i és holomorfa, la funció $f'/f$ és holomorfa a $U$. En
+ser $U$ simplement connex, $f'/f$ té una primitiva $F$ a $U$. La primitiva està
+determinada tret d'una constant additiva; fixat un punt $z_1\in U$, podem triar la
+constant de manera que $e^{F(z_1)}=f(z_1)$. Considerem
+\[
+  g(z) = e^{-F(z)} f(z).
+\]
+Derivant,
+\[
+  g'(z) = -F'(z)\,e^{-F(z)} f(z) + e^{-F(z)} f'(z)
+        = e^{-F(z)}\bigl(-f'(z) + f'(z)\bigr) = 0 ,
+\]
+on hem usat $F'=f'/f$. Per tant $g$ és constant a l'obert connex $U$, i com que
+$g(z_1)=e^{-F(z_1)}f(z_1)=1$, resulta $g\equiv1$, és a dir $e^{F(z)}=f(z)$ arreu.
+\end{proof}
+
+\begin{corollari}[Arrels $m$-èsimes holomorfes]\label{cor:arrels}
+Sota les hipòtesis del Teorema~\ref{teo:log} i per a tot enter $m\ge1$, existeix
+una funció holomorfa $G:U\to\C$ amb $\bigl(G(z)\bigr)^m=f(z)$ per a tot $z\in U$.
+Escrivint $G=f^{1/m}$, la seva derivada és
+\[
+  G'(z) = \frac{1}{m}\,\bigl(f(z)\bigr)^{\frac{1}{m}-1} f'(z) .
+\]
+\end{corollari}
+
+\begin{proof}
+Prenem $G(z)=e^{\frac{1}{m}\Log f(z)}$, que és holomorfa i compleix
+$G(z)^m=e^{\Log f(z)}=f(z)$. La fórmula de la derivada és la regla de la cadena.
+\end{proof}
+
+\section{Les desigualtats de Cauchy}
+
+La fórmula integral per a les derivades converteix una fita del mòdul de $f$ en
+una fita de totes les seves derivades.
+
+\begin{teorema}[Desigualtats de Cauchy]\label{teo:desig}
+Sigui $f:U\to\C$ holomorfa i $\overline{D(z_0,r)}\subset U$. Si
+$M=\sup_{\overline{D(z_0,r)}}\abs{f}$, aleshores per a tot $n\ge0$
+\[
+  \abs{f^{(n)}(z_0)} \le \frac{n!\,M}{r^n} .
+\]
+\end{teorema}
+
+\begin{proof}
+Per la fórmula de Cauchy per a les derivades sobre $C(z_0,r)$,
+\[
+  \abs{f^{(n)}(z_0)}
+  = \abs*{\frac{n!}{2\pi i}\int_{C(z_0,r)} \frac{f(w)}{(w-z_0)^{n+1}}\dd w}
+  \le \frac{n!}{2\pi}\cdot \frac{M}{r^{n+1}}\cdot 2\pi r
+  = \frac{n!\,M}{r^n} ,
+\]
+on hem fitat l'integrand per $M/r^{n+1}$ (perquè $\abs{w-z_0}=r$ sobre la
+circumferència) i la longitud de $C(z_0,r)$ per $2\pi r$.
+\end{proof}
+
+\begin{teorema}[Liouville]\label{teo:liouville}
+Tota funció entera i fitada és constant.
+\end{teorema}
+
+\begin{proof}
+Sigui $f$ entera amb $\abs{f(z)}\le M$ per a tot $z\in\C$. Com que $f$ és holomorfa
+a tot el pla, admet un desenvolupament $f(z)=\sum_{n\ge0} a_n z^n$ vàlid a tot $\C$.
+Aplicant les desigualtats de Cauchy centrades a l'origen sobre $C(0,r)$,
+\[
+  \abs{a_n} = \abs*{\frac{f^{(n)}(0)}{n!}} \le \frac{M}{r^n} .
+\]
+Aquesta fita val per a tot $r>0$. Per a $n\ge1$, fent $r\to\infty$ el membre dret
+tendeix a $0$, així que $a_n=0$. Queda $f(z)=a_0$ constant.
+\end{proof}
+
+\begin{teorema}[Fonamental de l'àlgebra]\label{teo:tfa}
+Tot polinomi $P(z)=a_0+a_1z+\dots+a_nz^n$ de grau $n\ge1$ amb coeficients complexos
+té almenys una arrel a $\C$.
+\end{teorema}
+
+\begin{proof}
+Suposem, per reducció a l'absurd, que $P$ no s'anul·la enlloc. Aleshores
+$f=1/P$ és entera. Estudiem el comportament a l'infinit: com que
+\[
+  \frac{P(z)}{z^n} = a_n + \frac{a_{n-1}}{z} + \dots + \frac{a_0}{z^n}
+  \xrightarrow[\abs{z}\to\infty]{} a_n \ne 0,
+\]
+tenim $\abs{P(z)}\to\infty$ quan $\abs{z}\to\infty$. Existeix per tant $R>0$ amb
+$\abs{P(z)}\ge1$ per a $\abs{z}>R$. Sobre el disc tancat $\overline{D(0,R)}$, que és
+compacte, $\abs{P}$ és contínua i no s'anul·la, així que assoleix un mínim
+estrictament positiu. En conjunt, $\abs{P}$ està fitada inferiorment per una
+constant positiva a tot $\C$, de manera que $\abs{f}=1/\abs{P}$ està fitada
+superiorment. Pel teorema de Liouville, $f$ i per tant $P$ són constants,
+contradient que $\deg P=n\ge1$.
+\end{proof}
+
+\begin{observacio}
+El teorema fonamental de l'àlgebra afirma que els polinomis no constants són
+exhaustius sobre $\C$: donat $a\in\C$, el polinomi $P(z)-a$ té una arrel $z_0$, és
+a dir $P(z_0)=a$.
+\end{observacio}
+
+\section{El principi del mòdul màxim}
+
+La propietat del valor mitjà imposa una restricció geomètrica forta: una funció
+holomorfa no pot tenir un pic de mòdul a l'interior del seu domini.
+
+\begin{teorema}[Principi del mòdul màxim]\label{teo:maxmod}
+Sigui $U$ un obert connex i $f:U\to\C$ holomorfa i no constant. Aleshores
+$\abs{f}$ no assoleix cap màxim local a $U$. A més, si $f$ no s'anul·la a $U$,
+tampoc no assoleix cap mínim local.
+\end{teorema}
+
+\begin{proof}
+Suposem que $\abs{f}$ té un màxim local a $z_0$, és a dir que hi ha $r>0$ amb
+$\abs{f(z)}\le\abs{f(z_0)}$ per a tot $z\in \overline{D(z_0,r)}$. Per la propietat
+del valor mitjà,
+\[
+  \abs{f(z_0)}
+  = \abs*{\frac{1}{2\pi}\int_0^{2\pi} f(z_0+re^{it})\dd t}
+  \le \frac{1}{2\pi}\int_0^{2\pi} \abs{f(z_0+re^{it})}\dd t
+  \le \abs{f(z_0)} .
+\]
+Totes les desigualtats són doncs igualtats. La segona igualtat, entre la mitjana
+de $\abs{f(z_0+re^{it})}$ i el seu valor màxim $\abs{f(z_0)}$, obliga a
+$\abs{f(z_0+re^{it})}=\abs{f(z_0)}$ per a tot $t$; i el mateix argument amb qualsevol
+radi $\le r$ dóna $\abs{f}\equiv\abs{f(z_0)}$ a tot $D(z_0,r)$.
+
+Ara veiem que \emph{mòdul constant implica funció constant}. Sigui
+$c=\abs{f(z_0)}^2$. Si $c=0$ aleshores $f\equiv0$ a $D(z_0,r)$. Si $c>0$, com que $f$
+no s'anul·la al disc, $\overline{f}=c/f$ és holomorfa allà. Escrivint $f=u+iv$, que
+$f$ i $\overline f=u-iv$ siguin totes dues holomorfes vol dir que compleixen
+Cauchy--Riemann simultàniament:
+\[
+  u_x=v_y,\quad u_y=-v_x \qquad\text{(per a }f\text{)},
+  \qquad
+  u_x=-v_y,\quad u_y=v_x \qquad\text{(per a }\overline f\text{)}.
+\]
+Sumant les parelles corresponents s'obté $u_x=v_y=0$ i $u_y=v_x=0$, de manera que
+$f'=u_x+iv_x=0$ a $D(z_0,r)$. Així $f$ és constant al disc i, pel principi
+d'identitat (Proposició~\ref{prop:identitat}), constant a tot $U$, contra la
+hipòtesi. Per tant no pot existir cap màxim local.
+
+Per al mínim, si $f$ no s'anul·la, aplicant el que acabem de veure a $1/f$
+(holomorfa a $U$) i observant que un mínim local de $\abs{f}$ és un màxim local de
+$\abs{1/f}$, es conclou igual.
+\end{proof}
+
+\begin{corollari}[Màxim sobre un compacte]\label{cor:maxcompacte}
+Sigui $f:U\to\C$ holomorfa i $K\subset U$ compacte. El màxim de $\abs{f}$ sobre $K$
+s'assoleix en algun punt de la frontera de $K$.
+\end{corollari}
+
+\begin{proof}
+Com que $\abs{f}$ és contínua i $K$ compacte, el màxim s'assoleix. Si s'assolís en
+un punt interior $z_0$ de $K$, pel Teorema~\ref{teo:maxmod} $f$ seria constant a la
+component connexa de $U$ que conté $z_0$; en particular pren el mateix valor
+màxim en punts de la frontera de $K$ dins d'aquesta component. En tot cas el màxim
+també s'assoleix a la frontera.
+\end{proof}
+
+\begin{teorema}[De la funció oberta]\label{teo:oberta}
+Sigui $f:U\to\C$ holomorfa i no constant en un obert connex $U$. Aleshores per a
+tot obert $V\subset U$, la imatge $f(V)$ és un obert de $\C$.
+\end{teorema}
+
+\begin{proof}
+Fixem $w_0=f(z_0)$ amb $z_0\in V$; hem de trobar un disc $D(w_0,\rho)\subset f(V)$.
+
+Com que $f$ no és constant, els zeros de $f-w_0$ són aïllats
+(Proposició~\ref{prop:ordre}); triem $r>0$ amb $\overline{D(z_0,r)}\subset V$ i tal
+que $f(z)\ne w_0$ per a tot $z\in\overline{D(z_0,r)}\setminus\{z_0\}$. Sobre la
+circumferència $C(z_0,r)$, que és compacta, la funció contínua $\abs{f-w_0}$
+assoleix un mínim
+\[
+  m = \min_{z\in C(z_0,r)} \abs{f(z)-w_0} > 0 .
+\]
+Afirmem que $D(w_0,m/2)\subset f(V)$. Sigui $w\in D(w_0,m/2)$ i considerem
+$g_w(z)=f(z)-w$, holomorfa a $V$. Per a $z\in C(z_0,r)$,
+\[
+  \abs{g_w(z)} = \abs{f(z)-w_0-(w-w_0)}
+  \ge \abs{f(z)-w_0} - \abs{w-w_0} > m - \tfrac{m}{2} = \tfrac{m}{2},
+\]
+mentre que al centre
+\[
+  \abs{g_w(z_0)} = \abs{w_0-w} < \tfrac{m}{2} .
+\]
+Així $\abs{g_w}$ pren al centre $z_0$ un valor estrictament menor que a qualsevol
+punt de la frontera $C(z_0,r)$; el seu mínim sobre $\overline{D(z_0,r)}$ és per tant
+interior. Pel principi del mòdul mínim (Teorema~\ref{teo:maxmod}), una funció
+holomorfa que no s'anul·la no pot tenir mínim de mòdul a l'interior; en
+conseqüència $g_w$ ha d'anul·lar-se en algun punt $z\in D(z_0,r)$, és a dir
+$f(z)=w$. Això prova $w\in f(V)$ i, com que $w$ era arbitrari, $D(w_0,m/2)\subset f(V)$.
+\end{proof}
+
+\section{Convergència uniforme de funcions holomorfes}
+
+En anàlisi real, el límit uniforme de funcions derivables pot no ser derivable, i
+encara que ho sigui, la successió de derivades pot no convergir a la derivada del
+límit. Dos exemples il·lustren aquests dos fracassos.
+
+\begin{exemple}\label{ex:reals}
+Sobre $\R$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Les funcions $g_n(x)=\sqrt{x^2+1/n}$ són derivables i convergeixen
+  uniformement a $\abs{x}$, que no és derivable a l'origen. El límit uniforme perd
+  la derivabilitat.
+  \item Les funcions $h_n(x)=\dfrac{\sin(nx)}{\sqrt{n}}$ convergeixen uniformement a
+  $0$ (perquè $\abs{h_n}\le 1/\sqrt{n}$), però $h_n'(x)=\sqrt{n}\cos(nx)$ no
+  convergeix per a cap $x$. La derivada del límit ($\equiv0$) no és el límit de les
+  derivades.
+\end{enumerate}
+\end{exemple}
+
+En el cas complex la situació és radicalment millor: la holomorfia es conserva pel
+límit uniforme i, a més, les derivades convergeixen automàticament.
+
+\begin{teorema}[Límit uniforme sobre compactes]\label{teo:limunif}
+Sigui $(f_n)$ una successió de funcions holomorfes en un obert $U$ que convergeix
+uniformement sobre compactes a una funció $f$. Aleshores $f$ és holomorfa a $U$, i
+$(f_n')$ convergeix uniformement sobre compactes a $f'$.
+\end{teorema}
+
+\begin{proof}
+\emph{Holomorfia de $f$.} Cada $f_n$ és contínua i la convergència és uniforme sobre
+compactes, així que $f$ és contínua a $U$. Sigui $T$ un triangle contingut en un
+disc de $U$; la seva vora és un compacte, de manera que
+\[
+  \int_{\partial T} f = \int_{\partial T} \lim_{n} f_n = \lim_{n} \int_{\partial T} f_n = 0,
+\]
+on l'intercanvi de límit i integral és lícit per convergència uniforme sobre
+$\partial T$, i cada integral és nul·la pel teorema de Cauchy. Pel teorema de
+Morera (Teorema~\ref{teo:morera}), $f$ és holomorfa a $U$.
+
+\emph{Convergència de les derivades.} Sigui $K\subset U$ compacte. Existeix $r>0$
+tal que $\overline{D(z,r)}\subset U$ per a tot $z\in K$; el conjunt
+$K'=\{w\in U : d(w,K)\le r\}$ és compacte i conté totes aquestes circumferències.
+Donat $\varepsilon>0$, per convergència uniforme sobre $K'$ hi ha $n_0$ tal que
+$\abs{f(w)-f_n(w)}\le \varepsilon r$ per a tot $w\in K'$ i $n\ge n_0$. Aleshores, per
+a $z\in K$ i $n\ge n_0$, la fórmula de Cauchy per a la primera derivada sobre
+$C(z,r)$ dóna
+\[
+  \abs{f'(z)-f_n'(z)}
+  = \abs*{\frac{1}{2\pi i}\int_{C(z,r)} \frac{f(w)-f_n(w)}{(w-z)^2}\dd w}
+  \le \frac{1}{2\pi}\cdot \frac{\varepsilon r}{r^2}\cdot 2\pi r
+  = \varepsilon .
+\]
+Com que $n_0$ no depèn de $z\in K$, la convergència $f_n'\to f'$ és uniforme sobre
+$K$.
+\end{proof}
+
+\begin{corollari}[Derivació terme a terme]\label{cor:serie}
+Si $\sum_{n\ge0} f_n$ és una sèrie de funcions holomorfes en $U$ que convergeix
+uniformement sobre compactes a $f$, aleshores $f$ és holomorfa i
+\[
+  f'(z) = \sum_{n\ge0} f_n'(z).
+\]
+En particular, qualsevol sèrie de funcions holomorfes uniformement convergent
+sobre compactes (no només les de potències) es pot derivar terme a terme.
+\end{corollari}
+
+\begin{proof}
+S'aplica el Teorema~\ref{teo:limunif} a la successió de sumes parcials
+$S_N=\sum_{n=0}^N f_n$, que són holomorfes i convergeixen uniformement sobre
+compactes a $f$. Aleshores $S_N'=\sum_{n=0}^N f_n'$ convergeix uniformement sobre
+compactes a $f'$, que és el que afirma l'enunciat.
+\end{proof}
+
+\section{Multiplicitat local}
+
+Acabem descrivint el comportament d'una funció holomorfa a prop d'un punt: fins on
+és localment un revestiment de $m$ fulls, on $m$ és l'ordre del zero de $f-w_0$.
+
+\begin{teorema}[Multiplicitat local]\label{teo:multlocal}
+Sigui $f:U\to\C$ holomorfa i no constant en un obert connex $U$, i $z_0\in U$,
+$w_0=f(z_0)$. Sigui $m=\operatorname{ord}_{z_0}(f-w_0)\ge1$. Aleshores existeixen
+entorns oberts $V$ de $z_0$ i $W$ de $w_0$ tals que tot $w\in W\setminus\{w_0\}$ té
+exactament $m$ antiimatges diferents per $f$ dins de $V$, mentre que $w_0$ en té
+una de sola (el mateix $z_0$).
+\end{teorema}
+
+\begin{proof}
+Per la factorització de l'ordre d'un zero (Proposició~\ref{prop:ordre}) aplicada a
+$f-w_0$, hi ha un disc $D(z_0,R)$ i una funció holomorfa $g$ allà amb $g(z_0)\ne0$
+tals que
+\[
+  f(z) = w_0 + (z-z_0)^m g(z).
+\]
+Reduint $R$ podem suposar $g\ne0$ a $D(z_0,R)$, que és simplement connex; pel
+Corol·lari~\ref{cor:arrels} existeix una arrel $m$-èsima holomorfa $g^{1/m}$ allà.
+Definim
+\[
+  h(z) = (z-z_0)\,g^{1/m}(z),
+\]
+holomorfa, de manera que
+\[
+  f(z) = w_0 + \bigl(h(z)\bigr)^m,
+  \qquad h(z_0)=0, \qquad h'(z_0)=g^{1/m}(z_0)\ne0 .
+\]
+Com que $h'(z_0)\ne0$, el teorema de la funció inversa (Teorema~\ref{teo:inversa})
+dóna entorns $V_0$ de $z_0$ i $W_0$ de $0$ amb $h:V_0\to W_0$ bijectiva i $h^{-1}$
+holomorfa. Triem $\rho>0$ amb $\overline{D(0,\rho)}\subset W_0$, posem
+$V=h^{-1}(D(0,\rho))\subset V_0$ i $W=D(w_0,\rho^m)$. Aleshores $h:V\to D(0,\rho)$ és
+bijectiva i $f(z)=w_0+h(z)^m$ aplica $V$ sobre $W$.
+
+Fixem $w\in W\setminus\{w_0\}$ i escrivim $w=w_0+\zeta^m$ amb $\zeta\in D(0,\rho)$,
+$\zeta\ne0$. Els $m$ nombres $\zeta_k=e^{2\pi i k/m}\zeta$, $k=0,1,\dots,m-1$, són
+diferents i estan tots a $D(0,\rho)$ (tenen el mateix mòdul que $\zeta$). Els punts
+\[
+  z_k = h^{-1}(\zeta_k)\in V, \qquad k=0,\dots,m-1,
+\]
+són diferents perquè $h^{-1}$ és injectiva, i cadascun compleix
+\[
+  f(z_k) = w_0 + h(z_k)^m = w_0 + \zeta_k^m = w_0 + \zeta^m = w .
+\]
+Per tant $w$ té almenys $m$ antiimatges a $V$. No en té més: si $f(z')=w$ amb
+$z'\in V$, aleshores $h(z')^m=\zeta^m$, d'on $(h(z')/\zeta)^m=1$ i
+$h(z')=e^{2\pi i k/m}\zeta=\zeta_k$ per a algun $k$; com que $h$ és injectiva a $V$,
+$z'=z_k$. Així $w$ té exactament $m$ antiimatges.
+
+Finalment, per a $w=w_0$ l'equació $h(z)^m=0$ obliga $h(z)=0$, i com que $h$ és
+injectiva amb $h(z_0)=0$, l'única solució a $V$ és $z=z_0$.
+\end{proof}
+
+\begin{observacio}
+Quan $m=1$ (equivalentment $f'(z_0)\ne0$) recuperem que $f$ és localment
+bijectiva, en consonància amb el Teorema~\ref{teo:inversa}. Per a $m\ge2$, en canvi,
+$f'(z_0)=0$ i $f$ enrotlla localment $m$ vegades un entorn de $z_0$ sobre un entorn
+de $w_0$, com fa $z\mapsto z^m$ a l'origen.
+\end{observacio}

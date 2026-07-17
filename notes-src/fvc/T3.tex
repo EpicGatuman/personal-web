@@ -1,0 +1,532 @@
+\chapter{Derivació. Funcions holomorfes}
+
+La derivada d'una funció de variable complexa es defineix mitjançant el mateix
+quocient incremental que en anàlisi real. Aquesta aparent innocència amaga, però,
+una diferència profunda: com que ara l'increment $z-z_0$ pot acostar-se a zero per
+infinites direccions del pla, exigir que el quocient tingui un únic límit és una
+condició molt més forta que la derivabilitat real. Quan expressem $f$ mitjançant les
+seves parts real i imaginària, aquesta exigència es tradueix en un lligam entre les
+derivades parcials de les components: les equacions de Cauchy--Riemann.
+
+El fet distintiu de la teoria, que anunciem aquí i demostrarem en capítols
+posteriors, és que la derivabilitat complexa en un obert (holomorfia) equival a
+l'analiticitat: tota funció holomorfa és localment suma d'una sèrie de potències i,
+en particular, és infinitament derivable. Res de semblant passa amb les funcions
+reals derivables. En aquest capítol establim les propietats bàsiques de la derivada,
+deduïm les equacions de Cauchy--Riemann, en donem el recíproc i n'explorem les
+conseqüències sobre les funcions harmòniques.
+
+\section{La derivada complexa}
+
+\begin{definicio}[Derivada, holomorfia, funció entera]
+Sigui $f:U\subseteq\C\to\C$ definida en un obert $U$ i sigui $z_0\in U$. Diem que
+$f$ és \emph{derivable} a $z_0$ si existeix el límit
+\[
+  f'(z_0)=\lim_{z\to z_0}\frac{f(z)-f(z_0)}{z-z_0},
+\]
+i aleshores aquest valor s'anomena \emph{derivada} de $f$ a $z_0$. Diem que $f$ és
+\emph{holomorfa} a $U$ si és derivable a cada punt de $U$; en aquest cas queda
+definida la \emph{funció derivada} $f':U\to\C$, $z\mapsto f'(z)$. Una funció
+derivable a tot $\C$ s'anomena \emph{entera}.
+\end{definicio}
+
+\begin{observacio}
+La definició del quocient incremental és formalment idèntica a la del cas real:
+l'única diferència és que el quocient és ara un nombre complex i que $z\to z_0$
+significa $\abs{z-z_0}\to 0$ sense restricció de direcció. Per aquest motiu totes
+les regles algebraiques de derivació es traslladen sense canvis, com veurem tot
+seguit. La força de la definició rau, precisament, en la independència del límit
+respecte del camí d'aproximació.
+\end{observacio}
+
+\begin{proposicio}[Derivabilitat implica continuïtat]\label{prop:continuitat}
+Si $f:U\subseteq\C\to\C$ és derivable a $z_0\in U$, aleshores $f$ és contínua a $z_0$.
+\end{proposicio}
+
+\begin{proof}
+Definim, per a $z\neq z_0$,
+\[
+  \psi(z)=\frac{f(z)-f(z_0)}{z-z_0}-f'(z_0),
+\]
+de manera que $\psi(z)\to 0$ quan $z\to z_0$, per la mateixa definició de derivada.
+En particular existeix un radi $r>0$ amb $D(z_0,r)\subseteq U$ i $\abs{\psi(z)}\le 1$
+per a tot $z$ del disc puntejat. Fixat $\varepsilon>0$, prenem
+\[
+  \delta=\min\!\left(\frac{\varepsilon}{\abs{f'(z_0)}+1},\,r\right).
+\]
+Aïllant $f(z)-f(z_0)=(z-z_0)\bigl(f'(z_0)+\psi(z)\bigr)$, per a $0<\abs{z-z_0}<\delta$ tenim
+\[
+  \abs{f(z)-f(z_0)}
+    =\abs{z-z_0}\,\abs{f'(z_0)+\psi(z)}
+    \le \abs{z-z_0}\bigl(\abs{f'(z_0)}+1\bigr)
+    <\varepsilon .
+\]
+Per tant $\lim_{z\to z_0}f(z)=f(z_0)$ i $f$ és contínua a $z_0$.
+\end{proof}
+
+\begin{proposicio}[Àlgebra de derivades]\label{prop:algebra}
+Siguin $f,g:U\subseteq\C\to\C$ derivables a $z_0\in U$. Aleshores:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $f+g$ és derivable a $z_0$ i $(f+g)'(z_0)=f'(z_0)+g'(z_0)$;
+  \item per a tot $\lambda\in\C$, $\lambda f$ és derivable a $z_0$ i $(\lambda f)'(z_0)=\lambda f'(z_0)$;
+  \item $fg$ és derivable a $z_0$ i $(fg)'(z_0)=f'(z_0)g(z_0)+f(z_0)g'(z_0)$;
+  \item si $f(z_0)\neq 0$, aleshores $1/f$ és derivable a $z_0$ i $\displaystyle (1/f)'(z_0)=-\frac{f'(z_0)}{f(z_0)^2}$.
+\end{enumerate}
+\end{proposicio}
+
+\begin{proof}
+Les afirmacions (i) i (ii) són conseqüència directa de la linealitat del límit
+aplicada als quocients incrementals.
+
+Per a (iii) escrivim el quocient de $fg$ sumant i restant un terme intermedi:
+\[
+  \frac{f(z)g(z)-f(z_0)g(z_0)}{z-z_0}
+    =f(z)\,\frac{g(z)-g(z_0)}{z-z_0}+g(z_0)\,\frac{f(z)-f(z_0)}{z-z_0}.
+\]
+Quan $z\to z_0$, el primer quocient tendeix a $g'(z_0)$ i el segon a $f'(z_0)$;
+a més $f(z)\to f(z_0)$ per la Proposició~\ref{prop:continuitat}. El límit val, doncs,
+$f(z_0)g'(z_0)+g(z_0)f'(z_0)$.
+
+Per a (iv), com que $f$ és contínua a $z_0$ i $f(z_0)\neq 0$, existeix un disc
+$D(z_0,r)\subseteq U$ on $f$ no s'anul·la, de manera que $1/f$ hi està ben definida.
+Aleshores
+\[
+  \frac{1}{z-z_0}\left(\frac{1}{f(z)}-\frac{1}{f(z_0)}\right)
+    =\frac{f(z_0)-f(z)}{f(z)f(z_0)\,(z-z_0)}
+    =-\frac{1}{f(z)f(z_0)}\cdot\frac{f(z)-f(z_0)}{z-z_0}.
+\]
+Fent $z\to z_0$ i usant altre cop la continuïtat de $f$ obtenim
+$-f'(z_0)/f(z_0)^2$.
+\end{proof}
+
+Combinant (iii) i (iv) s'obté la regla del quocient habitual per a $f/g$ quan
+$g(z_0)\neq 0$.
+
+\begin{proposicio}[Regla de la cadena]\label{prop:cadena}
+Sigui $f:U\subseteq\C\to\C$ derivable a $z_0$ i sigui $g:V\subseteq\C\to\C$
+derivable a $w_0=f(z_0)$, amb $f(U)\subseteq V$. Aleshores $g\circ f$ és derivable a
+$z_0$ i
+\[
+  (g\circ f)'(z_0)=g'\bigl(f(z_0)\bigr)\,f'(z_0).
+\]
+\end{proposicio}
+
+\begin{proof}
+Definim la funció auxiliar $h:V\to\C$ per
+\[
+  h(w)=\begin{cases}\dfrac{g(w)-g(w_0)}{w-w_0}, & w\neq w_0,\\[2ex] g'(w_0), & w=w_0.\end{cases}
+\]
+Com que $g$ és derivable a $w_0$, $h$ és contínua a $w_0$: $\lim_{w\to w_0}h(w)=g'(w_0)=h(w_0)$.
+A més, per a tot $w\in V$ es compleix la identitat
+\[
+  g(w)-g(w_0)=h(w)\,(w-w_0),
+\]
+vàlida també quan $w=w_0$ (ambdós costats són zero). Substituint $w=f(z)$ i dividint
+per $z-z_0$ (amb $z\neq z_0$) resulta
+\[
+  \frac{g(f(z))-g(f(z_0))}{z-z_0}=h\bigl(f(z)\bigr)\,\frac{f(z)-f(z_0)}{z-z_0}.
+\]
+Quan $z\to z_0$, la continuïtat de $f$ (Proposició~\ref{prop:continuitat}) dóna
+$f(z)\to w_0$, i la continuïtat de $h$ a $w_0$ dóna $h(f(z))\to g'(w_0)$; el segon
+factor tendeix a $f'(z_0)$. Per tant el límit val $g'(f(z_0))\,f'(z_0)$.
+\end{proof}
+
+\begin{observacio}
+L'ús de la funció auxiliar $h$ evita l'obstacle tècnic de dividir per $f(z)-f(z_0)$
+en punts on aquesta diferència s'anul·la a prop de $z_0$: la identitat
+$g(w)-g(w_0)=h(w)(w-w_0)$ és vàlida per a tot $w$, sense excepcions.
+\end{observacio}
+
+\begin{exemple}[Polinomis i no-derivabilitat de la conjugació]\label{ex:polinomis}
+La funció constant té derivada nul·la i la identitat $z\mapsto z$ té derivada $1$.
+Aplicant repetidament la Proposició~\ref{prop:algebra}, tot polinomi
+\[
+  P(z)=a_0+a_1z+a_2z^2+\cdots+a_nz^n
+\]
+és una funció entera amb
+\[
+  P'(z)=a_1+2a_2z+\cdots+na_nz^{n-1}.
+\]
+
+En canvi, la conjugació $f(z)=\bar z$ \emph{no és derivable a cap punt}. Fixat
+$z_0$, escrivim l'increment $z-z_0=t e^{i\theta}$ amb $t>0$. Aleshores
+\[
+  \frac{\bar z-\bar z_0}{z-z_0}=\frac{\overline{z-z_0}}{z-z_0}
+    =\frac{t e^{-i\theta}}{t e^{i\theta}}=e^{-2i\theta},
+\]
+que depèn de la direcció $\theta$ d'aproximació: val $1$ si ens acostem
+horitzontalment ($\theta=0$) i $-1$ si ho fem verticalment ($\theta=\pi/2$). Com que
+el quocient pren valors diferents segons el camí, el límit no existeix i $f$ no és
+derivable enlloc.
+\end{exemple}
+
+\begin{observacio}
+En l'exemple anterior les components de $\bar z$ són $u(x,y)=x$ i $v(x,y)=-y$,
+totes dues infinitament derivables com a funcions reals. Això mostra que la
+derivabilitat real de les parts real i imaginària \emph{no} garanteix la
+derivabilitat complexa: cal, a més, que aquestes parcials estiguin lligades de la
+manera adequada, cosa que precisarem a la secció següent.
+\end{observacio}
+
+\subsection{Derivació de sèries de potències}
+
+\begin{proposicio}[Derivació terme a terme]\label{prop:series}
+Sigui $f(z)=\sum_{n\ge 0}a_n(z-z_0)^n$ una sèrie de potències amb radi de
+convergència $r>0$. Aleshores $f$ és derivable a tot el disc $D(z_0,r)$, la seva
+derivada torna a ser analítica en aquest disc i
+\[
+  f'(z)=\sum_{n\ge 0}(n+1)a_{n+1}(z-z_0)^n=\sum_{n\ge 1}na_n(z-z_0)^{n-1}.
+\]
+\end{proposicio}
+
+\begin{proof}
+Sense pèrdua de generalitat prenem $z_0=0$. La sèrie derivada
+$g(z)=\sum_{n\ge 0}(n+1)a_{n+1}z^n$ té el mateix radi de convergència $r$: en efecte,
+com que $\lim_n n^{1/n}=1$,
+\[
+  \limsup_n \abs{(n+1)a_{n+1}}^{1/n}=\limsup_n\abs{a_{n+1}}^{1/n}.
+\]
+Així $g$ defineix una funció analítica a $D(0,r)$; hem de veure que $g=f'$.
+
+Fixem $z\in D(0,r)$ i triem $r'$ amb $\abs{z}<r'<r$. Considerem les sumes parcials
+$s_m(z)=\sum_{n=0}^{m}a_nz^n$, polinomis amb $s_m'(z)=\sum_{n=1}^{m}na_nz^{n-1}$, i el
+residu $R_m(z)=f(z)-s_m(z)=\sum_{n>m}a_nz^n$. Per a $w$ amb $\abs{w}<r'$ i $w\neq z$,
+la desigualtat triangular
+\[
+  \left|\frac{f(w)-f(z)}{w-z}-g(z)\right|
+    \le\underbrace{\left|\frac{s_m(w)-s_m(z)}{w-z}-s_m'(z)\right|}_{A_m(w)}
+      +\underbrace{\bigl|s_m'(z)-g(z)\bigr|}_{B_m}
+      +\underbrace{\left|\frac{R_m(w)-R_m(z)}{w-z}\right|}_{C_m(w)}
+\]
+descompon l'error en tres termes que controlarem per separat.
+
+\emph{Terme $C_m$.} Usant $\dfrac{w^n-z^n}{w-z}=\sum_{k=0}^{n-1}w^kz^{n-1-k}$ i
+$\abs{w},\abs{z}<r'$,
+\[
+  C_m(w)\le\sum_{n>m}\abs{a_n}\left|\frac{w^n-z^n}{w-z}\right|
+    \le\sum_{n>m}\abs{a_n}\,n\,(r')^{n-1}.
+\]
+La sèrie $\sum_{n\ge 1}\abs{a_n}\,n\,(r')^{n-1}$ convergeix (té radi de convergència
+$r>r'$), de manera que la seva cua es pot fer tan petita com vulguem: donat
+$\varepsilon>0$ existeix $m_1$ tal que $C_m(w)<\varepsilon/3$ per a tot $m\ge m_1$ i
+tot $w$ amb $\abs{w}<r'$, uniformement.
+
+\emph{Terme $B_m$.} Com que $s_m'(z)\to g(z)$, existeix $m_2$ amb $B_m<\varepsilon/3$
+per a $m\ge m_2$.
+
+Fixem ara $m=\max(m_1,m_2)$. \emph{Terme $A_m$.} El polinomi $s_m$ és derivable, de
+manera que $A_m(w)\to 0$ quan $w\to z$; existeix $\delta>0$ tal que
+$A_m(w)<\varepsilon/3$ sempre que $0<\abs{w-z}<\delta$ (i podem exigir a més
+$\abs{w}<r'$).
+
+Aplegant les tres fites, per a $0<\abs{w-z}<\delta$ obtenim
+\[
+  \left|\frac{f(w)-f(z)}{w-z}-g(z)\right|<\varepsilon.
+\]
+Com que $\varepsilon>0$ és arbitrari, $f'(z)$ existeix i val $g(z)$. Finalment $f'=g$
+ve donada per una sèrie de potències de radi $r$, i és per tant analítica a $D(0,r)$.
+\end{proof}
+
+\begin{observacio}[Analític implica holomorf, i el fenomen complex]
+La Proposició~\ref{prop:series} diu que una sèrie de potències es pot derivar terme
+a terme dins del seu disc de convergència, i que la derivada torna a ser analítica.
+Iterant, tota funció analítica és infinitament derivable; en la terminologia
+introduïda, tota funció analítica és holomorfa. El recíproc, que \emph{tota funció
+holomorfa és analítica}, també és cert i el demostrarem més endavant; és una
+propietat exclusiva de la variable complexa. En variable real l'equivalència falla:
+la funció
+\[
+  f(x)=\begin{cases}e^{-1/x^2}, & x\neq 0,\\ 0, & x=0,\end{cases}
+\]
+és de classe $C^\infty(\R)$ però totes les seves derivades a l'origen s'anul·len, de
+manera que la seva sèrie de Taylor a $0$ és idènticament nul·la i no representa $f$ en
+cap entorn de l'origen.
+\end{observacio}
+
+\begin{exemple}[Derivades de funcions elementals]
+Aplicant la derivació terme a terme:
+\begin{itemize}
+  \item L'exponencial $e^z=\sum_{n\ge 0}\frac{z^n}{n!}$ satisfà
+  \[
+    (e^z)'=\sum_{n\ge 1}\frac{z^{n-1}}{(n-1)!}=\sum_{n\ge 0}\frac{z^n}{n!}=e^z,
+  \]
+  és a dir $f'=f$. Aquesta propietat, juntament amb $f(0)=1$, caracteritza
+  l'exponencial i sovint es pren com a definició.
+  \item De $\cos z=\tfrac12(e^{iz}+e^{-iz})$ i $\sin z=\tfrac{1}{2i}(e^{iz}-e^{-iz})$,
+  amb la regla de la cadena, s'obté $(\sin z)'=\cos z$ i $(\cos z)'=-\sin z$.
+  \item Qualsevol determinació del logaritme és inversa local de l'exponencial en el
+  seu domini de continuïtat i, per tant, és holomorfa. Derivant la identitat
+  $e^{\Log z}=z$ amb la regla de la cadena, $e^{\Log z}\,(\Log z)'=1$, és a dir
+  $z\,(\Log z)'=1$, d'on
+  \[
+    (\Log z)'=\frac{1}{z}.
+  \]
+\end{itemize}
+\end{exemple}
+
+\section{Les equacions de Cauchy--Riemann}
+
+Escrivim $f:U\subseteq\C\to\C$ en termes de les seves parts real i imaginària,
+\[
+  f(z)=u(x,y)+i\,v(x,y),\qquad z=x+iy,
+\]
+amb $u,v:U\to\R$. Volem traduir la derivabilitat complexa a una condició sobre les
+parcials de $u$ i $v$.
+
+\begin{teorema}[Condició necessària: equacions de Cauchy--Riemann]\label{teo:CR}
+Si $f=u+iv$ és derivable a $z_0=x_0+iy_0$, aleshores existeixen les derivades
+parcials de $u$ i $v$ a $(x_0,y_0)$ i satisfan les \emph{equacions de
+Cauchy--Riemann}
+\[
+  \frac{\partial u}{\partial x}(x_0,y_0)=\frac{\partial v}{\partial y}(x_0,y_0),
+  \qquad
+  \frac{\partial u}{\partial y}(x_0,y_0)=-\frac{\partial v}{\partial x}(x_0,y_0).
+\]
+A més la derivada es pot escriure com
+\[
+  f'(z_0)=\frac{\partial u}{\partial x}(x_0,y_0)+i\frac{\partial v}{\partial x}(x_0,y_0)
+        =\frac{\partial v}{\partial y}(x_0,y_0)-i\frac{\partial u}{\partial y}(x_0,y_0).
+\]
+\end{teorema}
+
+\begin{proof}
+Com que $f$ és derivable a $z_0$, el límit del quocient incremental és el mateix per
+a qualsevol camí d'aproximació. Ho aprofitem prenent increments reals i imaginaris.
+
+Amb $h\in\R$, $h\to 0$, l'increment $z_0+h$ recorre la direcció horitzontal:
+\[
+  f'(z_0)=\lim_{h\to 0}\frac{f(z_0+h)-f(z_0)}{h}
+    =\lim_{h\to 0}\frac{u(x_0+h,y_0)-u(x_0,y_0)}{h}
+      +i\lim_{h\to 0}\frac{v(x_0+h,y_0)-v(x_0,y_0)}{h},
+\]
+i cadascun d'aquests límits reals existeix i és, per definició, una derivada parcial:
+\[
+  f'(z_0)=\frac{\partial u}{\partial x}(x_0,y_0)+i\frac{\partial v}{\partial x}(x_0,y_0).
+\]
+Amb l'increment imaginari $z_0+ih$, $h\in\R$, i tenint en compte que dividim per
+$ih$,
+\[
+  f'(z_0)=\lim_{h\to 0}\frac{f(z_0+ih)-f(z_0)}{ih}
+    =\frac{1}{i}\left(\frac{\partial u}{\partial y}(x_0,y_0)+i\frac{\partial v}{\partial y}(x_0,y_0)\right)
+    =\frac{\partial v}{\partial y}(x_0,y_0)-i\frac{\partial u}{\partial y}(x_0,y_0).
+\]
+Les dues expressions de $f'(z_0)$ han de coincidir. Igualant parts reals i parts
+imaginàries obtenim
+\[
+  \frac{\partial u}{\partial x}=\frac{\partial v}{\partial y},
+  \qquad
+  \frac{\partial v}{\partial x}=-\frac{\partial u}{\partial y},
+\]
+avaluades a $(x_0,y_0)$, que són les equacions de Cauchy--Riemann.
+\end{proof}
+
+Les equacions de Cauchy--Riemann són doncs necessàries, però no suficients per si
+soles: cal afegir-hi una hipòtesi de regularitat de les components. El recíproc
+correcte és el següent.
+
+\begin{proposicio}[Condició suficient]\label{prop:CRreciproc}
+Siguin $u,v:U\subseteq\R^2\to\R$ funcions amb derivades parcials \emph{contínues} a
+l'obert $U$ que satisfan les equacions de Cauchy--Riemann a tot $U$. Aleshores
+$f=u+iv$ és holomorfa a $U$.
+\end{proposicio}
+
+\begin{proof}
+Fixem $z_0=x_0+iy_0\in U$ i posem
+\[
+  a=\frac{\partial u}{\partial x}(x_0,y_0),\qquad b=\frac{\partial u}{\partial y}(x_0,y_0),
+\]
+de manera que, per les equacions de Cauchy--Riemann,
+$\frac{\partial v}{\partial x}(x_0,y_0)=-b$ i $\frac{\partial v}{\partial y}(x_0,y_0)=a$.
+Com a candidat a derivada prenem
+\[
+  c=\frac{\partial u}{\partial x}(x_0,y_0)+i\frac{\partial v}{\partial x}(x_0,y_0)=a-ib.
+\]
+Volem provar que
+\[
+  \lim_{z\to z_0}\frac{\abs{f(z)-f(z_0)-c\,(z-z_0)}}{\abs{z-z_0}}=0,
+\]
+que és exactament la condició de derivabilitat amb $f'(z_0)=c$.
+
+Com que les parcials de $u$ i $v$ són contínues, $u$ i $v$ són diferenciables (en el
+sentit real) a $(x_0,y_0)$. Escrivint $z-z_0=(x-x_0)+i(y-y_0)$ i separant parts,
+\begin{align*}
+  f(z)-f(z_0)-c\,(z-z_0)
+    &=\bigl[u(x,y)-u(x_0,y_0)-a(x-x_0)-b(y-y_0)\bigr]\\
+    &\quad{}+i\bigl[v(x,y)-v(x_0,y_0)+b(x-x_0)-a(y-y_0)\bigr],
+\end{align*}
+on hem substituït les parcials de $v$ per $-b$ i $a$ segons Cauchy--Riemann. Els
+claudàtors són precisament els errors de l'aproximació lineal (diferencial) de $u$ i
+de $v$ a $(x_0,y_0)$:
+\begin{align*}
+  &u(x,y)-u(x_0,y_0)-\Bigl(\tfrac{\partial u}{\partial x}(x-x_0)+\tfrac{\partial u}{\partial y}(y-y_0)\Bigr),\\
+  &v(x,y)-v(x_0,y_0)-\Bigl(\tfrac{\partial v}{\partial x}(x-x_0)+\tfrac{\partial v}{\partial y}(y-y_0)\Bigr).
+\end{align*}
+Per la diferenciabilitat real de $u$ i $v$, cadascun d'aquests errors és
+$o(\lVert(x-x_0,y-y_0)\rVert)=o(\abs{z-z_0})$ quan $z\to z_0$. Per la desigualtat
+triangular, el mòdul de la suma també ho és, i per tant
+\[
+  \frac{\abs{f(z)-f(z_0)-c\,(z-z_0)}}{\abs{z-z_0}}\longrightarrow 0.
+\]
+Això val a cada punt de $U$, de manera que $f$ és holomorfa a $U$ amb $f'=u_x+iv_x$.
+\end{proof}
+
+\begin{observacio}
+La hipòtesi essencial és la \emph{continuïtat} de les derivades parcials, que
+garanteix la diferenciabilitat real de $u$ i $v$. El sol compliment puntual de les
+equacions de Cauchy--Riemann no basta per assegurar la derivabilitat complexa.
+\end{observacio}
+
+\subsection{Derivada i diferencial}
+
+Les equacions de Cauchy--Riemann admeten una lectura geomètrica neta si mirem $f$ com
+una aplicació del pla en el pla. Associem a $f=u+iv$ l'aplicació
+\[
+  \tilde f:U\subseteq\R^2\to\R^2,\qquad \tilde f(x,y)=\bigl(u(x,y),v(x,y)\bigr).
+\]
+La seva \emph{diferencial} a $(x_0,y_0)$ és l'aplicació $\R$-lineal
+$D\tilde f(x_0,y_0):\R^2\to\R^2$ que aproxima $\tilde f$ a primer ordre:
+\[
+  \lim_{h\to 0}\frac{\bigl\|\tilde f(x_0+h_1,y_0+h_2)-\tilde f(x_0,y_0)-D\tilde f(x_0,y_0)\,h\bigr\|}{\lVert h\rVert}=0,
+  \qquad h=(h_1,h_2).
+\]
+La seva matriu en la base canònica és la matriu jacobiana, que té per files els
+gradients de $u$ i de $v$:
+\[
+  D\tilde f(x_0,y_0)=
+  \begin{pmatrix}
+    \dfrac{\partial u}{\partial x} & \dfrac{\partial u}{\partial y}\\[2ex]
+    \dfrac{\partial v}{\partial x} & \dfrac{\partial v}{\partial y}
+  \end{pmatrix}_{(x_0,y_0)}.
+\]
+
+D'altra banda, quan $f$ és derivable a $z_0$, la derivada $f'(z_0)$ actua sobre
+increments com l'aplicació $\C$-lineal $h\mapsto f'(z_0)\cdot h$, i aproxima $f$ a
+primer ordre:
+\[
+  \lim_{h\to 0}\frac{\abs{f(z_0+h)-f(z_0)-f'(z_0)\cdot h}}{\abs{h}}=0,\qquad h\in\C.
+\]
+Identificant $\C\cong\R^2$, aquestes dues aproximacions lineals han de coincidir: la
+diferencial real $D\tilde f(x_0,y_0)$ ha de ser, de fet, una aplicació $\C$-lineal.
+
+\begin{lema}[Criteri de $\C$-linealitat]\label{lema:Clineal}
+Una aplicació $\R$-lineal de $\R^2$ en $\R^2$ de matriu
+$\begin{psmallmatrix}a&b\\ c&d\end{psmallmatrix}$ és $\C$-lineal (respecte de la
+identificació $(x,y)\leftrightarrow x+iy$) si i només si
+\[
+  a=d\qquad\text{i}\qquad c=-b.
+\]
+\end{lema}
+
+\begin{proof}
+Multiplicar per un nombre complex $\alpha+i\beta$ correspon, en coordenades reals, a
+la matriu $\begin{psmallmatrix}\alpha&-\beta\\ \beta&\alpha\end{psmallmatrix}$. Una
+aplicació $\R$-lineal és $\C$-lineal exactament quan és d'aquesta forma, és a dir
+quan $a=d\ (=\alpha)$ i $c=-b\ (=\beta)$. Recíprocament, tota matriu amb $a=d$ i
+$c=-b$ representa la multiplicació per $a+ic$, i per tant és $\C$-lineal.
+\end{proof}
+
+Aplicant el Lema~\ref{lema:Clineal} a la jacobiana, amb
+$a=\partial u/\partial x$, $b=\partial u/\partial y$, $c=\partial v/\partial x$,
+$d=\partial v/\partial y$, la condició $a=d$ és $u_x=v_y$ i la condició $c=-b$ és
+$v_x=-u_y$: recuperem exactament les equacions de Cauchy--Riemann. Aquestes equacions
+són, doncs, la traducció precisa que la diferencial real de $f$ sigui una
+multiplicació complexa.
+
+\begin{exemple}[Detecció de la no-derivabilitat amb Cauchy--Riemann]\label{ex:CRfalla}
+\leavevmode
+\begin{itemize}
+  \item $f(z)=\Re(z)=x$: aquí $u=x$, $v=0$, de manera que $u_x=1$ i $v_y=0$. Com que
+  $u_x\neq v_y$, les equacions de Cauchy--Riemann no es compleixen enlloc i $f$ no és
+  derivable a cap punt.
+  \item $f(z)=\Im(z)=y$: ara $u=0$, $v=y$, i $u_x=0\neq 1=v_y$; tampoc és derivable.
+  \item $f(z)=\bar z=x-iy$: $u=x$, $v=-y$, i $u_x=1$, $v_y=-1$, de manera que
+  $u_x\neq v_y$ arreu; recuperem que la conjugació no és derivable enlloc
+  (comparar amb l'Exemple~\ref{ex:polinomis}).
+  \item Considerem $u(x,y)=v(x,y)=x^2+y^2$. Aleshores $u_x=2x$ i $v_y=2y$, que només
+  coincideixen si $x=y$; i $u_y=2y$, $-v_x=-2x$, que només coincideixen si $y=-x$.
+  Les dues condicions no es donen simultàniament en cap obert, de manera que
+  $f=u+iv$ no és holomorfa: no defineix un polinomi en $z$.
+\end{itemize}
+\end{exemple}
+
+\subsection{Funcions harmòniques}
+
+Suposem $f=u+iv$ holomorfa en un obert $U$. Anticipant el resultat que la derivada
+d'una funció holomorfa torna a ser holomorfa (i per tant $u$ i $v$ són de classe
+$C^\infty$, cosa que provarem més endavant), podem derivar les equacions de
+Cauchy--Riemann i usar la igualtat de les derivades segones creuades:
+\[
+  \frac{\partial^2 u}{\partial x^2}
+    =\frac{\partial}{\partial x}\frac{\partial v}{\partial y}
+    =\frac{\partial}{\partial y}\frac{\partial v}{\partial x}
+    =\frac{\partial}{\partial y}\left(-\frac{\partial u}{\partial y}\right)
+    =-\frac{\partial^2 u}{\partial y^2},
+\]
+és a dir $u_{xx}+u_{yy}=0$. El mateix càlcul dóna $v_{xx}+v_{yy}=0$. Això motiva la
+definició següent.
+
+\begin{definicio}[Funció harmònica]
+Una funció $u:U\subseteq\R^2\to\R$ de classe $C^2$ es diu \emph{harmònica} si
+satisfà l'equació de Laplace
+\[
+  \frac{\partial^2 u}{\partial x^2}+\frac{\partial^2 u}{\partial y^2}=0.
+\]
+\end{definicio}
+
+\begin{definicio}[Harmònica conjugada]
+Donades dues funcions harmòniques $u,v$ que satisfan les equacions de
+Cauchy--Riemann, es diu que $v$ és una \emph{harmònica conjugada} de $u$.
+\end{definicio}
+
+Del càlcul anterior es dedueix immediatament:
+
+\begin{corollari}\label{cor:harmoniques}
+Les parts real i imaginària d'una funció holomorfa són funcions harmòniques, i la
+part imaginària és una harmònica conjugada de la part real.
+\end{corollari}
+
+\begin{observacio}
+La relació de conjugació no és simètrica pel que fa als signes: si $v$ és conjugada
+de $u$ (és a dir, $u_x=v_y$ i $u_y=-v_x$), aleshores es comprova directament que $u$
+és conjugada de $-v$. Recíprocament, si es coneix una funció harmònica $u$, les
+equacions de Cauchy--Riemann determinen les parcials de $v$, i per tant $v$ queda
+fixada llevat d'una constant additiva (sobre un domini connex).
+\end{observacio}
+
+\begin{exemple}[Càlcul d'una harmònica conjugada]\label{ex:conjugada}
+Reconstruïm una funció holomorfa a partir de la seva part real. Prenem
+$u(x,y)=x^2-y^2$. És harmònica, ja que
+\[
+  u_{xx}+u_{yy}=2+(-2)=0.
+\]
+Busquem una harmònica conjugada $v$, imposant les equacions de Cauchy--Riemann. De la
+segona equació,
+\[
+  \frac{\partial v}{\partial x}=-\frac{\partial u}{\partial y}=-(-2y)=2y,
+\]
+i integrant respecte de $x$ (tractant $y$ com a constant),
+\[
+  v(x,y)=2xy+\varphi(y),
+\]
+on $\varphi$ és una funció que només depèn de $y$. Ara fem servir la primera equació,
+$v_y=u_x$. Com que $u_x=2x$ i, derivant l'expressió de $v$,
+$v_y=2x+\varphi'(y)$, en resulta
+\[
+  2x+\varphi'(y)=2x\quad\Longrightarrow\quad \varphi'(y)=0,
+\]
+de manera que $\varphi$ és constant, diguem $\varphi\equiv c$. Per tant
+$v(x,y)=2xy+c$. Triant $c=0$ obtenim la funció holomorfa
+\[
+  f(z)=u+iv=(x^2-y^2)+i\,2xy=(x+iy)^2=z^2,
+\]
+com es comprova en desenvolupar $z^2$. Retrobem així, a partir únicament de la seva
+part real, que $z\mapsto z^2$ és holomorfa amb $f'(z)=2z$.
+\end{exemple}
+
+\begin{observacio}
+En el pas $2x+\varphi'(y)=2x$ és crucial que $\varphi'$ depengui \emph{només} de $y$:
+com que el terme en $x$ es cancel·la exactament, queda $\varphi'(y)=0$, que és
+compatible amb aquesta dependència. Si en canvi haguéssim arribat a una expressió amb
+$x$ residual al costat de $\varphi'(y)$, això indicaria que $u$ no és harmònica i que
+no existeix cap harmònica conjugada.
+\end{observacio}

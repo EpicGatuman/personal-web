@@ -1,0 +1,963 @@
+\chapter{L'equació de difusió}
+
+En aquest capítol estudiem l'equació de la calor (o equació de difusió) sobre
+un domini fitat, tant en la vareta unidimensional $[0,L]$ com en un obert fitat
+$\Omega\subset\R^n$. Deduïm l'equació a partir d'un principi de conservació,
+discutim les condicions de vora naturals i resolem el problema de Dirichlet
+homogeni mitjançant separació de variables i sèries de Fourier. Un cop
+construïda la solució formal, la sotmetem a una anàlisi rigorosa: en provem la
+regularitat, el decaïment i el sentit en què assoleix la dada inicial. Tot el
+tractament es fa sobre dominis fitats, de manera que no apareixen ni la solució
+fonamental ni el nucli gaussià; la propagació a velocitat infinita s'interpreta
+qualitativament a partir de la sèrie de Fourier. Finalment estudiem la
+unicitat pel mètode de l'energia, les simetries heretades de la unicitat, els
+problemes no homogenis i el principi del màxim.
+
+\section{El model matemàtic: deducció de l'equació}
+
+Considerem una vareta conductora prima i homogènia de longitud $L>0$, que
+identifiquem amb l'interval $[0,L]$; el mateix model descriu un tub estret ple
+d'un medi dins del qual es difon una substància. Denotem per $x\in[0,L]$ la
+posició al llarg de la vareta i per $t\in\R$ el temps. La funció
+$u=u(x,t)$ representa la densitat d'energia tèrmica (que identifiquem amb la
+temperatura, prèvia normalització de les constants físiques) o bé la
+concentració de la substància que es difon al punt $x$ en l'instant $t$.
+L'homogeneïtat del material fa que les propietats de conducció no depenguin
+de $x$.
+
+El model reposa sobre dos ingredients. El primer és un \emph{principi de
+conservació}: l'energia tèrmica continguda en un tros de vareta només pot
+variar per l'energia que hi entra o en surt a través dels seus extrems (no hi
+ha fonts ni pous a l'interior). El segon és la \emph{llei de Fourier} per a la
+calor (equivalentment, la llei de Fick per a la difusió de concentracions):
+el flux d'energia és proporcional i oposat al gradient de temperatura, de
+manera que la calor va dels punts calents als freds. La constant de
+proporcionalitat $D>0$ és el coeficient de difusió.
+
+\begin{teorema}[Equació de difusió unidimensional]
+Sota les hipòtesis anteriors, si $u$ és prou regular llavors satisfà
+\[
+  u_t - D\,u_{xx}=0,\qquad x\in(0,L),\ t>0.
+\]
+\end{teorema}
+
+\begin{proof}
+Fixem un subinterval $(x,x+h)\subset(0,L)$ i un interval de temps
+$(t,t+\tau)$. L'energia tèrmica continguda a $(x,x+h)$ en l'instant $s$ és
+$\int_x^{x+h}u(y,s)\dd y$. Pel principi de conservació, la variació d'aquesta
+energia entre $t$ i $t+\tau$ ha de coincidir amb el flux net que hi ha entrat
+pels dos extrems. Segons la llei de Fourier, el flux entrant per l'extrem dret
+$x+h$ és $D\,u_x(x+h,s)$ i el flux entrant per l'extrem esquerre $x$ és
+$-D\,u_x(x,s)$ (el signe recull que la calor entra cap a l'interior en la
+direcció del gradient decreixent). Integrant en el temps obtenim el balanç
+\[
+  \int_x^{x+h} u(y,t+\tau)\dd y-\int_x^{x+h} u(y,t)\dd y
+  =\int_t^{t+\tau}\!\!D\,u_x(x+h,s)\dd s-\int_t^{t+\tau}\!\!D\,u_x(x,s)\dd s .
+\]
+Dividim ara per $h\tau$. El membre esquerre esdevé
+\[
+  \frac1h\int_x^{x+h}\frac{u(y,t+\tau)-u(y,t)}{\tau}\dd y,
+\]
+i el membre dret
+\[
+  \frac1\tau\int_t^{t+\tau} D\,\frac{u_x(x+h,s)-u_x(x,s)}{h}\dd s .
+\]
+Fent $h,\tau\to0$, la continuïtat de les integrands (garantida per la
+regularitat de $u$) i el teorema del valor mitjà per a integrals donen, al
+punt $(x,t)$,
+\[
+  u_t(x,t)=D\,u_{xx}(x,t),
+\]
+que és el que volíem demostrar.
+\end{proof}
+
+L'equació que hem obtingut,
+\[
+  \boxed{\,u_t-D\,u_{xx}=0\,,}
+\]
+és l'equació de difusió (o de la calor) lineal i homogènia. En dimensió
+$n$ l'anàleg és
+\[
+  u_t-D\,\lap u=0,\qquad x\in\Omega\subset\R^n,\ t>0,
+\]
+que es dedueix amb el mateix argument aplicant el teorema de la divergència al
+flux $D\,\grad u$ a través de la frontera d'un subdomini arbitrari.
+
+\begin{observacio}
+El signe de $D$ és essencial: amb $D>0$ el flux va cap a les zones fredes i
+l'equació difon i suavitza. Si canviéssim el signe obtindríem l'equació de la
+calor \emph{cap enrere}, que veurem que està mal posada.
+\end{observacio}
+
+\section{Condicions de vora}
+
+L'equació $u_t-D\,u_{xx}=0$ només descriu la dinàmica a l'interior
+$x\in(0,L)$. Per determinar $u$ de manera única cal afegir-hi la informació
+que falta: una \emph{condició inicial} i unes \emph{condicions de vora}.
+
+La condició inicial fixa el perfil de temperatures de partida,
+\[
+  u(x,0)=g(x),\qquad x\in(0,L),
+\]
+on $g$ és una funció donada. Les condicions de vora descriuen què passa als
+extrems $x=0$ i $x=L$ per a tot $t>0$. En recollim les més habituals.
+
+\begin{definicio}[Condicions de vora]
+Sigui $u=u(x,t)$ solució de l'equació de difusió a $(0,L)\times(0,+\infty)$.
+Diem que $u$ satisfà condicions de vora de tipus:
+\begin{itemize}[nosep]
+  \item \emph{Dirichlet} (o absorbents) si es prescriuen els valors
+  $u(0,t)$ i $u(L,t)$. El cas homogeni és $u(0,t)=u(L,t)=0$, que modela una
+  vora mantinguda a temperatura nul·la.
+  \item \emph{Neumann} (o aïllants) si es prescriuen els fluxos $u_x(0,t)$ i
+  $u_x(L,t)$. El cas homogeni $u_x(0,t)=u_x(L,t)=0$ modela una vareta
+  tèrmicament aïllada.
+  \item \emph{Periòdiques} si $u(0,t)=u(L,t)$ i $u_x(0,t)=u_x(L,t)$, que
+  correspon a identificar els dos extrems formant un anell de perímetre $L$.
+  \item \emph{Mixtes} si es prescriu el valor en un extrem i el flux en
+  l'altre, per exemple $u(0,t)$ i $u_x(L,t)$.
+  \item \emph{Robin} (o de radiació) si el flux als extrems és proporcional a
+  la temperatura, $u_x(0,t)=\alpha\,u(0,t)$ i $u_x(L,t)=\beta\,u(L,t)$.
+\end{itemize}
+\end{definicio}
+
+\begin{observacio}[Conservació de la calor total]
+En els casos de Neumann homogeni i periòdic no s'absorbeix ni s'afegeix calor
+pels extrems, i la calor total es conserva. En efecte,
+\[
+  \frac{\dd}{\dd t}\int_0^L u(x,t)\dd x
+  =\int_0^L u_t\dd x
+  =D\int_0^L u_{xx}\dd x
+  =D\bigl(u_x(L,t)-u_x(0,t)\bigr)=0,
+\]
+ja que en tots dos casos $u_x(L,t)=u_x(0,t)$. Per tant $\int_0^L u(\cdot,t)$
+és constant en el temps.
+\end{observacio}
+
+\section{El mètode de separació de variables}
+
+Desenvolupem el mètode sobre el problema de Dirichlet homogeni
+\begin{equation}
+  \begin{cases}
+    u_t-D\,u_{xx}=0, & x\in(0,L),\ t>0,\\
+    u(0,t)=u(L,t)=0, & t>0,\\
+    u(x,0)=g(x), & x\in(0,L).
+  \end{cases}
+  \tag{3.1}\label{eq:dirichlet}
+\end{equation}
+El mètode funciona perquè tant l'equació com les condicions de vora són
+\emph{lineals i homogènies}: si $u$ i $v$ les satisfan, també les satisfà
+qualsevol combinació $\alpha u+\beta v$. Aquesta observació és la que
+permetrà superposar solucions elementals.
+
+\subsection{La idea: de la diagonalització de matrius a les EDO}
+
+Per fixar la intuïció, considerem primer el sistema lineal d'equacions
+diferencials ordinàries
+\[
+  \dot u = A u,\qquad u(0)=g\in\R^n,
+\]
+on $A$ és una matriu $n\times n$. Pensem $A$ com l'anàleg discret de
+l'operador $D\,\partial_{xx}$ del problema \eqref{eq:dirichlet}. Si $A$ és
+diagonalitzable, existeix una base $(v_k)_{k=1}^n$ de $\R^n$ formada per
+vectors propis, amb $A v_k=\lambda_k v_k$. Cercant solucions de la forma
+$a_k(t)v_k$ trobem $\dot a_k=\lambda_k a_k$, és a dir $a_k(t)=c_k e^{\lambda_k t}$.
+Descomponent la dada inicial en aquesta base, $g=\sum_{k=1}^n c_k v_k$, la
+funció
+\[
+  u(t)=\sum_{k=1}^n c_k e^{\lambda_k t} v_k
+\]
+resol el sistema amb $u(0)=g$. La clau és, doncs, disposar d'una base de
+vectors propis de l'operador.
+
+Traslladem el pla a \eqref{eq:dirichlet}. Volem funcions $v_k=v_k(x)$ sobre
+$(0,L)$ que siguin vectors propis de $\partial_{xx}$, és a dir
+$v_k''=\lambda_k v_k$, i que a més siguin prou nombroses per representar la
+dada, $g=\sum_{k\ge1} c_k v_k$. La condició de vora
+$0=u(0,t)=\sum_k c_k e^{D\lambda_k t}v_k(0)$ suggereix demanar $v_k(0)=0$ i,
+igualment, $v_k(L)=0$. Per tant hem de diagonalitzar l'operador
+$\partial_{xx}$ restringit a l'espai de funcions que s'anul·len als extrems.
+
+\subsection{Resolució formal i candidat a solució}
+
+\paragraph{Primer pas: solucions de variables separades.}
+Cerquem solucions de la forma $u(x,t)=X(x)T(t)$. Substituint a l'equació,
+\[
+  0=u_t-D u_{xx}=X T'-D X'' T
+  \;\Longrightarrow\;
+  \frac{X''(x)}{X(x)}=\frac1D\,\frac{T'(t)}{T(t)}.
+\]
+El membre esquerre depèn només de $x$ i el dret només de $t$; per ser iguals
+han de ser una constant, que anomenem $-\lambda$. El signe negatiu es tria
+perquè, com veurem, els valors propis rellevants seran positius; convé notar que
+a la subsecció anterior, en canvi, $\lambda_k$ denotava directament un valor
+propi de $\partial_{xx}$ (i per tant negatiu), de manera que el mateix símbol
+canvia de signe entre les dues subseccions. Obtenim així
+\[
+  X''=-\lambda X,\qquad T'=-D\lambda T.
+\]
+La condició $u(0,t)=u(L,t)=0$, descartant el cas trivial $T\equiv0$, força
+$X(0)=X(L)=0$. Ens trobem, doncs, amb el problema de valors propis
+\[
+  X''=-\lambda X\ \text{ a }(0,L),\qquad X(0)=X(L)=0.
+\]
+
+\begin{lema}[Valors i funcions pròpies de Dirichlet]
+Els únics valors de $\lambda$ per als quals el problema anterior té solució no
+trivial són
+\[
+  \lambda_k=\Bigl(\frac{k\pi}{L}\Bigr)^2,\qquad k=1,2,3,\dots,
+\]
+amb funcions pròpies associades $X_k(x)=\sin\!\bigl(\tfrac{k\pi}{L}x\bigr)$
+(úniques llevat de constant multiplicativa).
+\end{lema}
+
+\begin{proof}
+Distingim el signe de $\lambda$.
+
+Si $\lambda=0$, llavors $X''=0$ dona $X(x)=Ax+B$; de $X(0)=0$ surt $B=0$ i de
+$X(L)=0$ surt $A=0$, de manera que només queda $X\equiv0$.
+
+Si $\lambda<0$, escrivim $\mu=\sqrt{-\lambda}>0$ i la solució general és
+$X(x)=A e^{\mu x}+B e^{-\mu x}$. La condició $X(0)=0$ dona $B=-A$, i llavors
+$X(L)=A\bigl(e^{\mu L}-e^{-\mu L}\bigr)=0$. Com que $\mu L>0$ implica
+$e^{\mu L}-e^{-\mu L}>0$, cal $A=0$ i de nou $X\equiv0$.
+
+Si $\lambda>0$, escrivim $\omega=\sqrt{\lambda}>0$ i la solució general és
+$X(x)=A\cos(\omega x)+B\sin(\omega x)$. De $X(0)=0$ surt $A=0$, i llavors
+$X(L)=B\sin(\omega L)=0$. Per tenir $X\not\equiv0$ cal $\sin(\omega L)=0$, és
+a dir $\omega L=k\pi$ amb $k\in\N$, $k\ge1$. Això dóna
+$\lambda_k=(k\pi/L)^2$ i $X_k(x)=\sin(\tfrac{k\pi}{L}x)$.
+\end{proof}
+
+Per a cada $k$, l'equació $T'=-D\lambda_k T$ té solució
+$T(t)=e^{-D\lambda_k t}=e^{-k^2(\pi/L)^2 D t}$. Cada producte
+\[
+  c_k\,e^{-k^2(\pi/L)^2 D t}\sin\!\Bigl(\tfrac{k\pi}{L}x\Bigr)
+\]
+és, doncs, una solució de l'equació que satisfà les condicions de vora de
+Dirichlet. Per linealitat i homogeneïtat, formalment també ho és la
+superposició
+\[
+  u(x,t)=\sum_{k\ge1} c_k\,e^{-k^2(\pi/L)^2 D t}\sin\!\Bigl(\tfrac{k\pi}{L}x\Bigr).
+\]
+
+\paragraph{Segon pas: ajust de la dada inicial.}
+Imposant $t=0$ demanem
+\[
+  g(x)=u(x,0)=\sum_{k\ge1} c_k\sin\!\Bigl(\tfrac{k\pi}{L}x\Bigr),\qquad x\in(0,L).
+\]
+El sistema $\{\sin(\tfrac{k\pi}{L}x)\}_{k\ge1}$ és una base ortogonal de
+$L^2(0,L)$, amb $\int_0^L\sin(\tfrac{k\pi}{L}x)^2\dd x=L/2$. Els coeficients
+queden, doncs, determinats per la projecció ortogonal,
+\[
+  \boxed{\,c_k=\frac2L\int_0^L g(x)\sin\!\Bigl(\tfrac{k\pi}{L}x\Bigr)\dd x\,,}
+  \qquad k\ge1,
+\]
+i la igualtat $g=\sum_k c_k\sin(\tfrac{k\pi}{L}x)$ val en el sentit de
+$L^2(0,L)$. Amb aquesta elecció dels coeficients obtenim el candidat a
+solució de \eqref{eq:dirichlet}.
+
+\begin{observacio}
+Aquest procediment el va introduir Fourier cap al 1807. La qüestió de si els
+coeficients $(c_k)$ representen realment $g$ per a funcions raonables va
+resultar delicada i controvertida durant dècades: les funcions
+trigonomètriques oscil·len cada cop més ràpidament quan $k\to\infty$, i la
+convergència de la sèrie dista de ser evident. La secció següent aclareix en
+quin sentit el candidat és de veritat una solució.
+\end{observacio}
+
+\subsection{Diagonalització del Laplacià de Dirichlet en \texorpdfstring{$\Omega\subset\R^n$}{Omega}}
+
+El que hem fet a la vareta és diagonalitzar l'operador $\partial_{xx}$ sobre
+el subespai de funcions de $L^2(0,L)$ que s'anul·len als extrems, i hem trobat
+la base ortogonal $\{\sin(\tfrac{k\pi}{L}x)\}_{k\ge1}$. Amb condicions de
+Neumann la base anàloga seria $\{\cos(\tfrac{k\pi}{L}x)\}_{k\ge0}$.
+
+En dimensió superior es té un resultat paral·lel, encara que la construcció de
+les funcions pròpies requereix eines d'anàlisi funcional. Si
+$\Omega\subset\R^n$ és un obert fitat amb frontera prou regular, existeixen
+funcions $v_k\in C^2(\overline\Omega)$ i escalars $\lambda_k>0$, $k\ge1$, amb
+\[
+  -\lap v_k=\lambda_k v_k\ \text{ a }\Omega,\qquad v_k=0\ \text{ a }\partial\Omega,
+\]
+que formen una base ortonormal de $L^2(\Omega)$. Amb aquesta base es resol per
+separació de variables el problema
+\[
+  \begin{cases}
+    u_t-D\,\lap u=0 & \text{a }\Omega\times(0,+\infty),\\
+    u=0 & \text{a }\partial\Omega\times(0,+\infty),\\
+    u(\cdot,0)=g & \text{a }\Omega.
+  \end{cases}
+\]
+Per a dominis simples (una bola, un rectangle) les $v_k$ s'obtenen
+explícitament; per a un $\Omega$ general cal l'existència abstracta.
+
+El fet que hi hagi una base ortogonal de funcions pròpies no és casual: reflecteix
+que, sota Dirichlet o Neumann, el Laplacià és un operador simètric respecte
+del producte escalar de $L^2(\Omega)$, i la simetria garanteix la
+diagonalitzabilitat, exactament com en el model d'EDO.
+
+\begin{proposicio}[Simetria del Laplacià]
+Per a tot $v,w\in C^2(\overline\Omega)$ que satisfacin condicions de Dirichlet
+homogènies ($v=w=0$ a $\partial\Omega$) o de Neumann homogènies
+($\grad v\cdot\nu=\grad w\cdot\nu=0$ a $\partial\Omega$), es té
+\[
+  \langle \lap v,w\rangle_{L^2}=\langle v,\lap w\rangle_{L^2}.
+\]
+\end{proposicio}
+
+\begin{proof}
+Partim de la identitat $\div(w\,\grad v)=w\,\lap v+\grad v\cdot\grad w$.
+Integrant sobre $\Omega$ i aplicant el teorema de la divergència,
+\[
+  \int_\Omega \lap v\,w
+  =\int_\Omega\div(w\,\grad v)-\int_\Omega\grad v\cdot\grad w
+  =\int_{\partial\Omega} w\,\grad v\cdot\nu-\int_\Omega\grad v\cdot\grad w .
+\]
+Repetint el mateix càlcul intercanviant els papers de $v$ i $w$,
+\[
+  \int_\Omega v\,\lap w
+  =\int_{\partial\Omega} v\,\grad w\cdot\nu-\int_\Omega\grad v\cdot\grad w .
+\]
+Restant les dues igualtats, els termes de volum es cancel·len i queda
+\[
+  \int_\Omega \lap v\,w-\int_\Omega v\,\lap w
+  =\int_{\partial\Omega}\bigl(w\,\grad v\cdot\nu-v\,\grad w\cdot\nu\bigr).
+\]
+La integral de frontera s'anul·la tant sota Dirichlet (perquè $v=w=0$ a
+$\partial\Omega$) com sota Neumann (perquè $\grad v\cdot\nu=\grad w\cdot\nu=0$).
+Per tant $\langle\lap v,w\rangle_{L^2}=\langle v,\lap w\rangle_{L^2}$.
+\end{proof}
+
+\section{Anàlisi de la solució en sèries de Fourier}
+
+\subsection{Rescalament parabòlic}
+
+Abans d'analitzar el candidat convé simplificar les constants. Fixem-nos que
+si $u$ resol \eqref{eq:dirichlet} sobre $[0,L]$ amb coeficient $D$, la funció
+\[
+  v(x,t):=u\Bigl(\tfrac{L}{\pi}x,\ \tfrac1D\bigl(\tfrac{L}{\pi}\bigr)^2 t\Bigr)
+\]
+està definida per $x\in[0,\pi]$ i $t\ge0$, i satisfà el mateix problema amb
+$L=\pi$ i $D=1$. En efecte, per la regla de la cadena,
+\[
+  v_t-v_{xx}
+  =\tfrac1D\bigl(\tfrac{L}{\pi}\bigr)^2 u_t-\bigl(\tfrac{L}{\pi}\bigr)^2 u_{xx}
+  =\tfrac1D\bigl(\tfrac{L}{\pi}\bigr)^2\bigl(u_t-D u_{xx}\bigr)=0,
+\]
+mentre que $v(0,t)=u(0,\cdot)=0=u(L,\cdot)=v(\pi,t)$ i
+$v(x,0)=g(\tfrac{L}{\pi}x)=:\tilde g(x)$. Per tant n'hi ha prou d'estudiar el
+cas normalitzat $L=\pi$, $D=1$, en què el candidat pren la forma
+\begin{equation}
+  u(x,t)=\sum_{k\ge1} c_k\,e^{-k^2 t}\sin(kx),\qquad
+  c_k=\frac2\pi\int_0^\pi g(x)\sin(kx)\dd x.
+  \tag{3.2}\label{eq:candidat}
+\end{equation}
+
+Sobre \eqref{eq:candidat} ens plantegem tres preguntes. Primera: una
+combinació finita de solucions és una solució, però ho és també la suma
+infinita, i en quin sentit? Segona: esperem $u(\cdot,t)\to g$ quan $t\to0$;
+en quina norma, i per a quines dades $g$? Tercera: és aquesta l'única solució?
+El teorema següent respon les dues primeres; la unicitat la deixem per a la
+secció del mètode de l'energia.
+
+\subsection{El teorema principal}
+
+\begin{teorema}[Existència, regularitat i decaïment]
+Sigui $g\in L^2(0,\pi)$ i sigui $u$ la funció definida per \eqref{eq:candidat}.
+Aleshores:
+\begin{enumerate}[label=\emph{(\alph*)}]
+  \item $u\in C^\infty\bigl([0,\pi]\times(0,+\infty)\bigr)$, satisfà
+  $u_t=u_{xx}$ i $u(0,t)=u(\pi,t)=0$ per a tot $t>0$, i
+  $u(\cdot,t)\to g$ en $L^2(0,\pi)$ quan $t\to0^+$. A més és l'única funció amb
+  aquestes propietats.
+  \item Existeix $C>0$ tal que $\norm{u(\cdot,t)}_{L^\infty(0,\pi)}\le C e^{-t}$
+  per a tot $t\ge1$; en particular $u(\cdot,t)\to0$ quan $t\to+\infty$.
+  \item Si a més $g\in C^1([0,\pi])$ amb $g(0)=g(\pi)=0$, aleshores
+  $u\in C^0([0,\pi]\times[0,+\infty))$ i $u(x,0)=g(x)$ per a tot
+  $x\in[0,\pi]$.
+\end{enumerate}
+\end{teorema}
+
+Abans de la prova recollim les eines d'anàlisi que farem servir.
+
+\begin{observacio}[Eines]
+\begin{itemize}[nosep]
+  \item \emph{Test M de Weierstrass}: si $\abs{f_k(x)}\le a_k$ per a tot $x$ i
+  $\sum_k a_k<\infty$, aleshores $\sum_k f_k$ convergeix uniformement.
+  \item \emph{Derivació terme a terme}: si $f_k\in C^1$, $f_k\to f$
+  puntualment i $f_k'\to h$ uniformement, llavors $f\in C^1$ i $f'=h$.
+  \item \emph{Fitació dels coeficients}: per Parseval,
+  $\norm{g}_{L^2}^2=\frac\pi2\sum_k\abs{c_k}^2<\infty$, d'on $c_k\to0$ i, en
+  particular, existeix $B$ amb $\abs{c_k}\le B$ per a tot $k$.
+\end{itemize}
+\end{observacio}
+
+\begin{proof}
+\emph{Apartat (a), regularitat.} Fixem $t_0>0$ arbitrari i treballem sobre la
+franja $[0,\pi]\times[t_0,+\infty)$. El terme general i les seves derivades
+d'ordre $i$ en $t$ i $j$ en $x$ es fiten, per a $t\ge t_0$, per
+\[
+  \Bigl|\partial_t^{\,i}\partial_x^{\,j}
+  \bigl(c_k e^{-k^2 t}\sin(kx)\bigr)\Bigr|
+  \le \abs{c_k}\,k^{2i}k^{j}e^{-k^2 t}
+  \le B\,k^{j+2i}e^{-k^2 t_0}.
+\]
+Com que $\sum_k k^{j+2i}e^{-k^2 t_0}<\infty$ (l'exponencial domina qualsevol
+potència), el test M de Weierstrass garanteix que la sèrie i totes les seves
+derivades convergeixen uniformement a $[0,\pi]\times[t_0,+\infty)$. Per la
+derivació terme a terme, $u\in C^\infty$ en aquesta franja i les derivades
+s'obtenen sumant les derivades. Com que $t_0>0$ era arbitrari,
+$u\in C^\infty([0,\pi]\times(0,+\infty))$. Cada suma parcial satisfà
+$u_t=u_{xx}$ i s'anul·la als extrems (perquè $\sin(0)=\sin(k\pi)=0$); passant
+al límit, també ho fa $u$.
+
+\emph{Apartat (a), assoliment de la dada.} Per Parseval,
+\[
+  \norm{u(\cdot,t)-g}_{L^2}^2
+  =\frac\pi2\sum_{k\ge1}\abs{c_k}^2\bigl(e^{-k^2 t}-1\bigr)^2 .
+\]
+Donat $\varepsilon>0$, triem primer $M$ prou gran perquè la cua
+$\frac\pi2\sum_{k>M}\abs{c_k}^2<\varepsilon/2$ (possible perquè
+$\sum_k\abs{c_k}^2<\infty$); per a aquests termes usem
+$(e^{-k^2 t}-1)^2\le1$. Fixat $M$, com que cada factor
+$(e^{-k^2 t}-1)^2\to0$ quan $t\to0^+$, existeix $\delta>0$ tal que si
+$0<t<\delta$ la suma finita $\frac\pi2\sum_{k=1}^M\abs{c_k}^2(e^{-k^2 t}-1)^2
+<\varepsilon/2$. Sumant, $\norm{u(\cdot,t)-g}_{L^2}^2<\varepsilon$, és a dir
+$u(\cdot,t)\to g$ en $L^2$. La unicitat s'estableix a la secció del mètode de
+l'energia.
+
+\emph{Apartat (b), decaïment.} Per a $t\ge1$,
+\[
+  \abs{u(x,t)}\le\sum_{k\ge1}\abs{c_k}e^{-k^2 t}
+  =e^{-t}\sum_{k\ge1}\abs{c_k}\,e^{-k^2 t+t}
+  \le e^{-t}\,B\sum_{k\ge1}e^{1-k^2}
+  =:C e^{-t},
+\]
+on hem usat $\abs{c_k}\le B$ i, per $t\ge1$, la desigualtat
+$-k^2 t+t=t(1-k^2)\le 1-k^2$ (vàlida perquè $1-k^2\le0$). La constant
+$C=B\sum_k e^{1-k^2}$ és finita i independent de $x$ i $t$, de manera que
+$\norm{u(\cdot,t)}_{L^\infty}\le C e^{-t}$.
+
+\emph{Apartat (c), continuïtat fins a $t=0$.} Cada suma parcial
+$u_N=\sum_{k=1}^N$ és contínua a $[0,\pi]\times[0,+\infty)$. Per a $M<N$,
+\[
+  \norm{u_N-u_M}_{L^\infty([0,\pi]\times[0,+\infty))}
+  =\sup_{x,t}\Bigl|\sum_{k=M+1}^N c_k e^{-k^2 t}\sin(kx)\Bigr|
+  \le\sum_{k=M+1}^N\abs{c_k},
+\]
+perquè $e^{-k^2 t}\le1$ per $t\ge0$. Així, si $\sum_k\abs{c_k}<\infty$, la
+successió $(u_N)$ és de Cauchy uniforme i el seu límit $u$ és continu fins a
+$t=0$. Ara bé, $g\in L^2$ només dona $\sum_k\abs{c_k}^2<\infty$, que no
+implica $\sum_k\abs{c_k}<\infty$. Aquí entra la hipòtesi extra. Si
+$g\in C^1$ amb $g(0)=g(\pi)=0$, integrem per parts:
+\[
+  c_k=\frac2\pi\int_0^\pi g(x)\sin(kx)\dd x
+  =\frac2\pi\Bigl[-g(x)\tfrac{\cos(kx)}{k}\Bigr]_0^\pi
+  +\frac{2}{\pi k}\int_0^\pi g'(x)\cos(kx)\dd x
+  =\frac{b_k}{k},
+\]
+on el terme de vora s'anul·la gràcies a $g(0)=g(\pi)=0$ i
+$b_k:=\frac2\pi\int_0^\pi g'(x)\cos(kx)\dd x$ són els coeficients de Fourier en
+cosinus de $g'\in L^2$, de manera que $\sum_k\abs{b_k}^2<\infty$. Per
+Cauchy--Schwarz,
+\[
+  \sum_{k\ge1}\abs{c_k}=\sum_{k\ge1}\frac{\abs{b_k}}{k}
+  \le\Bigl(\sum_{k\ge1}\abs{b_k}^2\Bigr)^{1/2}
+  \Bigl(\sum_{k\ge1}\frac1{k^2}\Bigr)^{1/2}<\infty.
+\]
+Per tant $u\in C^0([0,\pi]\times[0,+\infty))$ i $u(\cdot,t)\to u(\cdot,0)$
+uniformement quan $t\to0^+$. Com que per l'apartat (a) també
+$u(\cdot,t)\to g$ en $L^2$, els límits coincideixen i $u(\cdot,0)=g$ en $L^2$;
+essent totes dues funcions contínues, $u(x,0)=g(x)$ per a tot $x\in[0,\pi]$.
+\end{proof}
+
+\section{Conseqüències: regularització, irreversibilitat i comparació amb les ones}
+
+L'anàlisi anterior té conseqüències qualitatives notables.
+
+\begin{observacio}[Efecte regularitzant]
+Per a tota dada $g\in L^2(0,\pi)$, la solució és $C^\infty$ instantàniament:
+per a tot $t>0$, per petit que sigui, $u(\cdot,t)$ és infinitament derivable,
+encara que $g$ tingui cantonades o salts. El motiu és el factor $e^{-k^2 t}$,
+que per $t>0$ esmorteeix les altes freqüències més ràpid que qualsevol
+potència de $k$, i és el que fa convergir totes les derivades de la sèrie.
+\end{observacio}
+
+\begin{observacio}[Irreversibilitat temporal]
+En general l'equació de difusió no es pot resoldre cap enrere en el temps.
+Suposem que $g\in C^k([0,\pi])$ per a algun $k$ finit però $g\notin C^\infty$.
+Si existís una solució a $(0,\pi)\times(-\varepsilon,0)$ amb $u(\cdot,0)=g$,
+l'efecte regularitzant aplicat en aquest interval faria que $g=u(\cdot,0)$ fos
+$C^\infty$, contra la hipòtesi. Per tant no hi ha solució cap enrere. Aquest
+comportament contrasta amb el de les equacions de transport i d'ones, que sí
+que es poden integrar en tots dos sentits del temps.
+\end{observacio}
+
+La taula següent resumeix les diferències essencials entre la propagació
+ondulatòria i la difusiva.
+
+\begin{center}
+\begin{tabular}{p{5.2cm}p{4.2cm}p{4.2cm}}
+\hline
+ & Ones & Difusió\\
+\hline
+Velocitat de propagació d'una pertorbació & finita ($=c$) & infinita\\
+Singularitats de la dada a $t=0$ & es transporten per les característiques &
+es perden a l'instant per a tot $t>0$\\
+Problema ben posat cap enrere & sí & no\\
+Comportament quan $t\to+\infty$ (Dirichlet nul) & l'energia es conserva i
+oscil·la & tendeix a zero\\
+\hline
+\end{tabular}
+\end{center}
+
+La velocitat de propagació infinita s'entén a partir de la sèrie: encara que la
+dada $g$ tingui suport en un tros petit de la vareta, tots els coeficients
+$c_k$ són en general no nuls, i per a qualsevol $t>0$ la solució
+$u(x,t)=\sum_k c_k e^{-k^2 t}\sin(kx)$ és no nul·la (i de fet analítica) a tota
+la vareta. La informació de la dada arriba, doncs, instantàniament a tots els
+punts.
+
+\section{Unicitat: el mètode de l'energia}
+
+Provem ara la unicitat, que havíem deixat pendent. El mètode és integral i
+funciona en qualsevol dimensió.
+
+\begin{teorema}[Decreixement de l'energia]
+Sigui $\Omega\subset\R^n$ un obert fitat amb frontera Lipschitz i sigui $D\ge0$.
+Suposem que $u\in C^2(\Omega\times(0,T))\cap C^1(\overline\Omega\times(0,T))$,
+amb $u(\cdot,t)\in C^2(\overline\Omega)$ per a cada $t\in(0,T)$ (prou regular fins
+a la vora perquè el camp $u\,\grad u$ hi tingui divergència contínua i s'hi pugui
+aplicar el teorema de la divergència), i que $u$
+resol
+\[
+  u_t-D\,\lap u=0\ \text{ a }\Omega\times(0,T),
+\]
+amb condicions de vora $u=0$ (Dirichlet) o $\grad u\cdot\nu=0$ (Neumann) a
+$\partial\Omega\times(0,T)$. Aleshores l'energia
+\[
+  E(t):=\frac12\int_\Omega u(x,t)^2\dd x
+\]
+és decreixent en $t\in(0,T)$.
+\end{teorema}
+
+\begin{proof}
+Derivant sota el signe d'integral i usant l'equació,
+\[
+  E'(t)=\int_\Omega u\,u_t\dd x=D\int_\Omega u\,\lap u\dd x.
+\]
+Amb la identitat $\div(u\,\grad u)=u\,\lap u+\abs{\grad u}^2$ i el teorema de
+la divergència,
+\[
+  E'(t)=D\int_\Omega\bigl(\div(u\,\grad u)-\abs{\grad u}^2\bigr)\dd x
+  =D\int_{\partial\Omega} u\,\grad u\cdot\nu\dd S-D\int_\Omega\abs{\grad u}^2\dd x .
+\]
+La integral de frontera s'anul·la: sota Dirichlet perquè $u=0$ a
+$\partial\Omega$, i sota Neumann perquè $\grad u\cdot\nu=0$. Queda
+\[
+  E'(t)=-D\int_\Omega\abs{\grad u}^2\dd x\le0,
+\]
+ja que $D\ge0$. Per tant $E$ és decreixent.
+\end{proof}
+
+\begin{corollari}[Unicitat]
+Sigui $\Omega\subset\R^n$ un obert fitat amb frontera Lipschitz. El problema
+\[
+  \begin{cases}
+    u_t-D\,\lap u=f(x,t) & (x,t)\in\Omega\times(0,+\infty),\\
+    u=d\ \text{(Dirichlet)}\ \text{o}\ \partial_\nu u=n\ \text{(Neumann)}
+      & (x,t)\in\partial\Omega\times(0,+\infty),\\
+    \lim_{t\to0}u(\cdot,t)=g & \text{en }L^2(\Omega),
+  \end{cases}
+\]
+té com a molt una solució
+$u\in C^2(\Omega\times(0,+\infty))\cap C^1(\overline\Omega\times(0,+\infty))$.
+\end{corollari}
+
+\begin{proof}
+Si $u_1,u_2$ són solucions, la diferència $v:=u_1-u_2$ resol el problema
+homogeni: $v_t-D\lap v=0$, amb condicions de vora nul·les (Dirichlet $v=0$ o
+Neumann $\partial_\nu v=0$) i $\lim_{t\to0}v(\cdot,t)=0$ en $L^2$. Pel teorema,
+$E(t)=\frac12\int_\Omega v^2$ és decreixent, així que
+$0\le E(t)\le E(t_0)$ per a tot $0<t_0\le t$. Però la condició inicial dona
+\[
+  \lim_{t_0\to0^+}2E(t_0)=\lim_{t_0\to0^+}\norm{v(\cdot,t_0)}_{L^2}^2=0.
+\]
+Combinant, $0\le E(t)\le\lim_{t_0\to0^+}E(t_0)=0$, d'on $E(t)=0$ per a tot
+$t>0$ i, per tant, $v\equiv0$, és a dir $u_1=u_2$.
+\end{proof}
+
+\section{Simetries de la solució}
+
+Una conseqüència directa de la unicitat és que la solució hereta les simetries
+de les dades. Ho enunciem per al problema de Dirichlet, però el mateix
+argument val per a les altres condicions de vora. Considerem
+\begin{equation}
+  \begin{cases}
+    u_t-D\,\lap u=f(x,t) & (x,t)\in\Omega\times(0,+\infty),\\
+    u=d(x,t) & (x,t)\in\partial\Omega\times(0,+\infty),\\
+    \lim_{t\to0}u(\cdot,t)=g & \text{en }L^2(\Omega),
+  \end{cases}
+  \tag{3.3}\label{eq:sim}
+\end{equation}
+que suposem que admet solució
+$u\in C^2(\Omega\times(0,+\infty))\cap C^1(\overline\Omega\times(0,+\infty))$.
+
+\begin{corollari}[Paritat]
+Escrivim $x=(x_1,\dots,x_n)$. Fixem un índex $k$ i suposem que $\Omega$ és
+simètric respecte de la variable $x_k$, és a dir
+$(\dots,x_k,\dots)\in\Omega\iff(\dots,-x_k,\dots)\in\Omega$, i que $f,d,g$ són
+parells (respectivament senars) respecte de $x_k$. Aleshores la solució $u$
+és parella (respectivament senar) respecte de $x_k$.
+\end{corollari}
+
+\begin{proof}
+Tractem el cas parell; el senar és anàleg. Definim
+\[
+  \widetilde u(x,t):=u(x_1,\dots,-x_k,\dots,x_n,t),
+\]
+ben definida perquè $\Omega$ és simètric. Com que la reflexió
+$x_k\mapsto-x_k$ deixa invariant el Laplacià (cada segona derivada
+$\partial_{x_i x_i}$ recupera el signe, també la $k$-èsima) i canvia el temps
+per res, $\widetilde u$ satisfà la mateixa equació. A més, com que $f,d,g$ són
+parells respecte de $x_k$, $\widetilde u$ compleix la mateixa dada inicial, la
+mateixa condició de vora i el mateix terme font que $u$. Per la unicitat,
+$\widetilde u=u$, és a dir $u$ és parella respecte de $x_k$. En el cas senar es
+pren $\widetilde u(x,t):=-u(\dots,-x_k,\dots,t)$ i s'usa que $f,d,g$ són
+senars.
+\end{proof}
+
+\begin{corollari}[Simetria radial]
+Si $\Omega=B_R(0)$ o $\Omega=B_R(0)\setminus\overline{B_\rho(0)}$ i les dades són
+radials, $f=f(\abs{x},t)$, $d=d(\abs{x},t)$, $g=g(\abs{x})$, aleshores la
+solució és radial: $u(x,t)=u(\abs{x},t)$.
+\end{corollari}
+
+\begin{proof}
+El Laplacià és invariant per rotacions: si $O$ és una matriu ortogonal
+($O^\top O=\mathrm{Id}$) i posem $v^*(x):=v(Ox)$, aleshores
+$\lap v^*(x)=\lap v(Ox)$. Definim $u^*(x,t):=u(Ox,t)$. Com que $\Omega$ és
+invariant per rotacions i les dades són radials (i per tant també invariants),
+$u^*$ resol el mateix problema \eqref{eq:sim} que $u$. Per unicitat,
+$u(x,t)=u^*(x,t)=u(Ox,t)$ per a tota rotació $O$. Com que qualsevol parell de
+punts amb el mateix mòdul es relacionen per una rotació, $u(x,t)$ només depèn
+de $\abs{x}$.
+\end{proof}
+
+\section{Problemes no homogenis}
+
+Estudiem ara el problema amb terme font i condicions de vora no nul·les:
+\begin{equation}
+  \begin{cases}
+    u_t=D\,u_{xx}+f(x,t) & x\in(0,L),\ t>0,\\
+    u(0,t)=d_0(t),\quad u(L,t)=d_L(t) & t>0,\\
+    u(x,0)=g(x) & x\in(0,L).
+  \end{cases}
+  \tag{3.4}\label{eq:nohom}
+\end{equation}
+La unicitat ja està garantida pel mètode de l'energia. Per a l'existència,
+restem a $u$ una funció auxiliar de $x$ i $t$ que assumeixi les condicions de
+vora (per exemple la interpolació lineal $d_0(t)+\tfrac{x}{L}(d_L(t)-d_0(t))$).
+Això redueix \eqref{eq:nohom} a un problema amb condicions de vora nul·les,
+amb un terme font i una dada inicial modificats que continuem anomenant
+$f$ i $g$:
+\begin{equation}
+  \begin{cases}
+    u_t=D\,u_{xx}+f(x,t) & x\in(0,L),\ t>0,\\
+    u(0,t)=u(L,t)=0 & t>0,\\
+    u(x,0)=g(x) & x\in(0,L).
+  \end{cases}
+  \tag{3.5}\label{eq:nohom0}
+\end{equation}
+Presentem dues maneres equivalents de resoldre \eqref{eq:nohom0}.
+
+\subsection{Fórmula de Duhamel}
+
+Denotem per $T_t$ el semigrup de la difusió homogènia: si
+$h(x)=\sum_{k\ge1} h_k\sin(\tfrac{k\pi}{L}x)$, llavors
+\[
+  (T_t h)(x):=\sum_{k\ge1} h_k\,e^{-k^2(\pi/L)^2 D t}\sin\!\Bigl(\tfrac{k\pi}{L}x\Bigr)
+\]
+és la solució del problema homogeni amb dada $h$ a temps $t$.
+
+\begin{proposicio}[Fórmula de Duhamel]
+La solució de \eqref{eq:nohom0} ve donada per
+\[
+  \boxed{\,u(x,t)=(T_t g)(x)+\int_0^t\bigl(T_{t-s}f(\cdot,s)\bigr)(x)\dd s\,.}
+\]
+\end{proposicio}
+
+\begin{proof}
+El primer sumand resol el problema homogeni amb dada $g$ i terme font nul, com
+ja sabem. Vegem que el segon,
+$w(x,t):=\int_0^t (T_{t-s}f(\cdot,s))(x)\dd s$, resol el problema amb terme font
+$f$ i dada inicial nul·la. Clarament $w(\cdot,0)=0$, i com que cada
+$T_{t-s}f(\cdot,s)$ compleix les condicions de vora de Dirichlet homogènies,
+també les compleix $w$. Derivant respecte de $t$ (regla de Leibniz per a
+integrals amb límit dependent),
+\[
+  w_t(x,t)=\bigl(T_0 f(\cdot,t)\bigr)(x)+\int_0^t\partial_t\bigl(T_{t-s}f(\cdot,s)\bigr)(x)\dd s
+  =f(x,t)+\int_0^t D\,\partial_{xx}\bigl(T_{t-s}f(\cdot,s)\bigr)(x)\dd s,
+\]
+on hem usat $T_0=\mathrm{Id}$ i que $r\mapsto T_r\varphi$ resol l'equació de la
+calor, de manera que $\partial_t(T_{t-s}\varphi)=D\,\partial_{xx}(T_{t-s}\varphi)$.
+Reconeixent la darrera integral com $D\,w_{xx}$, obtenim $w_t=D\,w_{xx}+f$.
+Sumant els dos sumands, $u=T_t g+w$ resol \eqref{eq:nohom0}.
+\end{proof}
+
+\begin{observacio}
+Igual que en transport i ones, el semigrup i la fórmula de Duhamel permeten
+atacar problemes no lineals $u_t-D u_{xx}=G[u]$ escrivint-los com una equació
+de punt fix $u=T_t g+\int_0^t T_{t-s}G[u](\cdot,s)\dd s$ i aplicant el
+mètode de les contraccions, cosa que condueix a la noció de solució en sentit
+integral.
+\end{observacio}
+
+\subsection{Coeficients de Fourier dependents del temps}
+
+Alternativament, desenvolupem totes les funcions en sèrie de sinus:
+\[
+  g(x)=\sum_{k\ge1} c_k\sin(\tfrac{k\pi}{L}x),\qquad
+  f(x,t)=\sum_{k\ge1} f_k(t)\sin(\tfrac{k\pi}{L}x),\qquad
+  u(x,t)=\sum_{k\ge1} u_k(t)\sin(\tfrac{k\pi}{L}x),
+\]
+amb $(c_k)$ i $(f_k)$ coneguts i $(u_k)$ per determinar. Substituint a
+$u_t=D u_{xx}+f$ i igualant coeficients, per a cada $k$ apareix l'EDO lineal
+\[
+  \begin{cases}
+    u_k'(t)+k^2 D\bigl(\tfrac{\pi}{L}\bigr)^2 u_k(t)=f_k(t), & t>0,\\
+    u_k(0)=c_k.
+  \end{cases}
+\]
+Es resol per variació de les constants: escrivint
+$u_k(t)=A_k(t)\,e^{-k^2 D(\pi/L)^2 t}$ i substituint, $A_k$ satisfà una EDO de
+primer ordre integrable directament, que amb $A_k(0)=c_k$ dona
+\[
+  u_k(t)=c_k\,e^{-k^2 D(\pi/L)^2 t}
+  +\int_0^t f_k(s)\,e^{-k^2 D(\pi/L)^2 (t-s)}\dd s.
+\]
+Aquesta expressió és, coeficient a coeficient, la mateixa que dona la fórmula
+de Duhamel, de manera que els dos mètodes coincideixen.
+
+\subsection{Condicions de compatibilitat}
+
+Perquè la solució de \eqref{eq:nohom} sigui contínua fins a la vora inferior
+del domini, les dades han de concordar a les cantonades $(0,0)$ i $(L,0)$.
+
+\begin{observacio}
+Perquè $u\in C^0([0,L]\times[0,+\infty))$ cal que $g,d_0,d_L$ siguin contínues
+i que
+\[
+  g(0)=d_0(0),\qquad g(L)=d_L(0),
+\]
+ja que en cas contrari la dada inicial i la de vora imposarien valors diferents
+a les cantonades. Per a $u\in C^2$ calen a més
+$g\in C^2([0,L])$, $d_0,d_L\in C^2([0,+\infty))$, $f\in C^0$ i la condició de
+segon ordre que s'obté avaluant l'equació a la cantonada:
+\[
+  d_0'(0)=u_t(0,0)=D\,u_{xx}(0,0)+f(0,0)=D\,g''(0)+f(0,0),
+\]
+i anàlogament $d_L'(0)=D\,g''(L)+f(L,0)$.
+\end{observacio}
+
+\subsection{Comportament asimptòtic i solucions estacionàries}
+
+En el cas homogeni ja sabem el destí de la solució: amb Dirichlet nul,
+$u\to0$; amb Neumann nul o periòdiques, per conservació de la calor,
+$u\to\frac1L\int_0^L g$, la temperatura mitjana inicial. En el cas no homogeni,
+si les dades tenen límit quan $t\to+\infty$, la solució s'aproxima a l'estat
+estacionari corresponent.
+
+\begin{definicio}[Solució estacionària]
+Diem que $u$ és una \emph{solució estacionària} quan no depèn del temps,
+$u=u(x)$. Per a \eqref{eq:nohom} amb dades independents de $t$, resol el
+problema de contorn
+\[
+  -D\,u_{xx}=f(x)\ \text{ a }(0,L),\qquad u(0)=d_0,\ u(L)=d_L,
+\]
+que, integrant dues vegades i ajustant les dues constants amb les condicions
+de vora, té solució única.
+\end{definicio}
+
+Considerem el problema amb dades independents del temps
+\begin{equation}
+  \begin{cases}
+    u_t-D\,u_{xx}=f(x) & (x,t)\in(0,L)\times(0,+\infty),\\
+    u(0,t)=d_0,\quad u(L,t)=d_L, & t>0.
+  \end{cases}
+  \tag{3.6}\label{eq:estac}
+\end{equation}
+
+\begin{lema}[Convergència a l'estat estacionari]
+Sigui $f\in C^0([0,L])$ i sigui $u\in C^2([0,L]\times(0,+\infty))$ solució de
+\eqref{eq:estac} amb $\lim_{t\to0}u(\cdot,t)=g$ en $L^2(0,L)$. Sigui $v=v(x)$
+l'única solució del problema estacionari $-D v_{xx}=f$, $v(0)=d_0$, $v(L)=d_L$.
+Aleshores
+\[
+  \lim_{t\to+\infty}u(x,t)=v(x)\quad\text{uniformement en }x\in[0,L].
+\]
+\end{lema}
+
+\begin{proof}
+Com que $f\in C^0$, la solució estacionària compleix $v\in C^2([0,L])$.
+Definim $w(x,t):=u(x,t)-v(x)$. Restant les equacions, i com que $v$ no depèn
+del temps i $D v_{xx}=-f$,
+\[
+  w_t=u_t=D u_{xx}+f=D(w_{xx}+v_{xx})+f=D w_{xx}+(D v_{xx}+f)=D w_{xx}.
+\]
+A més $w(0,t)=d_0-v(0)=0$ i $w(L,t)=d_L-v(L)=0$, i
+$\lim_{t\to0}w(\cdot,t)=g-v$ en $L^2$. Per tant $w$ resol el problema de
+Dirichlet homogeni amb dada inicial $g-v$, i pel teorema principal (apartat
+(b), després del rescalament que absorbeix $D$ i $L$) satisfà
+$\norm{w(\cdot,t)}_{L^\infty}\le C e^{-\gamma t}$ per a certa $\gamma>0$ i tot
+$t$ gran. Així
+\[
+  \sup_{x\in[0,L]}\abs{u(x,t)-v(x)}=\norm{w(\cdot,t)}_{L^\infty}\to0
+  \quad(t\to+\infty),
+\]
+que és la convergència uniforme buscada.
+\end{proof}
+
+\section{El principi del màxim}
+
+El principi del màxim proporciona una via alternativa (i més robusta) a
+l'anàlisi de Fourier per obtenir unicitat, comparació i estabilitat. Es basa
+en la geometria pròpia de l'equació parabòlica.
+
+\begin{definicio}[Cilindre i frontera parabòlica]
+Siguin $\Omega\subset\R^n$ un obert fitat i $T>0$. Definim el \emph{cilindre
+parabòlic} $Q_T:=\Omega\times(0,T)$ i la seva \emph{frontera parabòlica}
+\[
+  \partial_p Q_T:=(\overline\Omega\times\{0\})\cup(\partial\Omega\times(0,T]).
+\]
+\end{definicio}
+
+La frontera parabòlica està formada per la tapa inferior ($t=0$) i la
+superfície lateral, però \emph{no} inclou la tapa superior $t=T$. Com que
+$\Omega$ és fitat, $\overline{Q_T}$ i $\partial_p Q_T$ són compactes.
+
+\begin{teorema}[Principi del màxim]
+Sigui $D\ge0$ i sigui
+$u\in C^2(\Omega\times(0,T])\cap C^0(\overline{Q_T})$ amb
+\[
+  u_t-D\,\lap u\le0\ \text{ a }\Omega\times(0,T].
+\]
+Aleshores $\displaystyle\max_{\overline{Q_T}}u=\max_{\partial_p Q_T}u$.
+\end{teorema}
+
+\begin{proof}
+Els màxims existeixen perquè $u$ és contínua sobre els compactes
+$\overline{Q_T}$ i $\partial_p Q_T$.
+
+\emph{Cas estricte $u_t-D\lap u<0$.} Sigui $(x_0,t_0)$ un punt on $u$ assoleix
+el màxim sobre $\overline{Q_T}$. Suposem, per contradicció, que
+$(x_0,t_0)\notin\partial_p Q_T$; llavors $x_0\in\Omega$ i $t_0\in(0,T]$. Com
+que $t\mapsto u(x_0,t)$ té un màxim a $t_0$, es té $u_t(x_0,t_0)=0$ si
+$t_0\in(0,T)$, o bé $u_t(x_0,t_0)\ge0$ si $t_0=T$ (perquè $u$ no pot créixer
+en apropar-se a la tapa superior des de dins). D'altra banda,
+$x\mapsto u(x,t_0)$ té un màxim interior a $x_0\in\Omega$, i per tant la
+matriu hessiana és semidefinida negativa, d'on $\lap u(x_0,t_0)\le0$. Combinant
+i usant $D\ge0$,
+\[
+  u_t(x_0,t_0)-D\,\lap u(x_0,t_0)\ge0,
+\]
+en contradicció amb la hipòtesi estricta $<0$. Per tant el màxim s'assoleix a
+$\partial_p Q_T$.
+
+\emph{Cas general $u_t-D\lap u\le0$.} Per a $\varepsilon>0$ definim
+$u^\varepsilon(x,t):=u(x,t)-\varepsilon t$. Aleshores
+\[
+  u^\varepsilon_t-D\lap u^\varepsilon=u_t-D\lap u-\varepsilon<0,
+\]
+de manera que pel cas estricte
+$\max_{\overline{Q_T}}u^\varepsilon=\max_{\partial_p Q_T}u^\varepsilon$. Com que
+$\norm{u^\varepsilon-u}_{L^\infty(\overline{Q_T})}=\varepsilon T\to0$ quan
+$\varepsilon\to0$, passant al límit obtenim
+$\max_{\overline{Q_T}}u=\max_{\partial_p Q_T}u$.
+\end{proof}
+
+\begin{definicio}
+Diem que $u$ és \emph{subcalòrica} si $u_t-D\lap u\le0$, \emph{supercalòrica}
+si $u_t-D\lap u\ge0$ i \emph{calòrica} si $u_t-D\lap u=0$, en tots els casos a
+$\Omega\times(0,T]$.
+\end{definicio}
+
+\begin{corollari}
+Sigui $u\in C^2(\Omega\times(0,T])\cap C^0(\overline{Q_T})$.
+\begin{enumerate}[label=\emph{(\alph*)}]
+  \item Si $u$ és subcalòrica,
+  $\max_{\overline{Q_T}}u=\max_{\partial_p Q_T}u$.
+  \item Si $u$ és supercalòrica,
+  $\min_{\overline{Q_T}}u=\min_{\partial_p Q_T}u$.
+  \item Si $u$ és calòrica, els seus màxims i mínims s'assoleixen a
+  $\partial_p Q_T$.
+\end{enumerate}
+\end{corollari}
+
+\begin{proof}
+L'apartat (a) és el teorema. Per a (b), $-u$ és subcalòrica i s'aplica (a),
+recordant que $\min u=-\max(-u)$. L'apartat (c) combina (a) i (b).
+\end{proof}
+
+\begin{corollari}[Comparació, unicitat i estabilitat]
+Siguin $u,v\in C^2(\Omega\times(0,T])\cap C^0(\overline{Q_T})$.
+\begin{enumerate}[label=\emph{(\alph*)}]
+  \item \emph{(Comparació)} Si $u_t-D\lap u\le v_t-D\lap v$ a $\Omega\times(0,T]$
+  i $u\le v$ a $\partial_p Q_T$, aleshores $u\le v$ a tot $\overline{Q_T}$.
+  \item \emph{(Unicitat)} El problema $u_t-D\lap u=f$ a $Q_T$, $u=d$ a
+  $\partial\Omega\times(0,T]$, $u=g$ a $\Omega\times\{0\}$ té com a molt una
+  solució en aquesta classe.
+  \item \emph{(Estabilitat)} Si $u_t-D\lap u=f_1$ i $v_t-D\lap v=f_2$,
+  aleshores
+  \[
+    \max_{\overline{Q_T}}\abs{u-v}
+    \le\max_{\partial_p Q_T}\abs{u-v}+T\max_{\overline{Q_T}}\abs{f_1-f_2}.
+  \]
+\end{enumerate}
+\end{corollari}
+
+\begin{proof}
+(a) La diferència $w:=u-v$ compleix $w_t-D\lap w=(u_t-D\lap u)-(v_t-D\lap v)\le0$,
+és a dir $w$ és subcalòrica. Pel corol·lari anterior,
+$\max_{\overline{Q_T}}w=\max_{\partial_p Q_T}w\le0$, ja que $w\le0$ a
+$\partial_p Q_T$. Per tant $u\le v$ arreu.
+
+(b) Si $u_1,u_2$ resolen el mateix problema, $w:=u_1-u_2$ és calòrica i
+s'anul·la a $\partial_p Q_T$; pel corol·lari,
+$\max_{\overline{Q_T}}w=\min_{\overline{Q_T}}w=0$, d'on $w\equiv0$.
+
+(c) Posem $M:=\max_{\overline{Q_T}}\abs{f_1-f_2}$ i $w:=u-v-Mt$. Aleshores
+\[
+  w_t-D\lap w=f_1-f_2-M\le0,
+\]
+així que $w$ és subcalòrica i $\max_{\overline{Q_T}}w=\max_{\partial_p Q_T}w$.
+Com que a $\partial_p Q_T$ es té $t\ge0$, doncs $w\le u-v\le\abs{u-v}$ i
+$\max_{\partial_p Q_T}w\le\max_{\partial_p Q_T}\abs{u-v}$. A $\overline{Q_T}$
+tenim $t\le T$, de manera que
+$u-v=w+Mt\le\max_{\partial_p Q_T}\abs{u-v}+MT$. Intercanviant els papers de
+$u$ i $v$ (amb $w:=v-u-Mt$) s'obté la desigualtat oposada, i juntes donen la
+fita per a $\abs{u-v}$.
+\end{proof}
+
+\section*{Apèndix: recull de fórmules}
+
+\begin{itemize}[nosep]
+  \item \emph{Equació}: $u_t-D u_{xx}=0$ (1D); $u_t-D\lap u=0$ ($n$D).
+  \item \emph{Valors i funcions pròpies (Dirichlet, $[0,L]$)}:
+  $\lambda_k=k^2(\pi/L)^2$, $X_k(x)=\sin(\tfrac{k\pi}{L}x)$, $k\ge1$.
+  \item \emph{Solució per separació de variables}:
+  $u(x,t)=\sum_{k\ge1} c_k e^{-k^2(\pi/L)^2 D t}\sin(\tfrac{k\pi}{L}x)$, amb
+  $c_k=\frac2L\int_0^L g(x)\sin(\tfrac{k\pi}{L}x)\dd x$.
+  \item \emph{Forma normalitzada} ($L=\pi$, $D=1$):
+  $u(x,t)=\sum_{k\ge1} c_k e^{-k^2 t}\sin(kx)$.
+  \item \emph{Parseval}: $\norm{g}_{L^2(0,\pi)}^2=\frac\pi2\sum_k\abs{c_k}^2$.
+  \item \emph{Decaïment}: $\norm{u(\cdot,t)}_{L^\infty}\le C e^{-t}$, $t\ge1$.
+  \item \emph{Duhamel}:
+  $u(x,t)=(T_t g)(x)+\int_0^t (T_{t-s}f(\cdot,s))(x)\dd s$.
+  \item \emph{Energia}: $E(t)=\frac12\int_\Omega u^2$,
+  $E'(t)=-D\int_\Omega\abs{\grad u}^2\le0$.
+  \item \emph{Frontera parabòlica}:
+  $\partial_p Q_T=(\overline\Omega\times\{0\})\cup(\partial\Omega\times(0,T])$.
+\end{itemize}

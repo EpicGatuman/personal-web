@@ -39,3 +39,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# agent tooling (local only)
+CLAUDE.md
+AGENTS.md
+
+# LaTeX build artifacts (sources tracked; served PDFs live in public/notes)
+notes-src/**/*.pdf
+notes-src/**/*.aux
+notes-src/**/*.log
+notes-src/**/*.out
+notes-src/**/*.toc
+notes-src/**/*.synctex.gz

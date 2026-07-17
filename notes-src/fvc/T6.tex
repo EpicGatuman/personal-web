@@ -1,0 +1,1002 @@
+\chapter{Funcions meromorfes. Teorema dels residus}
+
+Fins ara hem treballat amb funcions holomorfes en tot un obert. En aquest tema
+relaxem aquesta hipòtesi i estudiem funcions que són holomorfes llevat d'un
+conjunt de punts aïllats. L'eina bàsica per descriure el comportament d'una
+funció a prop d'una singularitat aïllada és la \emph{sèrie de Laurent}, un
+desenvolupament en potències enteres (positives i negatives) de $z-z_0$. Segons
+com sigui la part de potències negatives, la singularitat serà evitable, un pol
+o essencial. Les funcions les singularitats de les quals són totes pols
+s'anomenen \emph{meromorfes} i es comporten, en molts aspectes, com les
+holomorfes; de fet es poden pensar com aplicacions holomorfes cap a l'esfera de
+Riemann $\C_\infty$. Una versió de la fórmula de Cauchy adaptada a aquesta
+situació ens durà al \emph{teorema dels residus}, del qual traurem un bon nombre
+d'aplicacions al càlcul d'integrals i de sèries.
+
+\section{Singularitats aïllades de funcions holomorfes}
+
+Al llarg d'aquesta secció $U\subset\C$ és un obert i $z_0\in U$. Direm que $f$ té
+una \emph{singularitat aïllada} a $z_0$ si $f$ és holomorfa a $U\setminus\{z_0\}$
+(o, més en general, en un disc perforat $D(z_0,r)\setminus\{z_0\}$) però no
+necessàriament a $z_0$. La manera com $f$ es comporta quan $z\to z_0$ permet
+classificar aquestes singularitats en tres tipus.
+
+\begin{definicio}[Classificació de les singularitats aïllades]
+Sigui $z_0$ una singularitat aïllada de $f$. Diem que $z_0$ és:
+\begin{itemize}
+  \item \textbf{evitable} si $\displaystyle\lim_{z\to z_0} f(z)$ existeix i és
+        finit;
+  \item \textbf{un pol} si $\displaystyle\lim_{z\to z_0} f(z)=\infty$, és a dir,
+        $\abs{f(z)}\to+\infty$ quan $z\to z_0$;
+  \item \textbf{essencial} si el límit $\displaystyle\lim_{z\to z_0} f(z)$ no
+        existeix, ni finit ni infinit.
+\end{itemize}
+\end{definicio}
+
+Si la singularitat és evitable, en redefinir $f(z_0)$ com el valor del límit
+obtindrem (ho veurem tot seguit) una funció holomorfa a $U$; per això parlem de
+singularitat que es pot \emph{evitar}.
+
+\begin{exemple}
+Els tres arquetips de singularitat a l'origen:
+\begin{itemize}
+  \item $f(z)=\dfrac{\sin z}{z}$ no està definida a $z=0$, però com que
+        $\sin z=\sum_{n\ge 0}(-1)^n \dfrac{z^{2n+1}}{(2n+1)!}$, tenim
+        $f(z)=\sum_{n\ge 0}(-1)^n\dfrac{z^{2n}}{(2n+1)!}$ per a $z\neq 0$. El
+        límit quan $z\to 0$ val $1$; la singularitat és \textbf{evitable} i
+        redefinint $f(0)=1$ obtenim una funció entera.
+  \item $f(z)=\dfrac1z$ és holomorfa a $\C\setminus\{0\}$ i
+        $\abs{f(z)}\to+\infty$ quan $z\to 0$: l'origen és un \textbf{pol}.
+  \item $f(z)=e^{1/z}$ no té límit a l'origen: si $z\to 0$ per la semirecta
+        real positiva, $e^{1/z}\to+\infty$; si hi tendeix per la semirecta real
+        negativa, $e^{1/z}\to 0$; i sobre l'eix imaginari es manté afitada però
+        oscil·la sense convergir. La singularitat és \textbf{essencial}.
+\end{itemize}
+\end{exemple}
+
+El primer resultat, degut a Riemann, mostra que perquè una singularitat sigui
+evitable n'hi ha prou amb un control tan feble com l'acotació local de $f$.
+
+\begin{teorema}[Riemann, de la singularitat evitable]\label{t:riemann}
+Sigui $f$ holomorfa a $U\setminus\{z_0\}$. La singularitat de $f$ a $z_0$ és
+evitable si i només si $f$ està afitada en algun disc perforat
+$D(z_0,r)\setminus\{z_0\}$. En aquest cas $\lim_{z\to z_0}f(z)$ existeix i,
+redefinint $f(z_0)$ com aquest límit, $f$ esdevé holomorfa a $U$.
+\end{teorema}
+
+\begin{proof}
+Que una singularitat evitable dona una funció afitada a prop de $z_0$ és
+immediat: si el límit existeix i és finit, $f$ és contínua (un cop redefinida) i,
+per tant, afitada en un entorn compacte de $z_0$.
+
+Suposem ara que $f$ està afitada a $D(z_0,r)\setminus\{z_0\}$, diguem
+$\abs{f(z)}\le M$. Definim
+\[
+  g(z)=\begin{cases}(z-z_0)^2\,f(z), & z\neq z_0,\\[2pt] 0, & z=z_0.\end{cases}
+\]
+La funció $g$ és holomorfa a $D(z_0,r)\setminus\{z_0\}$. A més és derivable a
+$z_0$: com que
+\[
+  \frac{g(z)-g(z_0)}{z-z_0}=(z-z_0)\,f(z),
+\]
+i $\abs{(z-z_0)f(z)}\le M\,\abs{z-z_0}\to 0$, resulta que $g'(z_0)$ existeix i val
+$0$. Per tant $g$ és holomorfa a tot el disc $D(z_0,r)$ i admet un
+desenvolupament en sèrie de potències $g(z)=\sum_{n\ge 0}a_n(z-z_0)^n$. Com que
+$g(z_0)=0$ i $g'(z_0)=0$, els dos primers coeficients s'anul·len:
+$a_0=a_1=0$. Aleshores
+\[
+  g(z)=\sum_{n\ge 2}a_n(z-z_0)^n
+  \quad\Longrightarrow\quad
+  f(z)=\frac{g(z)}{(z-z_0)^2}=\sum_{n\ge 0}a_{n+2}(z-z_0)^n
+\]
+per a $z\neq z_0$. El membre de la dreta és una sèrie de potències convergent a
+$D(z_0,r)$; defineix una funció holomorfa que coincideix amb $f$ fora de $z_0$ i
+hi pren el valor $a_2$. Així doncs $\lim_{z\to z_0}f(z)=a_2$ i l'extensió és
+holomorfa.
+\end{proof}
+
+A partir del teorema de Riemann caracteritzem els pols de manera algebraica.
+
+\begin{teorema}[Estructura d'un pol]\label{t:pol}
+Sigui $f$ holomorfa a $U\setminus\{z_0\}$. Aleshores $z_0$ és un pol de $f$ si i
+només si existeixen un únic enter $m\ge 1$ i una funció $g$ holomorfa a $U$ amb
+$g(z_0)\neq 0$ tals que
+\[
+  f(z)=\frac{g(z)}{(z-z_0)^m},\qquad z\in U\setminus\{z_0\}.
+\]
+\end{teorema}
+
+\begin{proof}
+Si $f(z)=g(z)/(z-z_0)^m$ amb $g$ holomorfa i $g(z_0)\neq 0$, aleshores
+$\abs{f(z)}=\abs{g(z)}/\abs{z-z_0}^m\to+\infty$ quan $z\to z_0$, de manera que
+$z_0$ és un pol.
+
+Recíprocament, suposem que $\lim_{z\to z_0}f(z)=\infty$. Llavors existeix un disc
+$D(z_0,r)$ en què $f$ no s'anul·la, i la funció $1/f$ hi és holomorfa (a
+$D(z_0,r)\setminus\{z_0\}$) i afitada, amb $\lim_{z\to z_0}1/f(z)=0$. Pel
+teorema de Riemann~\ref{t:riemann}, $1/f$ té una singularitat evitable a $z_0$ i
+s'estén holomòrficament amb valor $0$ allà. Sigui $m\ge 1$ l'ordre del zero de
+$1/f$ a $z_0$: podem escriure $1/f(z)=(z-z_0)^m h(z)$ amb $h$ holomorfa a
+$D(z_0,r)$ i $h(z_0)\neq 0$. Definint $g=1/h$, que és holomorfa en un entorn de
+$z_0$ amb $g(z_0)\neq 0$, obtenim $f(z)=g(z)/(z-z_0)^m$. La unicitat de $m$ és
+clara: és l'ordre del zero de $1/f$, determinat per $f$.
+\end{proof}
+
+\begin{definicio}[Ordre d'un pol]
+L'enter $m$ del teorema~\ref{t:pol} és l'\textbf{ordre del pol} de $f$ a $z_0$.
+Estenent la noció d'ordre d'un zero, escrivim $\operatorname{ord}_{z_0}f=-m$
+(l'oposat de l'ordre del zero de $1/f$).
+\end{definicio}
+
+El tercer tipus de singularitat, l'essencial, es caracteritza per un
+comportament salvatge: la imatge de qualsevol entorn omple densament el pla.
+
+\begin{teorema}[Casorati--Weierstrass]\label{t:cw}
+Sigui $f$ holomorfa a $U\setminus\{z_0\}$. La singularitat de $f$ a $z_0$ és
+essencial si i només si, per a tot disc perforat $D(z_0,\delta)\setminus\{z_0\}$
+contingut a $U$, la imatge $f\!\left(D(z_0,\delta)\setminus\{z_0\}\right)$ és
+densa a $\C$.
+\end{teorema}
+
+\begin{proof}
+Vegem primer que si la singularitat \emph{no} és essencial, la imatge d'algun
+entorn perforat no és densa. En efecte, si és evitable, $f$ està afitada a prop
+de $z_0$ i la imatge d'un entorn petit queda dins d'un disc, que òbviament no és
+dens. Si és un pol, $\abs{f(z)}\to+\infty$, així que per a algun entorn perforat
+es té $\abs{f(z)}>1$; la imatge evita el disc $D(0,1)$ i no és densa.
+
+Recíprocament, suposem que la imatge d'algun disc perforat
+$D(z_0,\delta)\setminus\{z_0\}$ no és densa: existeixen $w\in\C$ i $\rho>0$ tals
+que $\abs{f(z)-w}\ge\rho$ per a tot $z$ del disc perforat. Aleshores
+\[
+  g(z)=\frac{1}{f(z)-w}
+\]
+és holomorfa a $D(z_0,\delta)\setminus\{z_0\}$ i afitada per $1/\rho$. Pel
+teorema de Riemann~\ref{t:riemann}, $g$ té una singularitat evitable a $z_0$ i
+s'estén holomòrficament. Distingim dos casos. Si $g(z_0)\neq 0$, aleshores
+$f(z)=w+1/g(z)$ té límit finit $w+1/g(z_0)$: singularitat evitable. Si
+$g(z_0)=0$, aleshores $1/g(z)\to\infty$ i $f(z)\to\infty$: $z_0$ és un pol. En
+cap dels dos casos la singularitat és essencial, i queda provada la
+contraposició.
+\end{proof}
+
+\section{Funcions meromorfes}
+
+\begin{definicio}[Funció meromorfa]
+Sigui $S\subset U$ un conjunt de punts aïllats de $U$. Una funció
+$f:U\setminus S\to\C$ holomorfa a $U\setminus S$ és \textbf{meromorfa a $U$} si
+totes les singularitats de $f$ als punts de $S$ són pols (i, en particular, cap
+d'elles és essencial).
+\end{definicio}
+
+Combinant els teoremes~\ref{t:riemann} i~\ref{t:pol}, una funció meromorfa a prop
+de qualsevol punt $z_0\in U$ (sigui zero, pol o punt regular) es factoritza de la
+forma
+\[
+  f(z)=(z-z_0)^m\,g(z),\qquad g \text{ holomorfa a prop de } z_0,\ g(z_0)\neq 0,
+\]
+amb un únic $m\in\Z$. Aquest enter recull tota la informació local de $f$ a
+$z_0$.
+
+\begin{definicio}[Ordre d'una funció meromorfa en un punt]
+Suposem que $f$ és meromorfa a $U$ i no idènticament nul·la en cap component
+connexa. L'\textbf{ordre} de $f$ a $z_0\in U$ és l'enter
+$\operatorname{ord}_{z_0}f=m$ de la factorització anterior. Així $m\ge 1$ si $f$
+té un zero d'ordre $m$ a $z_0$; $m\le -1$ si hi té un pol d'ordre $\abs m$; i
+$m=0$ si $f(z_0)$ és finit i no nul.
+\end{definicio}
+
+\begin{proposicio}[El cos de les funcions meromorfes]
+El conjunt de funcions meromorfes a un obert connex $U$, amb la suma i el
+producte habituals, és un cos. Concretament, la suma, la diferència i el
+producte de funcions meromorfes són meromorfes, i si $f$ no és idènticament
+nul·la, aleshores $1/f$ és meromorfa; si $f$ té un zero d'ordre $m$ a $z_0$,
+llavors $1/f$ hi té un pol d'ordre $m$. A més, per a l'ordre valen les regles
+\[
+  \operatorname{ord}_{z_0}(fg)=\operatorname{ord}_{z_0}f+\operatorname{ord}_{z_0}g,
+  \qquad
+  \operatorname{ord}_{z_0}(1/f)=-\operatorname{ord}_{z_0}f,
+\]
+\[
+  \operatorname{ord}_{z_0}(f+g)\ge\min\{\operatorname{ord}_{z_0}f,\ \operatorname{ord}_{z_0}g\}.
+\]
+\end{proposicio}
+
+\begin{proof}
+Escrivim $f(z)=(z-z_0)^{m}f_1(z)$ i $g(z)=(z-z_0)^{m'}g_1(z)$ amb $f_1,g_1$
+holomorfes i no nul·les a $z_0$. Aleshores
+$f(z)g(z)=(z-z_0)^{m+m'}f_1(z)g_1(z)$ amb $f_1g_1$ holomorfa i no nul·la a $z_0$;
+això dona la regla del producte i mostra que el producte és meromorf. Per al
+quocient, $1/f(z)=(z-z_0)^{-m}/f_1(z)$ amb $1/f_1$ holomorfa i no nul·la a $z_0$,
+d'on la regla de l'invers. Per a la suma, traient factor comú
+$(z-z_0)^{\mu}$ amb $\mu=\min\{m,m'\}$,
+\[
+  f(z)+g(z)=(z-z_0)^{\mu}\bigl[(z-z_0)^{m-\mu}f_1(z)+(z-z_0)^{m'-\mu}g_1(z)\bigr],
+\]
+i el claudàtor és holomorf a $z_0$; per tant l'ordre de la suma és almenys
+$\mu$ (pot ser estrictament més gran si hi ha cancel·lació dels termes de menor
+ordre).
+\end{proof}
+
+\begin{observacio}[Comportament a l'infinit]
+El comportament d'una funció meromorfa $f$ al punt de l'infinit es defineix
+mitjançant el de $f_1(z)=f(1/z)$ a l'origen: $f$ té una singularitat a $\infty$
+del mateix tipus (evitable, pol o essencial) que la que té $f_1$ a $0$. Amb
+aquest conveni, les funcions meromorfes al pla estès $\C_\infty$ són exactament
+les funcions racionals.
+\end{observacio}
+
+\begin{exemple}[Funcions racionals]
+Sigui $f=P/Q$ un quocient de polinomis sense factors comuns. Aleshores $f$ és
+meromorfa a $\C$: té zeros a les arrels de $P$ i pols a les arrels de $Q$, cada
+un amb ordre igual a la seva multiplicitat. Per estudiar-ne el comportament a
+$\infty$, escrivim
+\[
+  f(z)=c\,z^{\alpha}\,\frac{\prod_{i=1}^{k}(z-a_i)^{\alpha_i}}
+                            {\prod_{j=1}^{r}(z-b_j)^{\beta_j}},
+\]
+amb $a_i,b_j\neq 0$ les arrels no nul·les i $\alpha\in\Z$ recollint l'eventual
+zero o pol a l'origen. Substituint $z\mapsto 1/z$ i posant
+$n=\sum_i\alpha_i$, $m=\sum_j\beta_j$,
+\[
+  f(1/z)=c\,z^{m-n-\alpha}\,
+  \frac{\prod_i a_i^{\alpha_i}}{\prod_j b_j^{\beta_j}}\,
+  \frac{\prod_i (a_i^{-1}-z)^{\alpha_i}}{\prod_j (b_j^{-1}-z)^{\beta_j}},
+\]
+que torna a ser una fracció racional. L'ordre de $f$ a l'infinit és, doncs,
+$\operatorname{ord}_\infty f=m-n-\alpha$: la diferència entre el grau del
+denominador i el del numerador de $f$. Es comprova sense dificultat que la suma de tots els ordres de
+$f$ sobre $\C_\infty$ (zeros menys pols, comptats amb multiplicitat) és nul·la.
+\end{exemple}
+
+\section{Sèries de Laurent}
+
+Si $f$ té un pol d'ordre $m$ a $z_0$, la factorització $f(z)=g(z)/(z-z_0)^m$ amb
+$g(z)=\sum_{n\ge 0}a_n(z-z_0)^n$ dona
+\[
+  f(z)=\frac{a_0}{(z-z_0)^m}+\dots+\frac{a_{m-1}}{z-z_0}
+       +a_m+a_{m+1}(z-z_0)+a_{m+2}(z-z_0)^2+\cdots,
+\]
+és a dir, una sèrie amb un nombre finit de potències negatives. Per a
+singularitats essencials caldran infinites potències negatives. Això motiva la
+noció general.
+
+\begin{definicio}[Sèrie de Laurent]
+Una \textbf{sèrie de Laurent} centrada a $z_0$ és una expressió
+\[
+  \sum_{n=-\infty}^{\infty}a_n(z-z_0)^n.
+\]
+Anomenem \textbf{part principal} la suma dels termes d'índex negatiu
+$\sum_{n\le -1}a_n(z-z_0)^n$ i \textbf{part ordinària} la dels termes d'índex no
+negatiu $\sum_{n\ge 0}a_n(z-z_0)^n$. El coeficient $a_{-1}$ s'anomena
+\textbf{residu} de la sèrie. Diem que la sèrie \textbf{convergeix} a $z$ si
+convergeixen per separat la part principal i la part ordinària.
+\end{definicio}
+
+\begin{proposicio}[Convergència d'una sèrie de Laurent]\label{p:convlaurent}
+Considerem la sèrie $\sum_{n\in\Z}a_n(z-z_0)^n$ i posem
+\[
+  r=\limsup_{n\to\infty}\sqrt[n]{\abs{a_{-n}}},\qquad
+  R=\frac{1}{\limsup_{n\to\infty}\sqrt[n]{\abs{a_n}}}.
+\]
+Si $r<R$, la sèrie convergeix absolutament a la corona
+$D(z_0,r,R)=\{z:\ r<\abs{z-z_0}<R\}$, uniformement sobre cada compacte
+d'aquesta corona, i divergeix quan $\abs{z-z_0}<r$ o $\abs{z-z_0}>R$. La seva
+suma és, doncs, una funció holomorfa a la corona.
+\end{proposicio}
+
+\begin{proof}
+Per la teoria de les sèries de potències, la part ordinària
+$\sum_{n\ge 0}a_n(z-z_0)^n$ té radi de convergència $R$: convergeix
+absolutament a $D(z_0,R)$ i uniformement sobre compactes, i divergeix per a
+$\abs{z-z_0}>R$. Per a la part principal fem el canvi $w=1/(z-z_0)$; aleshores
+$\sum_{n\ge 1}a_{-n}w^n$ és una sèrie de potències en $w$ de radi de
+convergència $1/r$, de manera que convergeix absolutament quan $\abs{w}<1/r$, és
+a dir $\abs{z-z_0}>r$, uniformement sobre compactes d'aquesta regió, i divergeix
+quan $\abs{z-z_0}<r$. La sèrie completa convergeix precisament a la intersecció
+de les dues regions, que és la corona $r<\abs{z-z_0}<R$, i la convergència és
+uniforme sobre els seus compactes. Com que és límit uniforme de funcions
+holomorfes, la suma és holomorfa.
+\end{proof}
+
+El pas clau que connecta les sèries de Laurent amb el càlcul d'integrals és la
+integral terme a terme sobre una circumferència.
+
+\begin{teorema}[Integral d'una sèrie de Laurent]\label{t:intlaurent}
+Sigui $f(z)=\sum_{n\in\Z}a_n(z-z_0)^n$ a la corona $D(z_0,r,R)$. Per a tot
+$\rho\in(r,R)$,
+\[
+  \int_{C(z_0,\rho)}f=2\pi i\,a_{-1}.
+\]
+\end{teorema}
+
+\begin{proof}
+Sobre la circumferència $C(z_0,\rho)$ la sèrie convergeix uniformement
+(proposició~\ref{p:convlaurent}), de manera que es pot integrar terme a terme.
+Ara bé, per a tot enter $n\neq -1$ la funció $(z-z_0)^n$ admet la primitiva
+holomorfa $(z-z_0)^{n+1}/(n+1)$ en un entorn de la circumferència, i per tant la
+seva integral sobre el camí tancat $C(z_0,\rho)$ és nul·la. Només el terme
+$n=-1$ contribueix; parametritzant $z=z_0+\rho e^{it}$, $t\in[0,2\pi]$,
+\[
+  \int_{C(z_0,\rho)}\frac{\dd z}{z-z_0}
+  =\int_0^{2\pi}\frac{i\rho e^{it}}{\rho e^{it}}\dd t=2\pi i.
+\]
+En conseqüència $\int_{C(z_0,\rho)}f=a_{-1}\cdot 2\pi i$.
+\end{proof}
+
+Retindrem la fórmula bàsica, que farem servir constantment:
+\[
+  \int_{C(z_0,\rho)}(z-z_0)^n\,\dd z=
+  \begin{cases}2\pi i, & n=-1,\\[2pt] 0, & n\neq -1.\end{cases}
+\]
+
+Per demostrar que tota funció holomorfa en una corona admet un desenvolupament de
+Laurent necessitem una versió de la fórmula de Cauchy adaptada a coronas.
+
+\begin{teorema}[Cauchy en una corona]\label{t:cauchycorona}
+Sigui $f$ holomorfa en un obert que conté la corona tancada
+$\overline{D(z_0,r,R)}$, amb $0<r<R$. Aleshores
+\[
+  \int_{C(z_0,R)}f-\int_{C(z_0,r)}f=0,
+\]
+i, per a tot $z$ de la corona oberta,
+\[
+  f(z)=\frac{1}{2\pi i}\int_{C(z_0,R)}\frac{f(w)}{w-z}\,\dd w
+      -\frac{1}{2\pi i}\int_{C(z_0,r)}\frac{f(w)}{w-z}\,\dd w.
+\]
+\end{teorema}
+
+\begin{proof}
+Unint les dues circumferències amb dos segments radials molt propers (un
+``passadís'') es forma un camí tancat que envolta una regió on $f$ és holomorfa;
+les dues vores del passadís es recorren en sentits oposats i les seves
+contribucions es cancel·len. El teorema de Cauchy aplicat a aquest camí dona
+$\int_{C(z_0,R)}f-\int_{C(z_0,r)}f=0$, que és la primera igualtat.
+
+Per a la fórmula, fixem $z$ a la corona oberta i considerem
+\[
+  h(w)=\frac{f(w)-f(z)}{w-z}.
+\]
+Com que $f$ és derivable a $z$, $h$ té una singularitat evitable a $w=z$ i
+s'estén a una funció holomorfa a tota la corona. Aplicant-li la igualtat que
+acabem de provar, $\int_{C(z_0,R)}h-\int_{C(z_0,r)}h=0$. Ara bé, sobre
+$C(z_0,R)$ el punt $z$ és interior al disc $D(z_0,R)$, de manera que
+$\int_{C(z_0,R)}\frac{\dd w}{w-z}=2\pi i$, i sobre $C(z_0,r)$ el punt $z$ és
+exterior al disc tancat $\overline{D(z_0,r)}$, de manera que
+$\int_{C(z_0,r)}\frac{\dd w}{w-z}=0$. Separant en cada integral el terme amb
+$f(w)$ del terme amb $f(z)$,
+\[
+  0=\Bigl(\int_{C(z_0,R)}\frac{f(w)}{w-z}\dd w-2\pi i\,f(z)\Bigr)
+   -\int_{C(z_0,r)}\frac{f(w)}{w-z}\dd w,
+\]
+d'on s'obté la fórmula anunciada en aïllar $f(z)$.
+\end{proof}
+
+\begin{teorema}[Desenvolupament de Laurent]\label{t:laurent}
+Sigui $f$ holomorfa a la corona $D(z_0,r,R)$ amb $0\le r<R\le\infty$. Aleshores
+$f$ admet un desenvolupament de Laurent
+\[
+  f(z)=\sum_{n=-\infty}^{\infty}a_n(z-z_0)^n,\qquad z\in D(z_0,r,R),
+\]
+on, per a qualsevol $\rho\in(r,R)$ i tot $n\in\Z$,
+\[
+  a_n=\frac{1}{2\pi i}\int_{C(z_0,\rho)}\frac{f(w)}{(w-z_0)^{n+1}}\,\dd w.
+\]
+El desenvolupament és únic.
+\end{teorema}
+
+\begin{proof}
+No hi ha pèrdua de generalitat si prenem $z_0=0$ (altrament es treballa amb
+$f(z+z_0)$). Fixat $z$ a la corona, triem radis $r<r'<\abs z<R'<R$. Per la
+fórmula de Cauchy en una corona (teorema~\ref{t:cauchycorona}),
+\[
+  f(z)=\frac{1}{2\pi i}\int_{C(0,R')}\frac{f(w)}{w-z}\,\dd w
+      -\frac{1}{2\pi i}\int_{C(0,r')}\frac{f(w)}{w-z}\,\dd w.
+\]
+Sobre $C(0,R')$ es té $\abs z<\abs w$, i desenvolupem la sèrie geomètrica
+\[
+  \frac{1}{w-z}=\frac1w\cdot\frac{1}{1-z/w}=\sum_{n\ge 0}\frac{z^n}{w^{n+1}},
+\]
+uniformement convergent sobre la circumferència; integrant terme a terme,
+\[
+  \frac{1}{2\pi i}\int_{C(0,R')}\frac{f(w)}{w-z}\dd w
+  =\sum_{n\ge 0}\Bigl(\frac{1}{2\pi i}\int_{C(0,R')}\frac{f(w)}{w^{n+1}}\dd w\Bigr)z^n.
+\]
+Sobre $C(0,r')$ es té $\abs w<\abs z$, i
+\[
+  \frac{1}{z-w}=\frac1z\cdot\frac{1}{1-w/z}=\sum_{n\ge 0}\frac{w^n}{z^{n+1}},
+\]
+d'on
+\[
+  -\frac{1}{2\pi i}\int_{C(0,r')}\frac{f(w)}{w-z}\dd w
+  =\frac{1}{2\pi i}\int_{C(0,r')}\frac{f(w)}{z-w}\dd w
+  =\sum_{n\ge 0}\Bigl(\frac{1}{2\pi i}\int_{C(0,r')}f(w)w^{n}\dd w\Bigr)z^{-n-1}.
+\]
+Reindexant la segona suma ($k=-n-1\le -1$) i unint-la amb la primera obtenim
+$f(z)=\sum_{n\in\Z}a_n z^n$ amb els coeficients de l'enunciat. Com que
+$f(w)/w^{n+1}$ és holomorfa a tota la corona, el valor de cada integral no depèn
+del radi triat i podem escriure totes les integrals sobre una mateixa
+circumferència $C(0,\rho)$, $r<\rho<R$.
+
+Per a la unicitat, si $f(z)=\sum_n b_n z^n$ és un altre desenvolupament vàlid a
+la corona, multiplicant per $z^{-k-1}$ i integrant sobre $C(0,\rho)$ (la
+convergència uniforme permet fer-ho terme a terme) totes les integrals
+s'anul·len llevat de la del terme $n=k$, per la fórmula bàsica; s'obté
+$b_k=\frac{1}{2\pi i}\int_{C(0,\rho)}f(w)w^{-k-1}\dd w=a_k$.
+\end{proof}
+
+\begin{corollari}[Classificació via els coeficients de Laurent]\label{c:classlaurent}
+Sigui $f$ holomorfa al disc perforat $D(z_0,0,R)=D(z_0,R)\setminus\{z_0\}$, amb
+desenvolupament de Laurent $f(z)=\sum_{n\in\Z}a_n(z-z_0)^n$. Aleshores la
+singularitat a $z_0$ és:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item \textbf{evitable} si i només si $a_n=0$ per a tot $n<0$;
+  \item \textbf{un pol d'ordre $m$} si i només si $a_{-m}\neq 0$ i $a_n=0$ per a
+        tot $n<-m$;
+  \item \textbf{essencial} si i només si $a_n\neq 0$ per a infinits índexs
+        $n<0$.
+\end{enumerate}
+\end{corollari}
+
+\begin{proof}
+Els tres casos són exhaustius i mútuament excloents, tant per a la naturalesa de
+la singularitat com per a la forma de la part principal; n'hi ha prou provant les
+implicacions cap a la dreta en (i) i (ii). Si la singularitat és evitable, $f$
+s'estén a una funció holomorfa a $D(z_0,R)$ amb sèrie de potències
+$\sum_{n\ge 0}b_n(z-z_0)^n$; per la unicitat del teorema~\ref{t:laurent},
+$a_n=b_n$ i, en particular, $a_n=0$ per a $n<0$. Si $z_0$ és un pol d'ordre $m$,
+pel teorema~\ref{t:pol} $f(z)=(z-z_0)^{-m}g(z)$ amb $g(z)=\sum_{n\ge 0}b_n(z-z_0)^n$
+holomorfa i $b_0=g(z_0)\neq 0$; per unicitat $a_n=b_{n+m}$, de manera que
+$a_n=0$ per a $n<-m$ i $a_{-m}=b_0\neq 0$. El cas essencial és el que resta.
+\end{proof}
+
+\section{Teorema dels residus i aplicacions}
+
+\begin{definicio}[Residu]
+Sigui $f$ holomorfa en un disc perforat centrat a $z_0$, amb desenvolupament de
+Laurent $f(z)=\sum_{n\in\Z}a_n(z-z_0)^n$. El \textbf{residu} de $f$ a $z_0$ és el
+coeficient $a_{-1}$, i s'escriu $\Res(f,z_0)$. Si $f$ és holomorfa a $z_0$, el
+desenvolupament no té part principal i $\Res(f,z_0)=0$; el recíproc és fals: el
+residu pot ser nul encara que $z_0$ sigui un pol o una singularitat essencial.
+\end{definicio}
+
+El teorema~\ref{t:intlaurent} diu, en aquest llenguatge, que la integral de $f$
+sobre una circumferència petita centrada en una singularitat aïllada val
+$2\pi i\,\Res(f,z_0)$. El teorema dels residus generalitza aquest fet a una
+circumferència que en tanca diverses. La peça tècnica és el lema següent.
+
+\begin{lema}[Descomposició de la integral]\label{l:descomp}
+Sigui $f$ holomorfa a $U\setminus S$, amb $S=\{z_1,\dots,z_k\}\subset U$ finit.
+Sigui $\overline{D(z_0,R)}\subset U$ un disc tancat amb $S\cap C(z_0,R)=\emptyset$
+i siguin $D(z_1,r_1),\dots,D(z_k,r_k)$ discs disjunts continguts a $D(z_0,R)$
+(un al voltant de cada punt de $S$ interior al disc gran). Aleshores
+\[
+  \int_{C(z_0,R)}f=\sum_{z_i\in D(z_0,R)}\int_{C(z_i,r_i)}f.
+\]
+\end{lema}
+
+\begin{proof}
+Tracem semirectes des de $z_0$ que passin pels punts $z_i$ interiors i que
+divideixin el disc en sectors, i en cada $z_i$ retallem un disc petit. D'aquesta
+manera el disc gran, un cop excloses les circumferències petites, queda partit en
+un nombre finit de regions simplement connexes on $f$ és holomorfa. Cada regió té
+per frontera un camí tancat $\gamma_j$ format per arcs de $C(z_0,R)$, trams
+radials i arcs de les circumferències petites (recorreguts en sentit horari).
+Pel teorema de Cauchy, $\int_{\gamma_j}f=0$ per a tot $j$. En sumar sobre $j$,
+els trams radials apareixen dues vegades amb orientacions oposades i es
+cancel·len, els arcs de $C(z_0,R)$ reconstrueixen la circumferència exterior, i
+els arcs interiors reconstrueixen cada $C(z_i,r_i)$ amb orientació horària. Per
+tant $0=\int_{C(z_0,R)}f-\sum_i\int_{C(z_i,r_i)}f$, que és la igualtat buscada.
+\end{proof}
+
+\begin{teorema}[Teorema dels residus]\label{t:residus}
+Sigui $f:U\setminus S\to\C$ holomorfa, amb $U$ obert i $S$ un conjunt de punts
+aïllats. Sigui $\overline{D(z_0,r)}\subset U$ un disc tancat tal que
+$C(z_0,r)\cap S=\emptyset$. Aleshores $S\cap D(z_0,r)$ és finit i
+\[
+  \int_{C(z_0,r)}f=2\pi i\sum_{z\in S\cap D(z_0,r)}\Res(f,z).
+\]
+\end{teorema}
+
+\begin{proof}
+Com que els punts de $S$ són aïllats i $\overline{D(z_0,r)}$ és compacte, només
+n'hi pot haver un nombre finit dins el disc. Per a cada
+$z\in S\cap D(z_0,r)$ triem un radi $r_z>0$ prou petit perquè el disc
+$D(z,r_z)$ estigui contingut a $D(z_0,r)$, els discs siguin disjunts, i no hi
+hagi altres punts de $S$ a $D(z,r_z)\setminus\{z\}$. Pel
+teorema~\ref{t:intlaurent} aplicat a la corona $D(z,0,r_z)$,
+$\int_{C(z,r_z)}f=2\pi i\,\Res(f,z)$. Pel lema~\ref{l:descomp},
+\[
+  \int_{C(z_0,r)}f=\sum_{z\in S\cap D(z_0,r)}\int_{C(z,r_z)}f
+  =2\pi i\sum_{z\in S\cap D(z_0,r)}\Res(f,z).\qedhere
+\]
+\end{proof}
+
+\begin{exemple}
+Calculem $\displaystyle\int_{C(2,3)}\frac{e^z}{\sin z}\,\dd z$. Dins del disc
+$D(2,3)$, la funció $f(z)=e^z/\sin z$ té pols simples on s'anul·la $\sin z$, és a
+dir a $z=0$ i $z=\pi$ (el punt $z=-\pi\approx -3{,}14$ queda fora, ja que
+$\abs{-\pi-2}>3$). Prop de cada pol simple el residu es calcula fàcilment
+(secció~\ref{ss:calculres}); avançant els resultats $\Res(f,0)=1$ i
+$\Res(f,\pi)=-e^\pi$, el teorema dels residus dona
+\[
+  \int_{C(2,3)}\frac{e^z}{\sin z}\,\dd z=2\pi i\,(1-e^{\pi}).
+\]
+\end{exemple}
+
+\subsection{Principi de l'argument i teorema de Rouché}
+
+La derivada logarítmica $f'/f$ té una propietat notable: encara que $\log f$
+sigui multivaluada, $f'/f$ és una funció ben definida i les seves singularitats
+són exactament els zeros i els pols de $f$. El seu residu compta l'ordre.
+
+\begin{teorema}[Principi de l'argument]\label{t:argument}
+Sigui $f$ meromorfa a $U$ i $\overline{D(z_0,R)}\subset U$ un disc tancat sobre la
+frontera del qual $f$ no té ni zeros ni pols. Aleshores
+\[
+  \frac{1}{2\pi i}\int_{C(z_0,R)}\frac{f'}{f}
+  =\sum_{z\in D(z_0,R)}\operatorname{ord}_z(f)=Z(f,R)-P(f,R),
+\]
+on $Z(f,R)$ i $P(f,R)$ són, respectivament, el nombre de zeros i de pols de $f$
+dins de $D(z_0,R)$, comptats amb multiplicitat.
+\end{teorema}
+
+\begin{proof}
+Els zeros i pols de $f$ dins del disc són en nombre finit (aïllats en un
+compacte). Prop de cadascun, $z_i$, escrivim $f(z)=(z-z_i)^{m_i}g_i(z)$ amb
+$m_i=\operatorname{ord}_{z_i}(f)$ i $g_i$ holomorfa i no nul·la a $z_i$.
+Derivant i dividint,
+\[
+  \frac{f'(z)}{f(z)}=\frac{m_i}{z-z_i}+\frac{g_i'(z)}{g_i(z)}.
+\]
+El segon sumand és holomorf a prop de $z_i$ (perquè $g_i$ no s'hi anul·la),
+mentre que el primer aporta un pol simple amb residu $m_i$. Per tant
+$\Res(f'/f,z_i)=m_i=\operatorname{ord}_{z_i}(f)$. Aplicant el teorema dels
+residus~\ref{t:residus} a $f'/f$,
+\[
+  \frac{1}{2\pi i}\int_{C(z_0,R)}\frac{f'}{f}=\sum_i m_i=Z(f,R)-P(f,R),
+\]
+ja que els zeros contribueixen amb ordre positiu i els pols amb ordre negatiu.
+\end{proof}
+
+\begin{teorema}[Rouché]\label{t:rouche}
+Siguin $f,g$ holomorfes en un obert que conté $\overline{D(z_0,r)}$. Si
+$\abs{f(z)}>\abs{g(z)}$ per a tot $z\in C(z_0,r)$, aleshores $f$ i $f+g$ tenen el
+mateix nombre de zeros a $D(z_0,r)$ (comptats amb multiplicitat).
+\end{teorema}
+
+\begin{proof}
+Per a $t\in[0,1]$ definim $f_t=f+t\,g$. Sobre la circumferència $C(z_0,r)$,
+$f_t$ no s'anul·la: si fos $f(z)=-t\,g(z)$ tindríem
+$\abs{f(z)}=t\,\abs{g(z)}\le\abs{g(z)}$, en contradicció amb la hipòtesi. Com que
+$f_t$ és holomorfa i sense zeros sobre la frontera, pel principi de
+l'argument~\ref{t:argument} el nombre de zeros a l'interior és
+\[
+  n(t)=\frac{1}{2\pi i}\int_{C(z_0,r)}\frac{f_t'}{f_t}.
+\]
+L'integrand $\dfrac{f_t'(z)}{f_t(z)}$ depèn de manera contínua de $(t,z)$ sobre el
+compacte $[0,1]\times C(z_0,r)$, per tant és uniformement continu; d'aquí que
+$n(t)$ sigui contínua: per a $t,t'$ prou propers,
+\[
+  \abs{n(t)-n(t')}
+  =\Bigl|\frac{1}{2\pi i}\int_{C(z_0,r)}\Bigl(\frac{f_t'}{f_t}-\frac{f_{t'}'}{f_{t'}}\Bigr)\dd z\Bigr|
+  \le\frac{1}{2\pi}\cdot 2\pi r\cdot\varepsilon=r\,\varepsilon.
+\]
+Ara bé, $n(t)$ pren valors enters, i una funció contínua amb valors enters sobre
+l'interval connex $[0,1]$ ha de ser constant. Per tant $n(0)=n(1)$, és a dir, $f$
+i $f+g$ tenen el mateix nombre de zeros a $D(z_0,r)$.
+\end{proof}
+
+\begin{teorema}[Aplicació oberta]\label{t:oberta}
+Sigui $f$ holomorfa i no constant en un obert connex $U$. Aleshores per a tot
+obert $V\subset U$ la imatge $f(V)$ és oberta.
+\end{teorema}
+
+\begin{proof}
+Sigui $z_0\in V$ i $w_0=f(z_0)$; hem de trobar un disc al voltant de $w_0$
+contingut a $f(V)$. Com que $f$ no és constant, els seus zeros (i els de
+$f-w_0$) són aïllats, així que existeix $r>0$ amb $\overline{D(z_0,r)}\subset V$ i
+$f(z)\neq w_0$ per a $z\in\overline{D(z_0,r)}\setminus\{z_0\}$. Sigui
+\[
+  \varepsilon=\min_{z\in C(z_0,r)}\abs{f(z)-w_0}>0.
+\]
+Prenem qualsevol $w$ amb $\abs{w-w_0}<\varepsilon$. Sobre $C(z_0,r)$,
+\[
+  \abs{f(z)-w_0}\ge\varepsilon>\abs{w_0-w},
+\]
+de manera que, escrivint $f(z)-w=\bigl(f(z)-w_0\bigr)+\bigl(w_0-w\bigr)$ i
+aplicant Rouché~\ref{t:rouche} amb els papers de $f$ i $g$ jugats per
+$f(z)-w_0$ i la constant $w_0-w$, la funció $f(z)-w$ té a $D(z_0,r)$ el mateix
+nombre de zeros que $f(z)-w_0$, que n'hi té almenys un (a $z_0$). Existeix, per
+tant, $z'\in D(z_0,r)$ amb $f(z')=w$. Això demostra $D(w_0,\varepsilon)\subset
+f(D(z_0,r))\subset f(V)$, i $f(V)$ és oberta.
+\end{proof}
+
+\subsection{Càlcul de residus}\label{ss:calculres}
+
+Recollim ara les regles pràctiques per calcular residus sense passar pel
+desenvolupament de Laurent complet.
+
+\begin{lema}[Residu en un pol d'ordre $m$]\label{l:respol}
+Si $z_0$ és un pol d'ordre $m$ de $f$, aleshores
+\[
+  \Res(f,z_0)=\frac{1}{(m-1)!}\lim_{z\to z_0}
+  \frac{\dd^{\,m-1}}{\dd z^{\,m-1}}\bigl[(z-z_0)^m f(z)\bigr].
+\]
+\end{lema}
+
+\begin{proof}
+El desenvolupament de Laurent és $f(z)=\sum_{n\ge -m}a_n(z-z_0)^n$. Aleshores
+\[
+  (z-z_0)^m f(z)=\sum_{n\ge -m}a_n(z-z_0)^{n+m}=\sum_{k\ge 0}a_{k-m}(z-z_0)^{k}
+\]
+és una sèrie de potències (holomorfa a $z_0$), en què el coeficient de
+$(z-z_0)^{m-1}$ és $a_{-1}$. El coeficient de grau $m-1$ d'una sèrie de potències
+és la seva derivada $(m-1)$-èsima a $z_0$ dividida per $(m-1)!$, la qual cosa dona
+la fórmula.
+\end{proof}
+
+En el cas d'un pol simple ($m=1$) queda $\Res(f,z_0)=\lim_{z\to z_0}(z-z_0)f(z)$.
+Per a quocients hi ha una fórmula encara més còmoda.
+
+\begin{lema}[Residu d'un quocient amb zero simple al denominador]\label{l:resquoc}
+Siguin $p,q$ holomorfes a prop de $z_0$, amb $p(z_0)\neq 0$ i $q$ amb un zero
+simple a $z_0$ (és a dir $q(z_0)=0$, $q'(z_0)\neq 0$). Aleshores
+\[
+  \Res\!\left(\frac{p}{q},z_0\right)=\frac{p(z_0)}{q'(z_0)}.
+\]
+\end{lema}
+
+\begin{proof}
+Escrivim $q(z)=(z-z_0)q_1(z)$ amb $q_1$ holomorfa i $q_1(z_0)=q'(z_0)\neq 0$.
+Aleshores $p/q$ té un pol simple a $z_0$ i, pel cas $m=1$ del
+lema~\ref{l:respol},
+\[
+  \Res\!\left(\frac{p}{q},z_0\right)=\lim_{z\to z_0}(z-z_0)\frac{p(z)}{q(z)}
+  =\lim_{z\to z_0}\frac{p(z)}{q_1(z)}=\frac{p(z_0)}{q'(z_0)}.\qedhere
+\]
+\end{proof}
+
+\begin{exemple}[Residus de $e^z/\sin z$]
+Amb $f(z)=e^z/\sin z$, els pols a $z=0$ i $z=\pi$ són simples perquè $\sin z$ hi
+té zeros simples ($\cos 0=1$, $\cos\pi=-1$). Pel lema~\ref{l:resquoc} amb
+$p(z)=e^z$ i $q(z)=\sin z$,
+\[
+  \Res(f,0)=\frac{e^0}{\cos 0}=1,\qquad
+  \Res(f,\pi)=\frac{e^{\pi}}{\cos\pi}=-e^{\pi},
+\]
+tal com havíem anticipat.
+\end{exemple}
+
+\subsection{Càlcul d'integrals reals}
+
+La idea comuna a tots els exemples que segueixen és triar una funció meromorfa i
+un contorn tancat de manera que el teorema dels residus redueixi una integral
+real a una suma de residus.
+
+\paragraph{(a) Integrals trigonomètriques.}
+Per a integrals del tipus $\int_0^{2\pi}F(\cos t,\sin t)\,\dd t$ amb $F$ racional,
+posem $z=e^{it}$, de manera que $z$ recorre la circumferència unitat $C(0,1)$ i
+\[
+  \cos t=\tfrac12\Bigl(z+\tfrac1z\Bigr),\qquad
+  \sin t=\tfrac{1}{2i}\Bigl(z-\tfrac1z\Bigr),\qquad
+  \dd t=\frac{\dd z}{iz}.
+\]
+Si $G(z)=F\bigl(\tfrac12(z+\tfrac1z),\tfrac{1}{2i}(z-\tfrac1z)\bigr)$ és
+meromorfa en un entorn de $\overline{D(0,1)}$ i no té pols sobre $C(0,1)$,
+\[
+  \int_0^{2\pi}F(\cos t,\sin t)\,\dd t
+  =\int_{C(0,1)}\frac{G(z)}{iz}\,\dd z
+  =2\pi i\sum_{z\in D(0,1)}\Res\!\left(\frac{G(z)}{iz},z\right).
+\]
+
+\begin{exemple}\label{ex:trig}
+Sigui $a>1$ i $\displaystyle I=\int_0^{2\pi}\frac{\dd t}{a+\cos t}$. Amb
+$z=e^{it}$,
+\[
+  a+\cos t=a+\tfrac12\Bigl(z+\tfrac1z\Bigr)=\frac{z^2+2az+1}{2z},
+\]
+de manera que
+\[
+  I=\int_{C(0,1)}\frac{1}{\frac{z^2+2az+1}{2z}}\cdot\frac{\dd z}{iz}
+   =\frac{2}{i}\int_{C(0,1)}\frac{\dd z}{z^2+2az+1}.
+\]
+El denominador té les arrels $\alpha_{\pm}=-a\pm\sqrt{a^2-1}$, totes dues reals i
+negatives, amb producte $\alpha_+\alpha_-=1$. Com que $a>1$, $\alpha_+=-a+\sqrt{a^2-1}$
+compleix $\abs{\alpha_+}<1$ i l'altra arrel queda fora del disc. El pol
+$\alpha_+$ és simple, i pel lema~\ref{l:resquoc} (o directament)
+\[
+  \Res\!\left(\frac{1}{(z-\alpha_+)(z-\alpha_-)},\alpha_+\right)
+  =\frac{1}{\alpha_+-\alpha_-}=\frac{1}{2\sqrt{a^2-1}}.
+\]
+Per tant
+\[
+  I=\frac{2}{i}\cdot 2\pi i\cdot\frac{1}{2\sqrt{a^2-1}}
+   =\frac{2\pi}{\sqrt{a^2-1}}.
+\]
+\end{exemple}
+
+\paragraph{(b) Integrals impròpies sobre la recta real.}
+Suposem que $f$ és meromorfa al semiplà superior tancat llevat d'un nombre finit
+de pols, cap dels quals sobre la recta real, i que $\lim_{z\to\infty}z\,f(z)=0$.
+Prenem el contorn $\gamma_R$ format pel segment $[-R,R]$ seguit de la
+semicircumferència superior $C_R^+:\ Re^{it}$, $t\in[0,\pi]$. Escrivint
+$M_R=\max_{z\in C_R^+}\abs{f(z)}$ i tenint en compte que la longitud de $C_R^+$ és
+$\pi R$,
+\[
+  \Bigl|\int_{C_R^+}f\Bigr|\le \pi R\,M_R
+  =\pi\,\max_{z\in C_R^+}\abs{z\,f(z)}\xrightarrow[R\to\infty]{}0,
+\]
+ja que $z\,f(z)\to 0$. Per al $R$ prou gran, tots els pols del semiplà superior
+queden dins de $\gamma_R$; el teorema dels residus dona
+\[
+  \int_{-R}^{R}f(t)\,\dd t+\int_{C_R^+}f
+  =2\pi i\sum_{\Im z>0}\Res(f,z),
+\]
+i passant al límit
+\[
+  \int_{-\infty}^{\infty}f(t)\,\dd t=2\pi i\sum_{\Im z>0}\Res(f,z).
+\]
+La sola condició $z\,f(z)\to 0$ no garanteix la convergència absoluta de la
+integral; però si $f$ és, a més, meromorfa a l'infinit (és a dir $f=O(1/z^2)$
+quan $z\to\infty$), aleshores la integral convergeix absolutament i el seu valor
+coincideix amb el valor principal.
+
+\begin{exemple}\label{ex:racional}
+$\displaystyle I=\int_{-\infty}^{\infty}\frac{\dd t}{(1+t^2)^2}$. La funció
+$f(z)=1/(1+z^2)^2$ té pols dobles a $z=\pm i$; només $z=i$ és al semiplà
+superior. Com que $(1+z^2)^2=(z-i)^2(z+i)^2$, pel lema~\ref{l:respol} amb $m=2$,
+\[
+  \Res(f,i)=\lim_{z\to i}\frac{\dd}{\dd z}\Bigl[(z-i)^2 f(z)\Bigr]
+  =\lim_{z\to i}\frac{\dd}{\dd z}\frac{1}{(z+i)^2}
+  =\lim_{z\to i}\frac{-2}{(z+i)^3}=\frac{-2}{(2i)^3}=\frac{1}{4i}.
+\]
+Com que $\abs{z\,f(z)}\sim\abs z^{-3}\to 0$, es té
+\[
+  I=2\pi i\cdot\frac{1}{4i}=\frac{\pi}{2}.
+\]
+\end{exemple}
+
+\begin{exemple}[Integral de tipus Fourier]\label{ex:fourier}
+Calculem, per a $\omega>0$,
+\[
+  I(\omega)=\int_{-\infty}^{\infty}\frac{e^{-2\pi i\omega t}}{(1+t^2)^2}\,\dd t.
+\]
+Prenem $f(z)=\dfrac{e^{-2\pi i\omega z}}{(1+z^2)^2}$. Escrivint $z=x+iy$ es té
+$\abs{e^{-2\pi i\omega z}}=e^{2\pi\omega y}$, que està afitat (per $1$) precisament
+quan $y\le 0$; per això cal tancar el contorn pel \emph{semiplà inferior}. Prenem
+el segment $[-R,R]$ i la semicircumferència inferior
+$C_R^-:\ Re^{-it}$, $t\in[0,\pi]$; el contorn es recorre en sentit horari, de
+manera que aporta un signe negatiu. Amb $\lim_{z\to\infty}z\,f(z)=0$ al semiplà
+inferior, l'única contribució és el pol doble $z=-i$:
+\[
+  I(\omega)=-2\pi i\,\Res(f,-i)
+  =-2\pi i\lim_{z\to -i}\frac{\dd}{\dd z}\frac{e^{-2\pi i\omega z}}{(z-i)^2}.
+\]
+Derivant,
+\[
+  \frac{\dd}{\dd z}\frac{e^{-2\pi i\omega z}}{(z-i)^2}
+  =\frac{-2\pi i\omega\,(z-i)^2-2(z-i)}{(z-i)^4}e^{-2\pi i\omega z}
+  =\Bigl(\frac{-2\pi i\omega}{(z-i)^2}-\frac{2}{(z-i)^3}\Bigr)e^{-2\pi i\omega z}.
+\]
+A $z=-i$ tenim $z-i=-2i$, i doncs $(z-i)^2=-4$, $(z-i)^3=8i$, i
+$e^{-2\pi i\omega(-i)}=e^{-2\pi\omega}$. Substituint,
+\[
+  \Res(f,-i)=\Bigl(\frac{-2\pi i\omega}{-4}-\frac{2}{8i}\Bigr)e^{-2\pi\omega}
+  =\Bigl(\frac{\pi i\omega}{2}+\frac{i}{4}\Bigr)e^{-2\pi\omega}
+  =\frac{i}{4}(1+2\pi\omega)e^{-2\pi\omega}.
+\]
+Per tant
+\[
+  I(\omega)=-2\pi i\cdot\frac{i}{4}(1+2\pi\omega)e^{-2\pi\omega}
+  =\frac{\pi}{2}(1+2\pi\omega)e^{-2\pi\omega},\qquad\omega>0.
+\]
+Per a $\omega<0$ es tanca pel semiplà superior i, per simetria, s'obté el mateix
+amb $\abs\omega$ enlloc d'$\omega$.
+\end{exemple}
+
+\begin{observacio}[Condició debilitada, tipus lema de Jordan]
+Si només suposem $\lim_{z\to\infty}f(z)=0$ (però no $z\,f(z)\to 0$), la integral
+$\int_{-\infty}^{\infty}f(t)e^{it}\,\dd t$ pot no ser absolutament convergent,
+però encara existeix el valor principal i es calcula igual, perquè la
+contribució de la semicircumferència superior tendeix a zero. En efecte,
+\[
+  \Bigl|\int_{C_R^+}f(z)e^{iz}\,\dd z\Bigr|
+  \le\int_0^\pi\abs{f(Re^{it})}\,R\,e^{-R\sin t}\,\dd t
+  \le M_R\int_0^\pi R\,e^{-R\sin t}\,\dd t,
+\]
+i, per la simetria de $\sin t$ respecte a $t=\pi/2$ i la desigualtat
+$\sin t\ge \tfrac{2}{\pi}t$ per a $t\in[0,\pi/2]$,
+\[
+  \int_0^\pi R\,e^{-R\sin t}\,\dd t
+  =2\int_0^{\pi/2}R\,e^{-R\sin t}\,\dd t
+  \le 2\int_0^{\pi/2}R\,e^{-\frac{2R}{\pi}t}\,\dd t
+  \le 2\int_0^{\infty}R\,e^{-\frac{2R}{\pi}t}\,\dd t=\pi.
+\]
+Com que $M_R\to 0$, el terme de la semicircumferència tendeix a zero i
+\[
+  \lim_{R\to\infty}\int_{-R}^{R}f(t)e^{it}\,\dd t
+  =2\pi i\sum_{\Im z>0}\Res\!\bigl(f(z)e^{iz},z\bigr).
+\]
+\end{observacio}
+
+\begin{exemple}\label{ex:jordan}
+$\displaystyle I=\int_0^{\infty}\frac{t\sin t}{1+t^2}\,\dd t$. Prenem
+$f(z)=\dfrac{z}{1+z^2}$, que compleix $f(z)\to 0$ però no $z f(z)\to 0$, i
+treballem amb $f(z)e^{iz}$. L'únic pol al semiplà superior és $z=i$ (simple), i
+pel lema~\ref{l:resquoc}
+\[
+  \Res\!\bigl(f(z)e^{iz},i\bigr)
+  =\left.\frac{z\,e^{iz}}{2z}\right|_{z=i}
+  =\frac{e^{i\cdot i}}{2}=\frac{e^{-1}}{2}.
+\]
+(Hem usat que $1+z^2$ té derivada $2z$.) Aleshores
+\[
+  \operatorname{v.p.}\int_{-\infty}^{\infty}\frac{t\,e^{it}}{1+t^2}\,\dd t
+  =2\pi i\cdot\frac{e^{-1}}{2}=\frac{\pi i}{e}.
+\]
+Prenent la part imaginària,
+$\operatorname{v.p.}\int_{-\infty}^{\infty}\frac{t\sin t}{1+t^2}\,\dd t=\pi/e$.
+Com que l'integrand $\frac{t\sin t}{1+t^2}$ és parell i la integral sobre
+$[0,\infty)$ convergeix, resulta
+\[
+  I=\int_0^{\infty}\frac{t\sin t}{1+t^2}\,\dd t=\frac{\pi}{2e}.
+\]
+\end{exemple}
+
+\paragraph{(c) Funcions multivaluades: el contorn de pany de clau.}
+Per a integrals $\int_0^{\infty}f(t)\,\dd t$ en què $f$ conté un logaritme o una
+potència no entera cal fixar una determinació. Amb l'argument
+$0\le\arg z<2\pi$, la funció esdevé holomorfa a $\C\setminus[0,\infty)$, i
+s'integra sobre un contorn en forma de \emph{pany de clau}: una circumferència
+exterior gran $C(0,R)$, una d'interior petita $C(0,r)$, i dos segments $I_\varepsilon$
+i $J_\varepsilon$ paral·lels al tall $[0,\infty)$, un just per sobre i l'altre
+just per sota. Si $f$ és meromorfa a $\C\setminus[0,\infty)$ amb un nombre finit
+de pols, el teorema dels residus dona
+\[
+  2\pi i\sum_z\Res(f,z)
+  =\int_{C(0,R)}f-\int_{C(0,r)}f+\lim_{\varepsilon\to 0}\int_{I_\varepsilon}f
+   -\lim_{\varepsilon\to 0}\int_{J_\varepsilon}f.
+\]
+Quan les integrals sobre les circumferències tendeixen a zero ($r\to 0$,
+$R\to\infty$), els dos segments donen múltiples de la integral buscada.
+
+\begin{exemple}[Fórmula del reflex]\label{ex:keyhole}
+Per a $0<s<1$, calculem $\displaystyle I=\int_0^{\infty}\frac{t^{s-1}}{1+t}\,\dd t$.
+Prenem $f(z)=\dfrac{e^{(s-1)\Log z}}{1+z}$ amb $\Log$ la determinació de l'argument
+$0\le\arg z<2\pi$. Sobre la circumferència de radi $\rho$, $z=\rho e^{i\theta}$,
+es té $\abs{f(z)}=\dfrac{\rho^{s-1}}{\abs{1+\rho e^{i\theta}}}$, i com que
+$0<s<1$,
+\[
+  \Bigl|\int_{C(0,r)}f\Bigr|\le 2\pi r\cdot\frac{r^{s-1}}{1-r}
+  =\frac{2\pi r^{s}}{1-r}\xrightarrow[r\to 0]{}0,\quad
+  \Bigl|\int_{C(0,R)}f\Bigr|\le 2\pi R\cdot\frac{R^{s-1}}{R-1}
+  =\frac{2\pi R^{s}}{R-1}\xrightarrow[R\to\infty]{}0.
+\]
+Recorrem la vora superior del tall de $r$ a $R$ i la vora inferior de $R$ a $r$
+(el sentit que tanca el contorn positivament). Sobre la vora superior
+$\arg z\to 0$ i $\Log z\to\ln t$, de manera que
+\[
+  \lim_{\varepsilon\to 0}\int_{\text{vora superior}}f
+  =\int_0^{\infty}\frac{t^{s-1}}{1+t}\,\dd t=I.
+\]
+Sobre la vora inferior $\arg z\to 2\pi$ i $\Log z\to\ln t+2\pi i$, i com que la
+recorrem de $R$ a $r$,
+\[
+  \lim_{\varepsilon\to 0}\int_{\text{vora inferior}}f
+  =-\int_0^{\infty}\frac{e^{(s-1)(\ln t+2\pi i)}}{1+t}\,\dd t
+  =-e^{2\pi i(s-1)}\,I.
+\]
+L'únic pol de $f$ és $z=-1=e^{i\pi}$ (simple), amb residu
+\[
+  \Res(f,-1)=e^{(s-1)\Log(-1)}=e^{(s-1)i\pi}.
+\]
+Sumant les quatre contribucions del contorn (les dues circumferències donen $0$)
+i igualant a $2\pi i$ pel residu,
+\[
+  I-e^{2\pi i(s-1)}\,I=2\pi i\,e^{(s-1)i\pi},
+  \qquad\text{és a dir}\qquad
+  \bigl(1-e^{2\pi i(s-1)}\bigr)\,I=2\pi i\,e^{(s-1)i\pi}.
+\]
+Aïllant $I$ i simplificant amb $e^{2\pi i(s-1)}=e^{2\pi i s}$ i
+$e^{(s-1)i\pi}=-e^{i\pi s}$,
+\[
+  I=\frac{2\pi i\,e^{(s-1)i\pi}}{1-e^{2\pi i(s-1)}}
+   =\frac{2\pi i}{e^{-(s-1)i\pi}-e^{(s-1)i\pi}}
+   =\frac{2\pi i}{-2i\sin((s-1)\pi)}
+   =-\frac{\pi}{\sin((s-1)\pi)}=\frac{\pi}{\sin(\pi s)}.
+\]
+\end{exemple}
+
+\subsection{Càlcul de sèries}
+
+El teorema dels residus també permet sumar sèries numèriques. La clau és que
+$\cot(\pi z)$ té pols simples a tots els enters, amb residu constant.
+
+\begin{proposicio}[Sumació de sèries per residus]\label{p:sumacio}
+Sigui $g$ meromorfa a $\C$ amb un nombre finit de pols, cap d'ells enter, en el
+conjunt $S$, i tal que $\lim_{z\to\infty}z\,g(z)=0$. Aleshores
+\[
+  \sum_{n\in\Z}g(n)=-\pi\sum_{z\in S}\Res\!\bigl(g(z)\cot(\pi z),z\bigr),
+\]
+\[
+  \sum_{n\in\Z}(-1)^n g(n)=-\pi\sum_{z\in S}\Res\!\bigl(g(z)\operatorname{cosec}(\pi z),z\bigr).
+\]
+\end{proposicio}
+
+\begin{proof}
+Considerem $f(z)=g(z)\cot(\pi z)$. Els pols de $f$ són els de $g$ (els punts de
+$S$) i els enters (on $\cot(\pi z)$ té pols simples). Si $n\in\Z$ i $g$ hi és
+holomorfa, pel lema~\ref{l:resquoc} aplicat a $\cos(\pi z)/\sin(\pi z)$,
+\[
+  \Res(f,n)=g(n)\,\Res(\cot(\pi z),n)
+  =g(n)\,\frac{\cos(\pi n)}{\pi\cos(\pi n)}=\frac{g(n)}{\pi}.
+\]
+Integrem $f$ sobre la frontera $\gamma_N$ del quadrat de vèrtexs
+$\pm(N+\tfrac12)\pm(N+\tfrac12)i$, que per a $N$ prou gran conté
+$S$ i tots els enters $\abs n\le N$, i no passa per cap pol. Vegem que
+$\cot(\pi z)$ està afitada sobre $\gamma_N$ per una constant independent de $N$.
+Amb $z=x+iy$,
+\[
+  \abs{\cot(\pi z)}^2
+  =\frac{\cos^2(\pi x)\cosh^2(\pi y)+\sin^2(\pi x)\sinh^2(\pi y)}
+        {\sin^2(\pi x)\cosh^2(\pi y)+\cos^2(\pi x)\sinh^2(\pi y)}.
+\]
+Sobre els costats verticals $x=\pm(N+\tfrac12)$ és $\cos(\pi x)=0$, $\sin^2(\pi x)=1$,
+i el quocient val $\sinh^2(\pi y)/\cosh^2(\pi y)\le 1$. Sobre els costats
+horitzontals $\abs y=N+\tfrac12\ge \tfrac12$, dividint per $\cosh^2(\pi y)$ i
+usant $\sinh^2\le\cosh^2$,
+\[
+  \abs{\cot(\pi z)}^2\le\frac{\cosh^2(\pi y)}{\sinh^2(\pi y)}
+  \le\frac{\cosh^2(\pi/2)}{\sinh^2(\pi/2)}\le 2.
+\]
+Per tant $\abs{\cot(\pi z)}\le\sqrt2$ sobre $\gamma_N$. La longitud de
+$\gamma_N$ és $4(2N+1)$, i com que $\lim_{z\to\infty}z\,g(z)=0$, sobre $\gamma_N$
+es té $\abs{g(z)}\le \eta_N/(N+\tfrac12)$ amb $\eta_N\to 0$; així
+\[
+  \Bigl|\int_{\gamma_N}f\Bigr|\le \sqrt2\cdot\frac{\eta_N}{N+\frac12}\cdot 4(2N+1)
+  =8\sqrt2\,\eta_N\xrightarrow[N\to\infty]{}0.
+\]
+D'altra banda, pel teorema dels residus $\int_{\gamma_N}f=2\pi i\sum\Res(f,\cdot)$.
+Fent $N\to\infty$ i dividint per $2\pi i$,
+\[
+  0=\sum_{n\in\Z}\frac{g(n)}{\pi}+\sum_{z\in S}\Res\!\bigl(g(z)\cot(\pi z),z\bigr),
+\]
+que reordenada dona la primera fórmula. Per a la segona es repeteix l'argument
+amb $\operatorname{cosec}(\pi z)=1/\sin(\pi z)$, que té residu
+$(-1)^n/\pi$ a l'enter $n$; d'aquí el factor alternat.
+\end{proof}
+
+\begin{exemple}[Problema de Basel]\label{ex:basel}
+Sumem $\displaystyle S=\sum_{n\ge 1}\frac{1}{n^2}$. Prenem $g(z)=1/z^2$, meromorfa
+a $\C$ amb un únic pol (doble) a l'origen, i que compleix
+$z\,g(z)=1/z\to 0$. Com que l'origen és enter, aïllem-lo: la fórmula de la
+proposició~\ref{p:sumacio}, adaptada al cas en què $g$ té un pol en un enter,
+consisteix a moure el residu de $f(z)=g(z)\cot(\pi z)$ a l'origen al costat dels
+residus de $S$. Concretament, sobre $\gamma_N$ la suma de tots els residus de $f$
+és nul·la al límit, és a dir
+\[
+  \sum_{n\neq 0}\frac{1}{\pi n^2}+\Res\!\left(\frac{\cot(\pi z)}{z^2},0\right)=0.
+\]
+Com que $\sum_{n\neq 0}n^{-2}=2\sum_{n\ge 1}n^{-2}=2S$,
+\[
+  S=-\frac{\pi}{2}\,\Res\!\left(\frac{\cot(\pi z)}{z^2},0\right).
+\]
+Ens cal, doncs, el residu de $\dfrac{\cot(\pi z)}{z^2}=\dfrac{\cos(\pi z)}{z^2\sin(\pi z)}$
+a l'origen, que és un pol d'ordre $3$. Fem servir els desenvolupaments
+$\cos(\pi z)=1-\frac{\pi^2z^2}{2}+\cdots$ i
+$\sin(\pi z)=\pi z\bigl(1-\frac{\pi^2z^2}{6}+\cdots\bigr)$, de manera que
+\[
+  \frac{\cos(\pi z)}{z^2\sin(\pi z)}
+  =\frac{1}{\pi z^3}\cdot
+  \frac{1-\frac{\pi^2z^2}{2}+\cdots}{1-\frac{\pi^2z^2}{6}+\cdots}
+  =\frac{1}{\pi z^3}\Bigl(1-\frac{\pi^2 z^2}{2}\Bigr)\Bigl(1+\frac{\pi^2 z^2}{6}+\cdots\Bigr)
+  =\frac{1}{\pi z^3}\Bigl(1-\frac{\pi^2z^2}{3}+\cdots\Bigr).
+\]
+El coeficient de $z^{-1}$ (residu) és $\dfrac{1}{\pi}\cdot\bigl(-\tfrac{\pi^2}{3}\bigr)=-\dfrac{\pi}{3}$.
+Per tant
+\[
+  S=-\frac{\pi}{2}\cdot\Bigl(-\frac{\pi}{3}\Bigr)=\frac{\pi^2}{6},
+  \qquad\text{és a dir}\qquad \sum_{n\ge 1}\frac{1}{n^2}=\frac{\pi^2}{6}.
+\]
+\end{exemple}

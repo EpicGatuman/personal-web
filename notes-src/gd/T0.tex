@@ -1,0 +1,396 @@
+\chapter{Preliminars: subvarietats i espais tangents}
+
+Abans d'entrar en l'estudi clàssic de corbes i superfícies conve fixar un
+llenguatge comú. Les subvarietats de $\R^n$ són els objectes geomètrics més
+senzills sobre els quals es pot fer càlcul diferencial: apareixen arreu (com a
+conjunts de nivell d'una funció, com a imatges d'una parametrització, com a
+gràfiques) i són el pont natural entre el càlcul de diverses variables i la
+geometria diferencial abstracta. Aquest capítol recull, de manera compacta, la
+maquinària que utilitzarem sense parar: la noció de subvarietat i les seves
+descripcions equivalents, el teorema del valor regular, la distinció entre
+immersió i encaix, i la construcció de l'espai tangent. Tot es fa dins de
+$\R^n$, de manera deliberadament extrínseca; l'abstracció vindrà després.
+
+Al llarg del capítol, per a una aplicació $f\colon U\subset\R^m\to\R^n$ de
+classe $C^k$ escriurem $\mathrm{D}f(p)\colon\R^m\to\R^n$ per a la seva
+diferencial al punt $p$, una aplicació lineal caracteritzada per la condició de
+tangència
+\[
+  f(p+\mathbf u)=f(p)+\mathrm{D}f(p)\cdot\mathbf u+o(\norm{\mathbf u}).
+\]
+La seva matriu en les bases canòniques és la matriu jacobiana, de components
+$\partial f^i/\partial x^j$. Recordem la regla de la cadena,
+$\mathrm{D}(g\circ f)(p)=\mathrm{D}g(f(p))\circ\mathrm{D}f(p)$, i que un
+\emph{difeomorfisme} de classe $C^k$ és una bijecció amb inversa també de
+classe $C^k$.
+
+\section{Recordatori: teoremes d'inversió local}
+
+Tota la teoria descansa sobre dos resultats del càlcul diferencial que enunciem
+sense demostració. El primer diu que una aplicació es pot invertir localment
+allà on la seva diferencial és invertible.
+
+\begin{teorema}[Funció inversa]
+Sigui $U\subset\R^m$ obert, $f\colon U\to\R^m$ de classe $C^k$ amb $k\ge1$, i
+$p\in U$ tal que $\mathrm{D}f(p)$ és un isomorfisme lineal (equivalentment,
+$\det\mathrm{D}f(p)\ne0$). Aleshores $f$ és un difeomorfisme local a $p$:
+existeix un obert $U_0\subset U$ amb $p\in U_0$ tal que $V_0=f(U_0)$ és obert i
+$f|_{U_0}\colon U_0\to V_0$ és un difeomorfisme de classe $C^k$; a més, per a
+$x\in U_0$ i $y=f(x)$,
+\[
+  \mathrm{D}(f|_{U_0})^{-1}(y)=\bigl(\mathrm{D}f(x)\bigr)^{-1}.
+\]
+\end{teorema}
+
+\begin{observacio}
+El teorema només garanteix una inversa \emph{local}. Encara que
+$\mathrm{D}f(x)$ sigui invertible a tot arreu, $f$ no ha de ser ni injectiva ni
+exhaustiva globalment; l'exemple estàndard és el pas a coordenades polars.
+\end{observacio}
+
+El segon resultat permet aïllar unes variables en funció de les altres a partir
+d'una equació implícita.
+
+\begin{teorema}[Funció implícita]
+Sigui $W\subset\R^m\times\R^n$ obert i $F\colon W\to\R^n$ de classe $C^k$ amb
+$k\ge1$. Sigui $(a,b)\in W$ amb $F(a,b)=0$ i tal que la diferencial parcial
+respecte de les segones variables, $\mathrm{D}_2F(a,b)$, sigui invertible.
+Aleshores existeixen oberts $A\ni a$ i $B\ni b$, amb $A\times B\subset W$, i una
+única aplicació $f\colon A\to B$ de classe $C^k$ tal que, per a $(x,y)\in
+A\times B$,
+\[
+  F(x,y)=0 \iff y=f(x),
+\]
+i a més $\mathrm{D}f(x)=-\bigl(\mathrm{D}_2F(x,f(x))\bigr)^{-1}\mathrm{D}_1F(x,f(x))$.
+\end{teorema}
+
+D'aquests dos teoremes en surten dos casos particulars que fixen el vocabulari
+per a tot el que segueix. Diem que $f$ és una \emph{immersió} a $p$ si
+$\mathrm{D}f(p)$ és injectiva (cosa que exigeix $m\le n$ i rang $m$), i una
+\emph{submersió} a $p$ si $\mathrm{D}f(p)$ és exhaustiva (cosa que exigeix
+$m\ge n$ i rang $n$). En tots dos casos el rang és localment constant i màxim,
+i el teorema de la funció inversa permet endreçar $f$ fins a una forma normal
+lineal: prop de $p$, i després d'un canvi de coordenades adient al domini o al
+codomini, una submersió esdevé una projecció $(x^1,\dots,x^m)\mapsto
+(x^1,\dots,x^n)$ i una immersió esdevé una inclusió
+$(x^1,\dots,x^m)\mapsto(x^1,\dots,x^m,0,\dots,0)$. Aquests dos "lemes de
+redreçament" seran l'eina tècnica darrere de gairebé totes les demostracions
+posteriors.
+
+\section{Subvarietats de \texorpdfstring{$\R^n$}{Rn}}
+
+La definició bàsica formalitza la idea que una subvarietat és un conjunt que,
+mirat de prop i amb les coordenades adequades, és pla.
+
+\begin{definicio}[Subvarietat]
+Un subconjunt $M\subset\R^n$ és una \emph{subvarietat} (regular) de dimensió $m$
+i classe $C^k$, amb $k\ge1$, si per a cada punt $x\in M$ existeixen un obert
+$U\subset\R^n$ amb $x\in U$, un obert $V\subset\R^n$ i un difeomorfisme
+$\psi\colon U\to V$ de classe $C^k$ tals que
+\[
+  \psi(U\cap M)=V\cap\bigl(\R^m\times\{0\}\bigr).
+\]
+\end{definicio}
+
+És a dir, el canvi de coordenades $\psi$ \emph{aplana} el tros de $M$ dins de
+$U$ sobre el subespai lineal $\R^m\times\{0\}\subset\R^n$. Aquesta única
+condició porta immediatament a dues descripcions locals equivalents. Si
+escrivim les components de $\psi=(\psi^1,\dots,\psi^n)$, aleshores prop de $x$:
+
+\begin{itemize}[nosep]
+  \item \textbf{Descripció implícita.} $M$ és el conjunt de solucions del
+    sistema $\psi^{m+1}(x)=\cdots=\psi^n(x)=0$, format per $n-m$ equacions les
+    diferencials de les quals, $\dd\psi^{m+1},\dots,\dd\psi^n$, són linealment
+    independents a cada punt (rang màxim $n-m$).
+  \item \textbf{Descripció paramètrica.} $M$ és localment la imatge de
+    l'aplicació $g(y^1,\dots,y^m)=\psi^{-1}(y^1,\dots,y^m,0,\dots,0)$, una
+    parametrització de rang màxim $m$.
+\end{itemize}
+
+Segons la dimensió, una subvarietat de dimensió $1$ s'anomena \emph{corba}, una
+de dimensió $2$ \emph{superfície} i una de dimensió $n-1$
+\emph{hipersuperfície}. Un cas particular unifica les tres descripcions.
+
+\begin{proposicio}[Les gràfiques són subvarietats]
+Sigui $V\subset\R^m$ obert i $f\colon V\to\R^p$ de classe $C^k$ amb $k\ge1$.
+Aleshores la seva gràfica $M=\{(x,f(x))\mid x\in V\}\subset\R^{m+p}$ és una
+subvarietat de dimensió $m$ i classe $C^k$.
+\end{proposicio}
+
+\begin{proof}
+El difeomorfisme $\psi(x,y)=(x,y-f(x))$ de $\R^{m+p}$ en si mateix, de classe
+$C^k$ i amb inversa $\psi^{-1}(x,z)=(x,z+f(x))$, aplana $M$: en efecte,
+$\psi(M)=\{(x,0)\mid x\in V\}=V\times\{0\}$, de manera que la condició de la
+definició es compleix a tot punt de $M$ amb aquest únic $\psi$.
+\end{proof}
+
+Observem que la gràfica $M=\{(x,y)\mid y=f(x)\}$ admet directament les dues
+lectures: implícitament és el conjunt de zeros de $F(x,y)=y-f(x)$, i
+paramètricament és la imatge de $g(x)=(x,f(x))$.
+
+\section{El teorema del valor regular; immersions i encaixos}
+
+La definició per aplanament és còmoda conceptualment però poc pràctica per
+reconèixer subvarietats concretes. Les dues construccions següents, recíproques
+l'una de l'altra, són les que farem servir de veritat: els conjunts de nivell
+d'una submersió i les imatges d'una immersió.
+
+\begin{teorema}[Valor regular]
+Sigui $W\subset\R^n$ obert, $F\colon W\to\R^p$ de classe $C^k$ amb $k\ge1$ i
+$p\le n$, i sigui $M=F^{-1}(c)=\{x\in W\mid F(x)=c\}$ no buit. Si $F$ és una
+submersió a cada punt de $M$ (és a dir, $\mathrm{D}F(x)$ és exhaustiva, de rang
+màxim $p$, per a tot $x\in M$), aleshores $M$ és una subvarietat de dimensió
+$n-p$ i classe $C^k$.
+\end{teorema}
+
+\begin{proof}
+Sigui $x_0\in M$. Com que $\mathrm{D}F(x_0)$ és exhaustiva, el lema de
+redreçament del domini proporciona un obert $U_0\ni x_0$ i un difeomorfisme
+$h\colon U_0\to\tilde U_0$ de classe $C^k$ tal que $F\circ h^{-1}$ és la
+projecció $(x^1,\dots,x^n)\mapsto(x^1,\dots,x^p)$ (a menys d'una translació que
+porta $c$ a l'origen). En aquestes coordenades, la condició $F=c$ equival a
+anul.lar les $p$ primeres, i doncs $h$ aplana $U_0\cap M$ sobre
+$\{0\}\times\R^{n-p}$. Reordenant les coordenades obtenim la forma de la
+definició, i com que $x_0$ era arbitrari, $M$ és una subvarietat de dimensió
+$n-p$.
+\end{proof}
+
+\begin{exemple}
+La funció $F(x)=(x^1)^2+\cdots+(x^n)^2$ té diferencial $\mathrm{D}F(x)\cdot\mathbf
+u=2\,x\cdot\mathbf u$, que és exhaustiva sobre $\R$ sempre que $x\ne0$. Per tant
+l'esfera $\mathbb S^{n-1}=F^{-1}(1)$ és una hipersuperfície de classe
+$C^\infty$ de $\R^n$, ja que l'origen no hi pertany.
+\end{exemple}
+
+\begin{exemple}
+El grup $\mathrm{SL}(2,\R)$ de les matrius $2\times2$ de determinant $1$ és el
+conjunt de nivell $\det^{-1}(1)$ dins de $\mathrm{M}_2(\R)\cong\R^4$. Escrivint
+$\det\begin{psmallmatrix}x&y\\z&t\end{psmallmatrix}=xt-yz$ es comprova que la
+seva diferencial no s'anul.la sobre les matrius de determinant $1$, de manera
+que $\mathrm{SL}(2,\R)$ és una subvarietat de dimensió $3$.
+\end{exemple}
+
+La construcció recíproca parteix d'una parametrització.
+
+\begin{proposicio}[Imatge local d'una immersió]
+Sigui $g\colon U\to\R^n$ de classe $C^k$ sobre un obert $U\subset\R^m$ amb
+$m\le n$, i sigui $u_0\in U$ un punt on $g$ és una immersió. Aleshores existeix
+un obert $U'\subset U$ amb $u_0\in U'$ tal que $g(U')$ és una subvarietat de
+dimensió $m$ i classe $C^k$.
+\end{proposicio}
+
+El punt delicat és que aquest resultat és estrictament \emph{local}: la imatge
+sencera $g(U)$ no ha de ser cap subvarietat, ni tan sols quan $g$ és $C^\infty$,
+injectiva i immersió a tot arreu. Els dos contraexemples canònics ho
+il.lustren.
+
+\begin{exemple}[El vuit]
+L'aplicació $g\colon(-\pi,\pi)\to\R^2$, $g(t)=(\sin 2t,\sin t)$, és una immersió
+injectiva de classe $C^\infty$, i la seva imatge és una corba en forma de vuit
+(lemniscata). El punt de creuament, imatge de $t\to\pm\pi$ per un extrem i de
+$t=0$ per l'altre, no admet cap entorn que es pugui aplanar: qualsevol veïnat
+d'aquest punt dins de la imatge té forma de creu, i no de segment. Per tant la
+imatge no és una corba regular.
+\end{exemple}
+
+\begin{exemple}[La recta densa al tor]
+Sobre el tor $T^2=\mathbb S^1\times\mathbb S^1\subset\R^4$, l'aplicació
+$g(t)=(\cos t,\sin t,\cos\alpha t,\sin\alpha t)$ amb $\alpha$ irracional és una
+immersió injectiva, però la seva imatge és densa dins del tor. Cap punt de la
+imatge té un entorn homeomorf a un interval, de manera que tampoc és una
+subvarietat.
+\end{exemple}
+
+Tots dos exemples fallen per la mateixa raó: $g$ és injectiva com a aplicació,
+però no és un homeomorfisme sobre la seva imatge amb la topologia de subespai.
+Afegint aquesta condició topològica es recupera el resultat global.
+
+\begin{proposicio}[Encaix]
+Sigui $g\colon U\to\R^n$ de classe $C^k$, injectiva, immersió a cada punt, amb
+$U\subset\R^m$ obert i $m\le n$. Si a més $g$ és un homeomorfisme sobre la seva
+imatge $g(U)$ (amb la topologia de subespai), aleshores $g(U)$ és una
+subvarietat de dimensió $m$ i classe $C^k$. En aquest cas es diu que $g$ és un
+\emph{encaix}.
+\end{proposicio}
+
+\section{Vectors tangents}
+
+Fixem ara la noció de vector tangent a $\R^n$, que després restringirem a les
+subvarietats. La manera més elemental de fer-ho és marcar cada vector amb el
+punt on és aplicat.
+
+\begin{definicio}
+Un \emph{vector tangent} a $\R^n$ és un parell $(p,\mathbf v)$ amb $p\in\R^n$ un
+punt i $\mathbf v\in\R^n$ un vector; el denotarem $\mathbf v_p$. L'\emph{espai
+tangent} a $\R^n$ en $p$ és
+\[
+  \mathrm T_p\R^n=\{p\}\times\R^n,
+\]
+amb les operacions $(p,\mathbf v)+(p,\mathbf v')=(p,\mathbf v+\mathbf v')$ i
+$\lambda(p,\mathbf v)=(p,\lambda\mathbf v)$, que en fan un espai vectorial
+isomorf a $\R^n$.
+\end{definicio}
+
+Aquesta descripció, un vector com una fletxa amb origen a $p$, admet dues
+reformulacions equivalents molt útils. La primera és cinemàtica. Un \emph{camí}
+és una aplicació $c\colon I\to\R^n$ definida en un interval; si és derivable a
+$t_0$, el seu \emph{vector velocitat} és
+$c'(t_0)=(c(t_0),\mathrm{D}c(t_0))\in\mathrm T_{c(t_0)}\R^n$. Dos camins que
+passen per $p$ en $t=0$ es diuen \emph{tangents} si hi tenen la mateixa
+velocitat.
+
+\begin{lema}
+La tangència de camins per $p$ és una relació d'equivalència, i l'aplicació que
+envia cada classe al seu vector velocitat és una bijecció entre les classes de
+camins per $p$ i l'espai tangent $\mathrm T_p\R^n$.
+\end{lema}
+
+Així, un vector tangent es pot pensar indistintament com un parell $(p,\mathbf
+v)$ o com la classe dels camins que passen per $p$ amb velocitat $\mathbf v$.
+La tercera reformulació és analítica: un vector tangent és el mateix que
+l'operador de derivar en aquella direcció. Donat $\mathbf v_p$, definim
+\[
+  \mathrm{D}_{\mathbf v_p}\colon C^\infty(\R^n,\R)\to\R,\qquad
+  \mathrm{D}_{\mathbf v_p}f=\lim_{t\to0}\frac{f(p+t\mathbf v)-f(p)}{t}
+  =\mathrm{D}f(p)\cdot\mathbf v.
+\]
+Aquest operador és $\R$-lineal i satisfà la regla de Leibniz
+\[
+  \mathrm{D}_{\mathbf v_p}(fg)=g(p)\,\mathrm{D}_{\mathbf v_p}f+f(p)\,\mathrm{D}_{\mathbf v_p}g.
+\]
+Recíprocament, tot operador $C^\infty(\R^n,\R)\to\R$ que sigui lineal i
+compleixi Leibniz és de la forma $\mathrm{D}_{\mathbf v_p}$ per a un únic vector
+tangent $\mathbf v_p$; els operadors amb aquestes dues propietats s'anomenen
+\emph{derivacions} a $p$. Tenim, doncs, tres visions d'un mateix objecte:
+fletxa, classe de camins i derivació.
+
+Qualsevol aplicació diferenciable transporta vectors tangents. Si
+$f\colon\R^m\to\R^n$ és diferenciable, la seva \emph{aplicació tangent} a $p$ és
+\[
+  \mathrm T_pf\colon\mathrm T_p\R^m\to\mathrm T_{f(p)}\R^n,\qquad
+  (p,\mathbf v)\mapsto(f(p),\mathrm{D}f(p)\cdot\mathbf v),
+\]
+que no és més que l'embalatge geomètric de la diferencial $\mathrm{D}f(p)$. En
+aquest llenguatge, $f$ és un difeomorfisme local a $p$ si i només si
+$\mathrm T_pf$ és un isomorfisme lineal (cosa que requereix $m=n$), i la regla
+de la cadena esdevé la
+funtorialitat $\mathrm T_p(g\circ f)=\mathrm T_{f(p)}g\circ\mathrm T_pf$.
+
+\subsection*{Diferencial i gradient}
+
+Per a una funció escalar $f\colon\R^n\to\R$ diferenciable a $p$, la diferencial
+es pot veure com un covector. L'\emph{espai cotangent} és
+$\mathrm T_p^*\R^n=\{p\}\times(\R^n)^*$, i definim
+\[
+  \dd f(p)=(p,\mathrm{D}f(p))\in\mathrm T_p^*\R^n,\qquad
+  \inner{\dd f(p)}{\mathbf v_p}=\mathrm{D}f(p)\cdot\mathbf v=\mathrm{D}_{\mathbf v_p}f.
+\]
+És important notar que $\dd f(p)$ viu al dual i \emph{no} requereix cap
+producte escalar per ser definit. El \emph{gradient}, en canvi, sí que en
+necessita. El producte escalar estàndard
+$(\mathbf u\mid\mathbf v)=\sum_i u^iv^i$ dóna un isomorfisme
+$\R^n\xrightarrow{\sim}(\R^n)^*$, $\mathbf u\mapsto(\mathbf u\mid\cdot\,)$, i el
+gradient $\grad f(p)\in\mathrm T_p\R^n$ és, per definició, el vector que
+representa el covector $\dd f(p)$ sota aquest isomorfisme:
+\[
+  \bigl(\grad f(p)\mid\mathbf v_p\bigr)=\inner{\dd f(p)}{\mathbf v_p}
+  \qquad\text{per a tot } \mathbf v_p.
+\]
+En coordenades canòniques les components de $\grad f(p)$ i les de $\dd f(p)$
+coincideixen, però conceptualment són objectes diferents: la diferencial és
+mètrica-independent, el gradient no. Aquesta distinció, sovint amagada pel
+càlcul elemental, serà cabdal més endavant.
+
+\section{L'espai tangent a una subvarietat}
+
+Sigui $M\subset\R^n$ una subvarietat de dimensió $m$ i classe $C^1$, i $p\in M$.
+La manera geomètrica de definir l'espai tangent no necessita cap carta:
+n'hi ha prou amb les velocitats dels camins que viuen dins de $M$.
+
+\begin{definicio}
+L'\emph{espai tangent} a $M$ en $p$ és
+\[
+  \mathrm T_pM=\bigl\{(p,\mathbf u)\in\mathrm T_p\R^n \;\big|\;
+  \exists\,\gamma\colon I\to M \text{ amb } \gamma(0)=p,\ \gamma'(0)=(p,\mathbf u)\bigr\}.
+\]
+\end{definicio}
+
+\begin{proposicio}
+$\mathrm T_pM$ és un subespai vectorial de $\mathrm T_p\R^n$ de dimensió $m$.
+\end{proposicio}
+
+\begin{proof}
+Sigui $\psi\colon U\to V$ un difeomorfisme que aplani $M$, de manera que
+$\psi(U\cap M)=V\cap(\R^m\times\{0\})$. Un camí $\gamma$ dins de $U\cap M$ per
+$p$ es correspon, via $\psi$, amb un camí $\psi\circ\gamma$ dins del subespai
+pla $\R^m\times\{0\}$, i per la regla de la cadena la seva velocitat és
+$\mathrm{D}\psi(p)\cdot\mathbf u$. Recíprocament, qualsevol vector de
+$\R^m\times\{0\}$ és la velocitat d'un camí recte en aquell subespai, que
+$\psi^{-1}$ retorna a un camí dins de $M$. Per tant $\mathrm T_pM$ és la
+imatge inversa per l'isomorfisme $\mathrm{D}\psi(p)$ del subespai
+$\R^m\times\{0\}$, que és un subespai vectorial de dimensió $m$.
+\end{proof}
+
+Al vector tangent hi associem sovint la \emph{varietat lineal tangent}, el
+subconjunt afí $\{p+\mathbf u\mid(p,\mathbf u)\in\mathrm T_pM\}$, que és la
+recta tangent en el cas d'una corba i el pla tangent en el d'una superfície.
+La reunió disjunta $\mathrm TM=\bigsqcup_{p\in M}\mathrm T_pM$ és el
+\emph{fibrat tangent}. Val la pena advertir des d'ara que, tot i que per a un
+obert $V\subset\R^n$ es té $\mathrm TV=V\times\R^n$, en general $\mathrm TM$
+\emph{no} s'identifica amb el producte $M\times\R^m$; aquesta és una primera
+senyal de la geometria no trivial que ve.
+
+\subsection*{Càlcul de l'espai tangent}
+
+En la pràctica, $\mathrm T_pM$ es calcula segons quina de les dues descripcions
+de $M$ tinguem a mà. Comencem pel cas implícit.
+
+\begin{proposicio}[Cas implícit]
+Sigui $M=F^{-1}(c)$ amb $F\colon W\to\R^{n-m}$ de classe $C^1$ i
+$\operatorname{rang}\mathrm{D}F(p)=n-m$ màxim. Aleshores
+\[
+  \mathrm T_pM=\operatorname{Ker}\mathrm T_pF
+  =\bigl\{(p,\mathbf u)\mid \mathrm{D}F(p)\cdot\mathbf u=0\bigr\}.
+\]
+Equivalentment, $\mathrm T_pM$ és el subespai anul.lat pels covectors
+$\dd F^1(p),\dots,\dd F^{n-m}(p)$, és a dir, el complement ortogonal de
+$\langle\grad F^1(p),\dots,\grad F^{n-m}(p)\rangle$.
+\end{proposicio}
+
+\begin{proof}
+Si $\gamma$ és un camí dins de $M$ per $p$, aleshores $F\circ\gamma\equiv c$ és
+constant, i derivant a $t=0$ s'obté $\mathrm{D}F(p)\cdot\mathbf u=0$; per tant
+$\mathrm T_pM\subset\operatorname{Ker}\mathrm{D}F(p)$. Com que
+$\mathrm{D}F(p)$ té rang màxim $n-m$, el nucli té dimensió $m$, que coincideix
+amb la dimensió de $\mathrm T_pM$ per la proposició anterior; així els dos
+subespais coincideixen.
+\end{proof}
+
+\begin{exemple}
+Per a l'esfera $\mathbb S^{n-1}=F^{-1}(1)$ amb $F(x)=\norm{x}^2$, tenim
+$\grad F(x)=2x$, de manera que $\mathrm T_p\mathbb S^{n-1}$ és el complement
+ortogonal de la recta generada per $p$; és a dir, els vectors tangents a
+l'esfera en $p$ són exactament els perpendiculars a $p$.
+\end{exemple}
+
+En el cas paramètric, l'espai tangent és la imatge de la diferencial de la
+parametrització.
+
+\begin{proposicio}[Cas paramètric]
+Sigui $M\subset\R^n$ una subvarietat i $g\colon U\to\R^n$ un encaix que la
+parametritza localment, $M=g(U)$, amb $U\subset\R^m$ obert, $u_0\in U$,
+$\operatorname{rang}\mathrm{D}g(u_0)=m$ i $p=g(u_0)$. Aleshores
+\[
+  \mathrm T_pM=\operatorname{Im}\mathrm T_{u_0}g
+  =\bigl\langle(p,\mathrm{D}_1g(u_0)),\dots,(p,\mathrm{D}_mg(u_0))\bigr\rangle,
+\]
+és a dir, l'espai tangent és generat pels vectors de les derivades parcials de
+$g$ en $u_0$.
+\end{proposicio}
+
+Les dues receptes són duals: en la descripció implícita l'espai tangent és el
+\emph{nucli} de $\mathrm{D}F$, ortogonal als gradients de les equacions; en la
+paramètrica és la \emph{imatge} de $\mathrm{D}g$, generat pels vectors
+tangents a les corbes coordenades. Amb aquestes eines ja podem calcular rectes
+i plans tangents en exemples concrets, que és el punt de partida per a l'estudi
+de corbes i superfícies dels capítols següents.

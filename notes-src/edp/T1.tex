@@ -1,0 +1,897 @@
+\chapter{L'equació del transport}
+
+El primer contacte amb les equacions en derivades parcials el fem amb la més
+senzilla de totes: l'equació del transport. Malgrat la seva simplicitat, ja
+conté molts dels ingredients conceptuals que retrobarem al llarg del curs: la
+deducció d'una EDP a partir d'una llei de conservació, la distinció entre
+solucions clàssiques i solucions generalitzades, el mètode de les
+característiques com a eina per resoldre equacions de primer ordre, i el
+paral·lelisme (i les diferències) entre EDPs i equacions diferencials
+ordinàries. En aquest capítol partim del cas lineal amb velocitat constant,
+n'estudiem l'existència i la unicitat, incorporem un terme font mitjançant la
+fórmula de Duhamel i n'interpretem el flux com un semigrup d'operadors.
+Després permetem que la velocitat depengui del punt i del temps, i finalment
+arribem al cas quasilineal, on la interacció entre les característiques pot
+destruir la solució en temps finit: aquest és el fenomen dels xocs, que
+il·lustrem amb l'equació de Burgers.
+
+\section{El model matemàtic}
+
+Imaginem un canal molt llarg i estret, tan llarg que el modelitzem per tota la
+recta real $\R$, per on circula un corrent cap a la dreta amb velocitat
+constant $c > 0$. A l'aigua hi ha dissolt un contaminant que es limita a
+deixar-se arrossegar pel corrent, sense difondre's ni reaccionar: parlem de
+\emph{pur transport}. La magnitud que volem seguir és la concentració
+\[
+  u : \R \times [0,+\infty) \longrightarrow \R, \qquad
+  u(x,t) = \text{densitat de contaminant al punt } x \text{ a l'instant } t,
+\]
+mesurada, posem per cas, en grams per metre. La velocitat $c$ té unitats de
+metres per segon.
+
+\subsection{Conservació de la massa}
+
+Per deduir l'equació que governa $u$ no cal cap hipòtesi nova: n'hi ha prou amb
+comptar contaminant. Fixem un interval $(x, x+h]$ i un interval de temps
+$(t, t+\tau]$. La variació de la massa de contaminant dins de $(x,x+h]$ entre
+els instants $t$ i $t+\tau$ ha de coincidir amb la massa neta que ha travessat
+els extrems durant aquest lapse. Com que el corrent va cap a la dreta a
+velocitat $c$, pel punt $x$ entra un flux $c\,u(x,s)$ i pel punt $x+h$ en surt
+un flux $c\,u(x+h,s)$. El balanç és, doncs,
+\begin{equation}\label{eq:balanc-const}
+  \int_x^{x+h} u(y,t+\tau) \dd y - \int_x^{x+h} u(y,t) \dd y
+  = \int_t^{t+\tau} c\,u(x,s) \dd s - \int_t^{t+\tau} c\,u(x+h,s) \dd s .
+\end{equation}
+Aquesta igualtat és el nostre punt de partida: no és una aproximació, sinó
+l'expressió exacta de la conservació de la massa. Dividim els dos membres per
+$h\tau$ i reorganitzem-los perquè cada costat sigui un quocient incremental:
+\[
+  \frac{1}{h}\int_x^{x+h} \frac{u(y,t+\tau) - u(y,t)}{\tau} \dd y
+  = \frac{1}{\tau}\int_t^{t+\tau} c\,\frac{u(x,s) - u(x+h,s)}{h} \dd s .
+\]
+Suposem ara que $u \in C^1(\R \times [0,+\infty))$ i fem $h, \tau \to 0$. Al
+membre esquerre, el quocient interior tendeix a $u_t(y,t)$ i la mitjana sobre
+$(x,x+h]$ tendeix al valor puntual a $x$; al membre dret, el quocient interior
+tendeix a $-u_x(x,s)$ i la mitjana temporal al valor a $t$. En el límit:
+\[
+  u_t(x,t) = -c\,u_x(x,t), \qquad x \in \R, \ t \ge 0 .
+\]
+Hem arribat a l'\textbf{equació del transport lineal homogènia}
+\begin{equation}\label{eq:transport}
+  u_t + c\,u_x = 0 .
+\end{equation}
+
+\begin{observacio}
+La deducció posa de manifest que \eqref{eq:transport} és una versió
+infinitesimal, i per tant més exigent, del balanç integral
+\eqref{eq:balanc-const}: per escriure-la hem hagut de suposar que $u$ és
+derivable. Més endavant recuperarem la formulació integral per donar sentit a
+solucions que no ho són.
+\end{observacio}
+
+\section{El problema de Cauchy}
+
+Conèixer l'equació no basta per determinar $u$: cal saber com estava distribuït
+el contaminant a l'inici. Donada la concentració inicial $g = g(x)$, plantegem
+el \emph{problema de Cauchy} o de valors inicials
+\begin{equation}\label{eq:cauchy1d}
+  \begin{cases}
+    u_t + c\,u_x = 0, & x \in \R, \ t > 0, \\
+    u(x,0) = g(x), & x \in \R .
+  \end{cases}
+\end{equation}
+
+\begin{definicio}[Solució clàssica]
+Diem que $u$ és una \emph{solució clàssica} de \eqref{eq:cauchy1d} si
+\[
+  u \in C^1\bigl(\R \times (0,+\infty)\bigr) \cap C^0\bigl(\R \times [0,+\infty)\bigr)
+\]
+i satisfà les dues igualtats de \eqref{eq:cauchy1d} punt a punt. La regularitat
+$C^1$ a l'interior $t>0$ és el mínim que dóna sentit a una equació de primer
+ordre, mentre que la continuïtat fins a $t=0$ és el que permet imposar la dada
+inicial.
+\end{definicio}
+
+\subsection{Existència i unicitat en dimensió u}
+
+\begin{proposicio}[Existència i unicitat, cas 1D]\label{prop:eu1d}
+Sigui $g \in C^1(\R)$. Aleshores \eqref{eq:cauchy1d} té una \emph{única} solució
+clàssica, donada per
+\begin{equation}\label{eq:sol1d}
+  u(x,t) = g(x - ct), \qquad x \in \R, \ t \ge 0 .
+\end{equation}
+\end{proposicio}
+
+\begin{proof}
+La idea clau és observar que el membre esquerre de l'equació és una derivada
+direccional. En efecte, si escrivim el gradient espai-temps
+$(u_x, u_t)$, aleshores $u_t + c\,u_x = (c,1)\cdot(u_x, u_t)$ és la derivada de
+$u$ en la direcció $(c,1)$ del pla $(x,t)$. L'equació diu, doncs, que $u$ es
+manté \emph{constant al llarg de les rectes de vector director} $(c,1)$.
+
+Formalitzem aquesta observació per obtenir la \emph{unicitat}. Sigui $u$ una
+solució clàssica qualsevol i fixem $x_0 \in \R$. Considerem la restricció de $u$
+a la recta que passa per $(x_0,0)$ amb direcció $(c,1)$:
+\[
+  \varphi(\tau) := u(x_0 + c\tau, \tau), \qquad \tau \ge 0 .
+\]
+Per la regla de la cadena,
+\[
+  \varphi'(\tau) = c\,u_x(x_0 + c\tau, \tau) + u_t(x_0 + c\tau, \tau) = 0 ,
+\]
+perquè $u$ resol l'equació. Per tant $\varphi$ és constant i
+\[
+  u(x_0 + c\tau, \tau) = \varphi(\tau) = \varphi(0) = u(x_0, 0) = g(x_0) .
+\]
+Donat ara un punt arbitrari $(x,t)$, en volem trobar la recta que hi passa:
+busquem $x_0$ i $\tau$ amb $x = x_0 + c\tau$ i $t = \tau$, d'on $\tau = t$ i
+$x_0 = x - ct$. Substituint,
+\[
+  u(x,t) = g(x_0) = g(x - ct) .
+\]
+Això fixa el valor de qualsevol solució i, per tant, demostra que no n'hi pot
+haver més d'una.
+
+Queda comprovar l'\emph{existència}, és a dir, que la funció \eqref{eq:sol1d}
+efectivament resol el problema. Com que $g \in C^1$, també $u(x,t)=g(x-ct)$ és
+$C^1$, i
+\[
+  u_x = g'(x-ct), \qquad u_t = -c\,g'(x-ct),
+\]
+de manera que $u_t + c\,u_x = 0$. A més $u(x,0) = g(x)$. Per tant
+\eqref{eq:sol1d} és la solució buscada.
+\end{proof}
+
+\begin{observacio}[Ones viatgeres]
+La fórmula \eqref{eq:sol1d} descriu una \emph{ona viatgera}: el perfil inicial
+$g$ es desplaça cap a la dreta a velocitat $c$ sense deformar-se. Si $g$ té un
+pic a $x=0$, aquest pic es troba a $x=c$ a l'instant $t=1$, a $x=2c$ a l'instant
+$t=2$, i així successivament. Res del perfil es dispersa ni s'atenua: el
+transport pur únicament trasllada.
+\end{observacio}
+
+L'estratègia que hem fet servir, resseguir l'equació al llarg de rectes on la
+solució és constant, és el \emph{mètode de les característiques}, que
+desenvoluparem en tota la seva generalitat a la Secció~\ref{sec:quasi}. De
+moment només constatem que la mateixa idea funciona en qualsevol dimensió.
+
+\subsection{El cas de diverses variables espacials}
+
+\begin{proposicio}[Cas $\R^n$, homogeni]\label{prop:eunD}
+Siguin $b \in \R^n$ i $g \in C^1(\R^n)$. El problema
+\begin{equation}\label{eq:cauchynD}
+  \begin{cases}
+    u_t + b \cdot \grad u = 0, & x \in \R^n, \ t > 0, \\
+    u(x,0) = g(x), & x \in \R^n,
+  \end{cases}
+\end{equation}
+té una única solució clàssica, donada per $u(x,t) = g(x - bt)$. Aquí
+$\grad u = \grad_x u = (\partial_{x_1} u, \dots, \partial_{x_n} u)$.
+\end{proposicio}
+
+\begin{proof}[Idea de la prova]
+La demostració calca la de la Proposició~\ref{prop:eu1d}. Ara la direcció
+distingida del semiespai $\R^n \times [0,+\infty)$ és $(b,1)$: fixat
+$x_0 \in \R^n$, la funció $\varphi(\tau) := u(x_0 + \tau b, \tau)$ té derivada
+\[
+  \varphi'(\tau) = b \cdot \grad u(x_0 + \tau b, \tau) + u_t(x_0 + \tau b, \tau) = 0,
+\]
+de manera que $u$ és constant sobre les rectes $\tau \mapsto (x_0 + \tau b, \tau)$
+i val $g(x_0)$. Reconstruint $x_0 = x - bt$ per a un punt $(x,t)$ qualsevol
+s'obté la fórmula, i la comprovació directa en dóna l'existència.
+\end{proof}
+
+\section{Solucions generalitzades}
+
+La fórmula $u(x,t) = g(x - ct)$ té perfectament sentit encara que $g$ només
+sigui contínua, o fins i tot si presenta salts. En canvi, en aquests casos les
+derivades $u_t$ i $u_x$ deixen d'existir en alguns punts, de manera que
+$u$ no pot ser solució clàssica de \eqref{eq:cauchy1d}. La pregunta natural és:
+en quin sentit segueix sent $u$ una solució? La resposta ens porta de nou al
+balanç integral, que sí que té sentit sense derivar.
+
+\begin{exemple}[La comporta]\label{ex:comporta}
+Suposem que inicialment la meitat esquerra del canal està contaminada amb
+densitat constant $1$ i la dreta és neta, separades per una comporta a $x=0$:
+\[
+  g(x) = \begin{cases} 1, & x < 0, \\ 0, & x > 0. \end{cases}
+\]
+En obrir la comporta a $t=0$, el mètode de les característiques suggereix
+\[
+  u(x,t) = g(x - ct) = \begin{cases} 1, & x < ct, \\ 0, & x > ct, \end{cases}
+\]
+és a dir: la interfície entre l'aigua bruta i la neta avança cap a la dreta a
+velocitat $c$. Aquesta $u$ és discontínua al llarg de la recta $x = ct$ i, per
+tant, no és clàssica. Comprovem, però, que respecta el balanç de massa.
+
+Prenem un rectangle $(a,b) \times (p,q)$ travessat per la recta $x=ct$, de
+manera que a cada instant $s \in (p,q)$ la frontera bruta/neta és a $x = cs$
+amb $a < cs < b$. La variació de massa dins de $(a,b)$ és
+\[
+  \int_a^b u(y,q) \dd y - \int_a^b u(y,p) \dd y
+  = (cq - a) - (cp - a) = c(q-p),
+\]
+ja que $\int_a^{cs} 1 \dd y = cs - a$. D'altra banda, com que $u(a,\cdot) = 1$ i
+$u(b,\cdot) = 0$, el flux net que entra és
+\[
+  \int_p^q c\,u(a,s) \dd s - \int_p^q c\,u(b,s) \dd s = c(q-p) .
+\]
+Els dos càlculs coincideixen: es conserva la massa. Els altres tipus de
+rectangle (que no toquen la recta $x=ct$) es tracten igual, i encara més
+fàcilment.
+\end{exemple}
+
+\begin{definicio}[Solució generalitzada]
+Diem que $u$ és una \emph{solució generalitzada} de \eqref{eq:cauchy1d} si
+satisfà la formulació integral de la conservació de la massa
+\eqref{eq:balanc-const} sobre tots els intervals espacials i temporals, encara
+que $u$ no sigui derivable ni contínua.
+\end{definicio}
+
+Amb aquesta definició, $u(x,t) = g(x-ct)$ és sempre solució generalitzada, sigui
+quina sigui la regularitat de $g$; l'Exemple~\ref{ex:comporta} n'és un cas
+particular. Les solucions generalitzades reapareixeran, amb formulacions més
+sofisticades (solucions febles, distribucions), en capítols posteriors.
+
+\section{El transport lineal no homogeni: fórmula de Duhamel}\label{sec:duhamel}
+
+Afegim ara una \emph{font externa} de contaminant: una funció $f = f(x,t)$ que
+mesura la quantitat de substància injectada (o retirada, si és negativa) per
+unitat de temps al punt $x$ a l'instant $t$. El problema esdevé
+\begin{equation}\label{eq:nohomo}
+  \begin{cases}
+    u_t + b \cdot \grad u = f(x,t), & x \in \R^n, \ t > 0, \\
+    u(x,0) = g(x), & x \in \R^n .
+  \end{cases}
+\end{equation}
+
+El mètode de les característiques s'adapta sense esforç. Suposem que $u$ resol
+\eqref{eq:nohomo} i tornem a mirar-la al llarg de la direcció $(b,1)$: definim
+$\varphi(\tau) := u(x_0 + \tau b, \tau)$. Ara la derivada ja no s'anul·la, sinó
+que recull el terme font:
+\[
+  \varphi'(\tau) = b \cdot \grad u(x_0 + \tau b, \tau) + u_t(x_0 + \tau b, \tau)
+  = f(x_0 + \tau b, \tau) .
+\]
+Integrant entre $0$ i $\tau$,
+\[
+  \varphi(\tau) = \varphi(0) + \int_0^\tau f(x_0 + s b, s) \dd s
+  = g(x_0) + \int_0^\tau f(x_0 + s b, s) \dd s .
+\]
+Per a un punt $(x,t)$ prenem, com abans, $\tau = t$ i $x_0 = x - tb$, i obtenim
+la fórmula següent.
+
+\begin{proposicio}[Fórmula de Duhamel]\label{prop:duhamel}
+Siguin $b \in \R^n$, $g \in C^1(\R^n)$ i $f \in C^0(\R^n \times [0,+\infty))$
+amb $\grad_x f \in C^0(\R^n \times [0,+\infty))$. Aleshores \eqref{eq:nohomo} té
+una única solució clàssica, donada per
+\begin{equation}\label{eq:duhamel}
+  u(x,t) = g(x - tb) + \int_0^t f\bigl(x - (t-s)b,\, s\bigr) \dd s .
+\end{equation}
+\end{proposicio}
+
+\begin{proof}
+\emph{Unicitat.} Si $u_1$ i $u_2$ són dues solucions de \eqref{eq:nohomo}, la
+diferència $v := u_1 - u_2$ resol el problema homogeni
+\[
+  \begin{cases}
+    v_t + b \cdot \grad v = 0, & x \in \R^n, \ t > 0, \\
+    v(x,0) = 0, & x \in \R^n,
+  \end{cases}
+\]
+que per la Proposició~\ref{prop:eunD} té l'única solució $v \equiv 0$ (la dada inicial és nul·la).
+Per tant $u_1 = u_2$. (La deducció per característiques que hem fet just abans de
+l'enunciat també demostra la unicitat directament.)
+
+\emph{Existència.} Comprovem que \eqref{eq:duhamel} resol el problema. Escrivim
+el segon terme com $\int_0^t f(x - (t-s)b, s) \dd s$ i derivem. Respecte de $x$,
+per a cada component $x_i$,
+\[
+  \partial_{x_i} u(x,t)
+  = \partial_{x_i} g(x - tb) + \int_0^t \partial_{x_i} f\bigl(x-(t-s)b, s\bigr) \dd s,
+\]
+que és contínua gràcies a la hipòtesi $\grad_x f \in C^0$. Respecte de $t$,
+derivem el límit superior de la integral i l'integrand:
+\[
+  u_t(x,t) = -\,b \cdot \grad g(x - tb)
+  + f(x,t) - \int_0^t b \cdot \grad_x f\bigl(x-(t-s)b, s\bigr) \dd s,
+\]
+on el terme $f(x,t)$ prové del límit superior $s=t$ (aleshores l'argument és
+$x$) i la integral prové de derivar respecte de $t$ dins l'integrand. Ajuntant
+les dues expressions,
+\[
+  u_t + b \cdot \grad u
+  = \Bigl[-b\cdot\grad g(x-tb) + b\cdot\grad g(x-tb)\Bigr]
+    + f(x,t)
+    + \int_0^t \bigl[-b\cdot\grad_x f + b\cdot\grad_x f\bigr] \dd s
+  = f(x,t) .
+\]
+Finalment $u(x,0) = g(x)$, perquè la integral s'anul·la. Observem que en cap
+moment hem necessitat que $f$ sigui derivable respecte de $t$: n'hi ha prou amb
+la regularitat espacial.
+\end{proof}
+
+\section{El semigrup del transport}\label{sec:semigrup}
+
+La fórmula del cas homogeni convida a pensar l'evolució temporal com l'acció
+d'una família d'operadors. Per a cada $t \ge 0$ definim
+\[
+  T_t : C^1(\R^n) \longrightarrow C^1(\R^n), \qquad
+  (T_t g)(x) := g(x - tb),
+\]
+és a dir, $T_t g = u(\cdot, t)$, on $u$ és la solució de \eqref{eq:cauchynD} amb
+dada inicial $g$. Cada $T_t$ pren l'estat inicial i el fa avançar $t$ unitats de
+temps.
+
+\begin{proposicio}[Propietats del semigrup]\label{prop:semigrup}
+La família $\{T_t\}_{t \ge 0}$ compleix:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item cada $T_t$ és lineal;
+  \item cada $T_t$ és una isometria sobre $C^1_b(\R^n)$, l'espai de funcions
+    $C^1$ amb derivades fitades: $\norm{T_t g}_{C^1_b} = \norm{g}_{C^1_b}$;
+  \item \emph{propietat de semigrup}: $T_s \circ T_t = T_{t+s}$ per a tots
+    $t, s \ge 0$, i $T_0 = \mathrm{Id}$.
+\end{enumerate}
+\end{proposicio}
+
+\begin{proof}
+(i) La linealitat és immediata: $(T_t(\alpha g + \beta h))(x) =
+(\alpha g + \beta h)(x - tb) = \alpha (T_t g)(x) + \beta (T_t h)(x)$; també es
+podia deduir del fet que l'equació és lineal en $u$.
+
+(ii) Com que $T_t g$ és una translació de $g$, tant els valors com les derivades
+de $T_t g$ són els mateixos que els de $g$ desplaçats, i per tant en tenen el
+mateix suprem. Així $\norm{T_t g}_{C^1_b} = \norm{g}_{C^1_b}$: les translacions
+preserven la norma. En particular $T_t$ és fitat amb constant $1$.
+
+(iii) Ho demostrem de dues maneres, que il·luminen dos punts de vista diferents.
+
+\emph{Via la fórmula explícita.} Per a qualsevol $g$ i qualsevol $x$,
+\[
+  \bigl(T_s (T_t g)\bigr)(x) = (T_t g)(x - sb) = g\bigl((x - sb) - tb\bigr)
+  = g\bigl(x - (t+s)b\bigr) = (T_{t+s} g)(x) .
+\]
+
+\emph{Via la unicitat.} Aquest segon argument no fa servir la forma tancada i
+és el que es generalitza a altres equacions. La propietat de semigrup reflecteix
+que l'equació és \emph{autònoma}: no depèn explícitament del temps, i per tant
+és invariant per translacions temporals. En detall, sigui $u(x,t)$ la solució
+amb dada inicial $g$, de manera que $T_{t+s} g = u(\cdot, t+s)$ i
+$T_t g = u(\cdot, t)$. Considerem el problema homogeni amb dada inicial
+$u(\cdot, t)$. Per una banda, la seva solució avaluada al temps $s$ és
+$T_s(T_t g)$. Per l'altra, la funció $v(x,r) := u(x, r + t)$ resol el mateix
+problema, ja que $v_r + b\cdot\grad v = u_t + b\cdot\grad u = 0$ i
+$v(x,0) = u(x,t)$. Per la unicitat (Proposició~\ref{prop:eunD}), les dues
+solucions coincideixen, i avaluant a $r = s$,
+\[
+  \bigl(T_s(T_t g)\bigr)(x) = v(x,s) = u(x, t+s) = (T_{t+s} g)(x) . \qedhere
+\]
+\end{proof}
+
+\subsection{Duhamel en llenguatge de semigrup}
+
+La fórmula de Duhamel \eqref{eq:duhamel} admet una reescriptura compacta amb el
+semigrup. El primer sumand és $g(x - tb) = (T_t g)(x)$, i dins la integral
+reconeixem $f(x - (t-s)b, s) = \bigl(T_{t-s} f(\cdot, s)\bigr)(x)$. Per tant
+\begin{equation}\label{eq:duhamel-semi}
+  u(\cdot, t) = T_t g + \int_0^t T_{t-s}\, f(\cdot, s) \dd s .
+\end{equation}
+La lectura és transparent: la font injectada a l'instant $s$, $f(\cdot, s)$,
+actua com una nova dada inicial que després es deixa evolucionar durant el temps
+restant $t - s$ mitjançant $T_{t-s}$; sumant (integrant) totes aquestes
+contribucions al llarg de $s \in [0,t]$ s'obté l'estat a l'instant $t$.
+
+\section{EDPs contra EDOs}\label{sec:edp-edo}
+
+La forma \eqref{eq:duhamel-semi} és exactament la que apareix a la teoria de les
+equacions diferencials ordinàries lineals. Val la pena comparar sistemàticament
+els dos móns, perquè el paral·lelisme és sorprenent i les diferències són
+instructives. Escrivim les EDPs de transport com equacions d'evolució
+\[
+  u_t = A u + \cdots, \qquad A := -\,b \cdot \grad,
+\]
+i les comparem amb el sistema d'EDOs $\dot z = A z + \cdots$ amb $A$ una matriu
+$m \times m$.
+
+\subsection{Cas lineal homogeni}
+
+\emph{EDO.} Per a $\dot z = A z$, $z(0) = g \in \R^m$, la solució és
+$z(t) = e^{tA} g = \sum_{k \ge 0} \frac{t^k}{k!} A^k g$. Aquesta sèrie convergeix
+perquè, amb la norma d'operador $\abs{A} := \sup_{g \ne 0} \abs{Ag}/\abs{g}$
+(finita en dimensió finita), les sumes parcials
+$S_N := \sum_{k=0}^N \frac{t^k}{k!} A^k g$ formen una successió de Cauchy:
+\[
+  \abs{S_N - S_M} \le \sum_{k=M+1}^N \frac{\abs{t}^k}{k!} \abs{A}^k \abs{g}
+  \xrightarrow[\;M,N \to \infty\;]{} 0 .
+\]
+El flux $T_t := e^{tA}$ és el semigrup associat.
+
+\emph{EDP.} Amb la font nul·la, el transport s'escriu $u_t = A u$ amb
+$A = -b\cdot\grad$. Aquí la construcció de $e^{tA}$ topa amb obstacles:
+\begin{itemize}
+  \item \textbf{L'operador baixa la regularitat.} Si $g \in C^d_b(\R^n)$,
+    aleshores $Ag = -b\cdot\grad g \in C^{d-1}_b(\R^n)$ però potser no a
+    $C^d_b$. Per tant $A$ no envia cap espai $C^d_b$ en si mateix, i no podem
+    iterar $A^k$ dins d'un mateix espai per formar la sèrie.
+  \item \textbf{No hi ha norma d'operador finita.} Si intentem treballar a
+    $C^\infty_b(\R^n)$ perquè $A$ hi tingui sentit iterat, cap norma raonable no
+    fa $\abs{A} < \infty$. Per exemple, en $n = 1$ amb $g_k(x) = \sin(kx)$ tenim
+    $A^2 g_k = -b^2 k^2 g_k$, de manera que $\abs{A^2} \ge b^2 k^2 \to \infty$;
+    però $\abs{A^2} \le \abs{A}^2$ obligaria $\abs{A}$ a ser infinit. L'argument
+    de Cauchy s'ensorra.
+\end{itemize}
+La sortida no és forçar la construcció exponencial, sinó reconèixer que
+\emph{ja tenim} el semigrup: el mètode de les característiques ens ha donat
+$(T_t g)(x) = g(x - tb)$ sense passar per cap sèrie, i la
+Proposició~\ref{prop:semigrup} en garanteix les propietats. A més $T_t$
+envia $C^d_b(\R^n)$ en si mateix i és lineal i fitat, cosa que $e^{tA}$ no
+sabia oferir.
+
+\subsection{Cas lineal no homogeni}
+
+\emph{EDO.} Per a $\dot z = A z + f(t)$, $z(0) = g$, el mètode de variació de les
+constants dóna
+\[
+  z(t) = e^{tA} g + \int_0^t e^{(t-s)A} f(s) \dd s = T_t g + \int_0^t T_{t-s} f(s) \dd s .
+\]
+
+\emph{EDP.} La fórmula de Duhamel \eqref{eq:duhamel-semi} té \emph{exactament} la
+mateixa forma, amb $T_t h = h(\cdot - tb)$ actuant sobre $C^1_b(\R^n)$. La
+diferència és només qui és $T_t$: una exponencial de matriu en un cas, un
+operador de translació en l'altre.
+
+\subsection{Cas no lineal}
+
+\emph{EDO.} Per a $\dot z = F(z)$, $z(0) = g$, amb $F$ localment Lipschitz, el
+mètode de Picard reformula el problema com un punt fix:
+\[
+  z(t) = g + \int_0^t F(z(s)) \dd s =: N[z](t),
+\]
+i $N$ és una contracció sobre $C^0([-t_0, t_0])$ si $t_0$ és prou petit; el
+teorema del punt fix de Banach en dóna existència i unicitat locals. Si es vol
+imitar l'estructura de semigrup, s'escriu $F(z) = Az + G(z)$ amb
+$G(z) := F(z) - Az$ i, inspirant-se en la variació de constants,
+\[
+  z(t) = T_t g + \int_0^t T_{t-s}\, G(z(s)) \dd s =: N[z](t), \qquad T_t := e^{tA},
+\]
+que segueix sent contracció perquè $G$ és localment Lipschitz.
+
+\emph{EDP.} Considerem $u_t + b\cdot\grad u = G[u]$, $u(\cdot,0) = g$, amb $G$
+localment Lipschitz. Aquí es veu per què cal el semigrup:
+\begin{itemize}
+  \item \textbf{Picard directe falla.} Escriure
+    $u(\cdot,t) = g + \int_0^t \bigl[A u(\cdot,s) + G[u](\cdot,s)\bigr] \dd s$
+    no serveix, perquè l'operador $A = -b\cdot\grad$ torna a baixar un grau de
+    regularitat i l'aplicació resultant no envia $C^0([-t_0,t_0]; C^d_b)$ en si
+    mateix; no pot ser contracció.
+  \item \textbf{Duhamel sí que funciona.} En canvi, amb el semigrup
+    $T_t h = h(\cdot - tb)$, que és lineal i fitat (i per tant globalment
+    Lipschitz), l'aplicació
+    \[
+      N[u](x,t) := (T_t g)(x) + \int_0^t \bigl(T_{t-s}\, G[u](\cdot, s)\bigr)(x) \dd s
+    \]
+    sí que envia $C^1_b(\R^n \times [-t_0, t_0])$ en si mateix, i és contracció
+    per a $t_0$ petit. El punt fix $u = N[u]$ és el candidat a solució (cal
+    verificar-ne, a part, la regularitat $C^1$).
+\end{itemize}
+
+\begin{definicio}[Solució en sentit integral]
+Diem que $u$ és \emph{solució en sentit integral} de
+$u_t + b\cdot\grad u = G[u]$, $u(\cdot, 0) = g$, si
+\[
+  u(x,t) = (T_t g)(x) + \int_0^t \bigl(T_{t-s}\, G[u](\cdot, s)\bigr)(x) \dd s,
+  \qquad (T_t h)(x) = h(x - tb) .
+\]
+\end{definicio}
+
+\section{Transport amb velocitat variable}\label{sec:velvar}
+
+Fins ara la velocitat del corrent era una constant. És natural permetre que
+depengui del punt (per exemple, el contaminant baixa més ràpid on el pendent del
+terreny és més pronunciat) i, més en general, també del temps (el terreny
+s'erosiona). Escrivim doncs $c = c(x,t)$ per a la velocitat al punt $x$ a
+l'instant $t$, tornant al model unidimensional $u = u(x,t)$.
+
+L'EDP surt del mateix balanç de massa que abans, però ara el flux als extrems
+és $(c\,u)(x,s)$ en lloc de $c\,u(x,s)$:
+\[
+  \int_x^{x+h} u(y,t+\tau) \dd y - \int_x^{x+h} u(y,t) \dd y
+  = \int_t^{t+\tau} (c\,u)(x,s) \dd s - \int_t^{t+\tau} (c\,u)(x+h,s) \dd s .
+\]
+Dividint per $h\tau$ i fent $h, \tau \to 0$ obtenim $u_t = -(c\,u)_x$, és a dir,
+en \emph{forma conservativa} i, desplegant la derivada del producte, en
+\emph{forma no conservativa}:
+\begin{equation}\label{eq:velvar}
+  u_t + \bigl(c(x,t)\,u\bigr)_x = u_t + c(x,t)\,u_x + c_x(x,t)\,u = 0 .
+\end{equation}
+El terme addicional $c_x\, u$ recull que un corrent que accelera o frena
+concentra o dilueix el contaminant.
+
+\subsection{Conservació de la massa total}
+
+\begin{proposicio}[Massa total constant, cas $c$ constant]
+Sigui $c \in \R$ i $g \in C^1(\R) \cap L^1(\R)$. Aleshores la solució
+$u(x,t) = g(x - ct)$ de \eqref{eq:cauchy1d} té massa total constant:
+$\int_\R u(x,t) \dd x = \int_\R g$ per a tot $t \ge 0$.
+\end{proposicio}
+
+\begin{proof}
+Amb el canvi de variable $y = x - ct$ (que té jacobià $1$),
+\[
+  \int_\R u(x,t) \dd x = \int_\R g(x - ct) \dd x = \int_\R g(y) \dd y ,
+\]
+independent de $t$.
+\end{proof}
+
+Aquesta prova depèn de la forma explícita de la solució. En el cas de velocitat
+variable no en tenim, però la conservació de la massa total encara es pot
+observar treballant directament amb l'EDP, mitjançant un càlcul formal.
+
+\begin{proposicio}[Massa total constant, cas general]\label{prop:massa-var}
+Sigui $u$ una solució prou regular i decreixent a l'infinit de
+\eqref{eq:velvar}. Aleshores $\int_\R u(x,t) \dd x$ és constant en el temps.
+\end{proposicio}
+
+\begin{proof}[Prova formal]
+Sigui $E(t) := \int_\R u(x,t) \dd x$. Derivant sota el signe integral i fent
+servir l'equació,
+\[
+  E'(t) = \int_\R u_t(x,t) \dd x = -\int_\R (c\,u)_x(x,t) \dd x
+  = -\lim_{R \to \infty} \bigl[\,c(x,t)\,u(x,t)\,\bigr]_{x=-R}^{x=R} .
+\]
+Si $c(x,t)\,u(x,t) \to 0$ quan $x \to \pm\infty$ (per a cada $t$), el terme de
+vora s'anul·la i $E'(t) = 0$, d'on $\int_\R u(\cdot, t) = E(t) = E(0) = \int_\R g$.
+\end{proof}
+
+\begin{observacio}[Què cal per fer-ho rigorós]
+El càlcul anterior és formal perquè hem donat per bones tres coses:
+(i) que $u(\cdot,t)$ i $u_t(\cdot,t)$ són integrables; (ii) que es pot derivar
+sota el signe integral; i (iii) que $c(x,t)\,u(x,t) \to 0$ a l'infinit. Es pot
+demostrar, i no ho farem, que aquests tres ingredients queden garantits, sense
+necessitat de la forma explícita de la solució, si per exemple
+$g \in C^1_c(\R)$ (de suport compacte) i $c \in C^2_b(\R^2)$.
+\end{observacio}
+
+\section{Equacions quasilineals de primer ordre}\label{sec:quasi}
+
+El terme $c_x\,u$ de \eqref{eq:velvar} ja ens ha tret de la comoditat del cas
+constant. Si a més la velocitat depèn de la mateixa concentració (com quan
+l'erosió que provoca el corrent depèn de la quantitat de contaminant),
+$c = c(x,t,u)$, l'equació passa a ser \emph{no lineal} en $u$. Formalitzem la
+classe d'equacions on encara podem operar amb el mètode de les característiques.
+
+\begin{definicio}[Equació quasilineal]
+Una equació de primer ordre $F(x,t,u,u_t,\grad u) = 0$, amb $u = u(x,t)$, és
+\emph{quasilineal} si és lineal respecte de les derivades $u_t$ i $\grad u$,
+encara que pugui ser no lineal en $x$, $t$ i $u$.
+\end{definicio}
+
+\begin{exemple}
+El transport amb velocitat dependent de la concentració,
+$u_t + (c(x,t,u)\,u)_x = 0$, és quasilineal: desplegant la derivada,
+\[
+  u_t + c_x(x,t,u)\,u + \bigl(c_u(x,t,u)\,u + c(x,t,u)\bigr) u_x = 0,
+\]
+que és lineal en $u_t$ i $u_x$ però no en $u$.
+\end{exemple}
+
+\subsection{Interpretació geomètrica (cas 2D)}
+
+Estudiem el cas de dues variables independents, que anomenarem $x$ i $y$ (abans
+$y$ feia el paper del temps). Volem resoldre
+\begin{equation}\label{eq:quasi}
+  \begin{cases}
+    a(x,y,u)\,u_x + b(x,y,u)\,u_y = c(x,y,u), & (x,y) \in \Omega, \\
+    u = g & \text{sobre } \Gamma \subseteq \partial\Omega,
+  \end{cases}
+\end{equation}
+amb $g$ donada sobre una part $\Gamma$ de la frontera. Associem a l'equació el
+\emph{camp vectorial} de $\R^3$
+\[
+  X(x,y,z) = \bigl(a(x,y,z),\, b(x,y,z),\, c(x,y,z)\bigr) .
+\]
+La clau és mirar la gràfica de la solució, la superfície
+$\{(x,y,u(x,y)) : (x,y) \in \Omega\} \subset \R^3$. Els seus vectors tangents en
+un punt són $t_1 = (1,0,u_x)$ i $t_2 = (0,1,u_y)$, de manera que un vector normal
+és $\nu = t_1 \times t_2 = (-u_x, -u_y, 1)$. Aleshores
+\[
+  X \cdot \nu = -a\,u_x - b\,u_y + c ,
+\]
+i \eqref{eq:quasi} equival exactament a $X \cdot \nu = 0$. Dit d'una altra
+manera:
+\begin{center}
+\emph{resoldre \eqref{eq:quasi} és trobar una superfície, la gràfica de $u$, que
+sigui tangent al camp $X$ en cada punt.}
+\end{center}
+Aquesta és una condició purament geomètrica, i suggereix construir la superfície
+teixint-la amb corbes que segueixin el camp $X$.
+
+\subsection{El mètode de les característiques}
+
+Parametritzem la corba de dades $\Gamma$ per $s \mapsto (\alpha(s), \beta(s))$,
+$s \in I$. Per a cada $s$, seguim la corba integral del camp $X$ que arrenca del
+punt de la gràfica situat sobre $(\alpha(s), \beta(s))$. És a dir, resolem el
+\emph{sistema característic}
+\begin{equation}\label{eq:sistchar}
+  \begin{cases}
+    \dfrac{\dd}{\dd\tau} \Psi(s,\tau) = X\bigl(\Psi(s,\tau)\bigr), \\[4pt]
+    \Psi(s,0) = \bigl(\alpha(s),\, \beta(s),\, g(\alpha(s), \beta(s))\bigr) .
+  \end{cases}
+\end{equation}
+Escrivim $\Psi(s,\tau) = (x(s,\tau), y(s,\tau), z(s,\tau))$ i separem les dues
+primeres components, que anomenem
+$\Psi_\Omega(s,\tau) = (x(s,\tau), y(s,\tau))$. La corba $\tau \mapsto \Psi(s,\tau)$
+viu a $\R^3$ (sobre la futura gràfica), mentre que la seva projecció
+$\tau \mapsto \Psi_\Omega(s,\tau)$ és la \emph{corba característica} al pla.
+
+En moure $s$ per $I$, la família de corbes $\{\Psi(s,\cdot)\}$ escombra una
+superfície tangent a $X$. Definim la candidata a solució exigint que la seva
+gràfica sigui aquesta superfície:
+\begin{equation}\label{eq:usol}
+  u(x,y) := z(s,\tau) \quad\text{on } (x,y) = \Psi_\Omega(s,\tau),
+  \qquad\text{és a dir}\qquad u = z \circ \Psi_\Omega^{-1},
+\end{equation}
+suposant que $\Psi_\Omega$ és invertible localment.
+
+\begin{proposicio}[La fórmula característica resol l'EDP]\label{prop:char-resol}
+Si $\Psi_\Omega$ és invertible en un entorn de $(s_0, 0)$, aleshores la funció
+$u$ definida per \eqref{eq:usol} satisfà la condició de contorn $u = g$ sobre
+$\Gamma$ i l'equació \eqref{eq:quasi}.
+\end{proposicio}
+
+\begin{proof}
+\emph{Condició de contorn.} Si $(x,y) \in \Gamma$, aleshores
+$(x,y) = (\alpha(s), \beta(s)) = \Psi_\Omega(s,0)$ per a algun $s$, d'on
+$\Psi_\Omega^{-1}(x,y) = (s,0)$ i, per \eqref{eq:usol},
+\[
+  u(x,y) = z(s,0) = g(\alpha(s), \beta(s)) = g(x,y) .
+\]
+
+\emph{L'equació.} Derivem $u$ al llarg d'una corba característica i comparem dos
+càlculs de la mateixa derivada. D'una banda, per la definició \eqref{eq:usol} de
+$u$ (que fa $u(\Psi_\Omega(s,\tau)) = z(s,\tau)$) i pel sistema
+\eqref{eq:sistchar},
+\[
+  \frac{\dd}{\dd\tau}\, u\bigl(\Psi_\Omega(s,\tau)\bigr)
+  = \frac{\dd}{\dd\tau}\, z(s,\tau)
+  = c\bigl(x(s,\tau), y(s,\tau), z(s,\tau)\bigr)
+  = c\bigl(x, y, u(x,y)\bigr) .
+\]
+De l'altra, per la regla de la cadena i altre cop per \eqref{eq:sistchar},
+\[
+  \frac{\dd}{\dd\tau}\, u\bigl(\Psi_\Omega(s,\tau)\bigr)
+  = u_x\, \frac{\dd x}{\dd\tau} + u_y\, \frac{\dd y}{\dd\tau}
+  = u_x\, a(x,y,z) + u_y\, b(x,y,z)
+  = a(x,y,u)\,u_x + b(x,y,u)\,u_y .
+\]
+Igualant les dues expressions s'obté
+$a(x,y,u)\,u_x + b(x,y,u)\,u_y = c(x,y,u)$, que és \eqref{eq:quasi}.
+\end{proof}
+
+\subsection{Invertibilitat i punts no característics}
+
+Tot depèn, doncs, de la invertibilitat local de $\Psi_\Omega$, i el teorema de
+la funció inversa demana que el jacobià no s'anul·li. Escrivim
+$\gamma(s) := g(\alpha(s), \beta(s))$ i avaluem $D\Psi_\Omega$ a $\tau = 0$. La
+columna de $\partial_s$ és, a $\tau = 0$, la derivada de la corba de dades:
+$\partial_s x|_{\tau=0} = \alpha'(s)$, $\partial_s y|_{\tau=0} = \beta'(s)$. La
+columna de $\partial_\tau$ és el camp: per \eqref{eq:sistchar},
+$\partial_\tau x = a(\Psi)$, $\partial_\tau y = b(\Psi)$. Així
+\[
+  D\Psi_\Omega(s_0, 0) =
+  \begin{pmatrix} \alpha'(s_0) & a \\ \beta'(s_0) & b \end{pmatrix},
+  \qquad
+  \det D\Psi_\Omega(s_0, 0) \ne 0
+  \iff
+  \begin{vmatrix} \alpha' & a \\ \beta' & b \end{vmatrix} \ne 0 \text{ a } s_0,
+\]
+on $a, b$ estan avaluats a $(\alpha(s_0), \beta(s_0), \gamma(s_0))$.
+
+\begin{definicio}[Punt no característic]
+Un punt $p = (\alpha(s_0), \beta(s_0)) \in \partial\Omega$ és \emph{no
+característic} per a \eqref{eq:quasi} si
+$\alpha'(s_0)\, b - \beta'(s_0)\, a \ne 0$. Geomètricament, això vol dir que el
+vector $(a,b)$ (la projecció del camp al pla) \emph{no és paral·lel} al vector
+tangent $(\alpha', \beta')$ a $\partial\Omega$: la característica creua la
+frontera transversalment, en lloc de fregar-la.
+\end{definicio}
+
+\begin{proposicio}[Existència i unicitat local]\label{prop:eu-quasi}
+Siguin $a, b, c \in C^1(\R^3)$, $\Omega \subset \R^2$ un domini amb frontera de
+classe $C^1$, $g \in C^1(\partial\Omega)$ i $p \in \partial\Omega$ un punt no
+característic. Aleshores existeix un entorn $\mathcal{U}$ de $p$ tal que
+\eqref{eq:quasi} té una única solució clàssica $u \in C^1(\mathcal{U} \cap \overline\Omega)$.
+\end{proposicio}
+
+\begin{proof}
+Com que els coeficients $a, b, c$ són $C^1$, el teorema de Picard i el de la
+dependència $C^1$ respecte de les condicions inicials i els paràmetres donen que
+la solució $\Psi$ del sistema \eqref{eq:sistchar} és de classe $C^1$ en
+$(s,\tau)$. Com que $p$ és no característic, $\det D\Psi_\Omega(s_0, 0) \ne 0$, i
+pel teorema de la funció inversa $\Psi_\Omega$ és un difeomorfisme $C^1$ d'un
+entorn de $(s_0, 0)$ sobre un entorn $\mathcal{U}$ de $p$. Aleshores
+$u = z \circ \Psi_\Omega^{-1}$ és $C^1$ i, per la
+Proposició~\ref{prop:char-resol}, resol \eqref{eq:quasi} amb la dada de contorn.
+La unicitat prové de la unicitat de solució del sistema d'EDOs
+\eqref{eq:sistchar}: qualsevol solució clàssica ha de ser constant al llarg de
+les corbes característiques amb el valor prescrit per la dada, cosa que la
+determina unívocament sobre $\mathcal{U}$.
+\end{proof}
+
+\subsection{El transport homogeni com a cas particular}
+
+Val la pena comprovar que aquest formalisme conté el problema
+\eqref{eq:cauchy1d} amb què vam començar. Prenem $y \equiv t$,
+$\Omega = \R \times (0, +\infty)$, $\Gamma = \R \times \{0\}$, la
+parametrització $(\alpha(s), \beta(s)) = (s, 0)$ i el camp constant
+$X(x,t,z) = (c, 1, 0)$. El sistema característic \eqref{eq:sistchar} és
+\[
+  \begin{cases}
+    \dot x = c, & x(s,0) = s, \\
+    \dot t = 1, & t(s,0) = 0, \\
+    \dot z = 0, & z(s,0) = g(s),
+  \end{cases}
+  \qquad\Longrightarrow\qquad
+  \begin{cases}
+    x(s,\tau) = c\tau + s, \\
+    t(s,\tau) = \tau, \\
+    z(s,\tau) = g(s) .
+  \end{cases}
+\]
+Invertint $\Psi_\Omega$: de $x = c\tau + s$ i $t = \tau$ surt
+$(s, \tau) = (x - ct, t)$, i per tant
+\[
+  u(x,t) = z(x - ct, t) = g(x - ct),
+\]
+que recupera \eqref{eq:sol1d}. La funció $\varphi(\tau) = u(x_0 + c\tau, \tau)$
+de la Proposició~\ref{prop:eu1d} no és res més que $z(s, \tau)$ al llarg de la
+característica.
+
+\begin{observacio}[Regió de validesa]
+La solució només es pot construir a la part del pla que arriben les
+característiques que surten de $\Gamma$; aquesta regió pot no ser tot $\R^2$. En
+el cas lineal homogeni $a\,u_x + b\,u_y = 0$ tenim $c = 0$, de manera que
+$\frac{\dd}{\dd\tau} u(\Psi_\Omega) = 0$ i \emph{$u$ és constant sobre cada
+característica}. Si $\Gamma$ talla totes les característiques una sola vegada
+(cada una porta un únic valor de la dada), s'obté una solució global; per
+exemple $u(x,y) = g(x - y)$ resol $u_x + u_y = 0$ amb dada sobre
+$\R \times \{0\}$. En canvi, si un punt és característic, la dada pot ser
+incompatible: per a $u_x = 0$ amb $u(x,0) = x^2$ no hi ha solució, perquè les
+característiques són horitzontals (les rectes $\{y = \text{const}\}$) i la corba
+de dades $\{y = 0\}$ és ella mateixa una característica; imposar-hi valors
+diferents ($x^2$) al llarg d'una mateixa característica és contradictori. I si la dada sobre la frontera no és constant,
+pot existir solució en un entorn de $\partial\Omega$ però no a tot $\Omega$:
+per exemple $u(x,y) = x / \sqrt{x^2 + y^2}$ resol $x\,u_x + y\,u_y = 0$ a la
+corona $0 < x^2 + y^2 < 1$.
+\end{observacio}
+
+\section{L'equació de Burgers i els xocs}
+
+L'exemple més cèlebre de transport quasilineal és aquell en què la velocitat
+advectiva coincideix amb la mateixa incògnita, $c = u$ en la forma no
+conservativa $u_t + c\,u_x = 0$: l'\textbf{equació de Burgers}
+\begin{equation}\label{eq:burgers}
+  \begin{cases}
+    u_t + u\,u_x = 0, & x \in \R, \ t > 0, \\
+    u(x,0) = g(x), & x \in \R .
+  \end{cases}
+\end{equation}
+Cada porció de fluid es propaga amb una velocitat igual al valor que hi pren
+$u$, i és precisament aquesta autointeracció la que genera fenòmens nous.
+
+\subsection{Característiques}
+
+El camp associat és $X = (z, 1, 0)$ i el sistema característic, amb la
+parametrització $(\alpha(s), \beta(s)) = (s, 0)$, és
+\[
+  \begin{cases}
+    \dot x = z, & x(0) = s, \\
+    \dot t = 1, & t(0) = 0, \\
+    \dot z = 0, & z(0) = g(s) .
+  \end{cases}
+\]
+De les dues últimes equacions, $t = \tau$ i $z \equiv g(s)$; substituint a la
+primera, $\dot x = g(s)$, que amb $x(0) = s$ dóna
+\begin{equation}\label{eq:burgers-char}
+  x(t) = g(s)\, t + s .
+\end{equation}
+Al llarg d'aquesta recta, la solució val $u(x(t), t) = g(s)$. En el pla $(x,t)$
+(amb $t$ vertical), la característica que emana de $(s,0)$ és, doncs, una recta
+de pendent $1/g(s)$: com més gran és $g(s)$, més tombada està la recta, perquè
+aquell tros de fluid es mou més de pressa.
+
+\subsection{Formació de xocs}
+
+Aquí apareix el perill. Dos punts inicials diferents $s_0 < s_1$ generen dues
+característiques que, per \eqref{eq:burgers-char}, transporten els valors
+$g(s_0)$ i $g(s_1)$.
+
+\begin{itemize}
+  \item Si $g$ és \textbf{creixent} ($g(s_0) < g(s_1)$), la característica de la
+    dreta va més ràpida que la de l'esquerra, de manera que les rectes es van
+    separant i no es tallen mai per a $t > 0$. Per cada punt del semiplà passa
+    exactament una característica, i la solució existeix per a tot temps positiu.
+  \item Si $g$ és \textbf{decreixent} en algun tram ($g(s_0) > g(s_1)$ amb
+    $s_0 < s_1$), la característica de l'esquerra és més ràpida i acaba
+    atrapant la de la dreta: es tallen en un punt $(x^*, t^*)$ amb $t^* > 0$.
+    En aquest punt l'equació exigiria alhora
+    \[
+      u(x^*, t^*) = g(s_0) \quad\text{i}\quad u(x^*, t^*) = g(s_1),
+    \]
+    dos valors diferents, cosa impossible.
+\end{itemize}
+
+\begin{definicio}[Xoc]
+El punt on es tallen dues corbes característiques s'anomena \emph{xoc} (shock).
+Als xocs la solució clàssica de l'EDP pot no existir, perquè la mateixa equació
+força $u$ a prendre dos valors diferents en un mateix punt.
+\end{definicio}
+
+\begin{observacio}
+La formació de xocs és una obstrucció genuïna, no un defecte del mètode: mostra
+que fins i tot amb dades $g$ perfectament regulars una equació quasilineal pot
+deixar de tenir solució clàssica en temps finit. Per continuar més enllà del
+xoc cal ampliar el concepte de solució (solucions febles amb condicions
+d'entropia), qüestió que queda fora d'aquest capítol.
+\end{observacio}
+
+\section{Característiques contra punt fix}
+
+Tancem el capítol comparant les dues estratègies de resolució que han aparegut,
+sobre el transport no lineal
+\begin{equation}\label{eq:nolineal}
+  \begin{cases}
+    u_t + c\,u_x = G[u], & x \in \R, \ t > 0, \\
+    u(x,0) = g(x), & x \in \R .
+  \end{cases}
+\end{equation}
+Segons qui sigui $G$, tenim dues eines per garantir existència i unicitat:
+(a) el mètode de les característiques i (b) el mètode del punt fix, via el
+semigrup de $\partial_t + c\,\partial_x$ i la fórmula de Duhamel.
+
+\begin{exemple}[{Cas local: $G[u] = 1 + u^2$}]
+Aquí (b) només assegura solució per a temps petits i no en dóna forma explícita,
+mentre que (a) la resol completament. El sistema característic és
+\[
+  \begin{cases}
+    \dot x = c, & x(0) = s, \\
+    \dot t = 1, & t(0) = 0, \\
+    \dot z = 1 + z^2, & z(0) = g(s),
+  \end{cases}
+\]
+d'on $x = ct + s$, $t = \tau$ i $s = x - ct$. L'EDO en $z$ se separa:
+\[
+  \int_0^\tau \frac{\dot z}{1 + z^2} \dd r = \tau
+  \implies \arctan z(\tau) - \arctan g(s) = \tau
+  \implies z(\tau) = \tan\bigl(\tau + \arctan g(s)\bigr) .
+\]
+Per tant la solució explícita és
+\[
+  u(x,t) = \tan\bigl(t + \arctan g(x - ct)\bigr) .
+\]
+A més, (a) permet identificar la regió més gran de $\R^2$ on $u$ té sentit
+(mentre l'argument de la tangent no arribi a $\pi/2$).
+\end{exemple}
+
+\begin{exemple}[{Cas no local: $G[u](x,t) = u(0,t)^2$}]
+Ara el segon membre a $(x,t)$ depèn del valor de $u$ en un altre punt, $x=0$.
+El mètode de les característiques (a) \emph{no es pot fer servir}: en seguir la
+característica que passa per $(x,t)$ no podem escriure una EDO tancada per a $z$,
+perquè hi apareix informació de fora de la corba. En canvi, el punt fix (b)
+funciona perfectament, perquè treballa amb la solució sencera $u(\cdot, s)$ a
+cada instant i li és igual que $G$ sigui local o no. El mateix passa amb
+exemples lineals però no locals, com $G[u](x,t) = u(0,t)$ o
+$G[u](x,t) = \int_0^1 u(y,t) \dd y$.
+\end{exemple}
+
+\begin{observacio}[Balanç]
+Quan l'equació és local, les característiques donen la descripció més precisa,
+sovint una fórmula explícita, i deixen veure la regió de validesa i la formació
+de singularitats. Ara bé, requereixen localitat i, en general, no disposem d'un
+semigrup fora del cas $\partial_t + c\,\partial_x$, de manera que per a equacions
+quasilineals el punt fix es fa difícil d'implementar. El punt fix, en canvi, és
+robust davant la no localitat però, típicament, només dóna existència local en
+el temps i cap forma tancada. La moral: \emph{sempre que es pugui aplicar el
+mètode de les característiques, val la pena; quan no (per exemple, per no
+localitat), el punt fix hi és com a alternativa}.
+\end{observacio}

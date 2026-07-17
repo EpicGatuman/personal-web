@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Geist, Spectral, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { Grain } from "@/components/grain";
+import { LocaleProvider } from "@/lib/i18n";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -9,10 +9,10 @@ const geistSans = Geist({
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+const spectral = Spectral({
+  variable: "--font-spectral",
   subsets: ["latin"],
-  weight: ["400"],
+  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -24,32 +24,28 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://matias.dev"),
-  title: "Matías, operator, builder, automator",
+  metadataBase: new URL("https://matiasmora.dev"),
+  title: "Matías Mora Molina, Mathematics & Data Science",
   description:
-    "Personal site of Matías. Building at the intersection of AI tooling, agentic systems, and operations.",
+    "Mathematician and data scientist at CFIS-UPC Barcelona, working at the seam of probability, optimization, and real systems.",
   openGraph: {
-    title: "Matías, operator, builder, automator",
+    title: "Matías Mora Molina, Mathematics & Data Science",
     description:
-      "Personal site of Matías. Building at the intersection of AI tooling, agentic systems, and operations.",
+      "Mathematician and data scientist at CFIS-UPC Barcelona, working at the seam of probability, optimization, and real systems.",
     type: "website",
-    locale: "en_US",
   },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      className={`${geistSans.variable} ${spectral.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-bg text-fg">
-        <Grain />
-        {children}
+        <LocaleProvider>{children}</LocaleProvider>
       </body>
     </html>
   );

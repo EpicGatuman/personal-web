@@ -1,0 +1,903 @@
+\chapter{Integració. Teorema de Cauchy}
+
+La integració de funcions de variable complexa sobre corbes és, en molts
+aspectes, un cas particular de la integral de línia que ja coneixem del càlcul
+de diverses variables. El que la fa especial és el comportament de les funcions
+holomorfes: la seva rigidesa analítica es tradueix en propietats integrals molt
+fortes. La peça central d'aquest capítol és el \emph{teorema de Cauchy}, del
+qual demostrarem una primera versió. Tot i la seva formulació modesta (la
+integral d'una funció holomorfa sobre un contorn tancat s'anul·la, sota
+hipòtesis topològiques adequades), en derivarem un bon nombre d'aplicacions, i
+serà la llavor de resultats posteriors com la fórmula integral de Cauchy o el
+teorema fonamental de l'àlgebra.
+
+\section{Corbes a $\C$}
+
+\begin{definicio}[Corba parametritzada]
+Una \textbf{corba parametritzada} a $\C$ és una aplicació contínua
+\[
+  \gamma:[a,b]\to\C .
+\]
+La seva \textbf{imatge} $\gamma([a,b])\subset\C$ és el que anomenem la
+\textbf{corba} pròpiament dita. Convé distingir la corba parametritzada, que és
+una aplicació, de l'objecte geomètric a $\C$ que n'és la imatge: una mateixa
+corba geomètrica admet moltes parametritzacions.
+\end{definicio}
+
+Direm que la corba és \textbf{tancada} si $\gamma(a)=\gamma(b)$, és a dir, si
+els seus extrems coincideixen. Direm que és \textbf{simple} si $\gamma$ és
+injectiva, llevat potser dels extrems en el cas tancat; geomètricament, una
+corba simple no es talla a ella mateixa.
+
+\subsection{Reparametritzacions}
+
+\begin{definicio}[Reparametrització]
+Una \textbf{reparametrització} d'una corba $\gamma:[a,b]\to\C$ és una corba de
+la forma
+\[
+  \gamma_1(t)=\gamma(\varphi(t)),\qquad \gamma_1=\gamma\circ\varphi,
+\]
+on $\varphi:[c,d]\to[a,b]$ és una funció contínua i bijectiva. Dues corbes
+parametritzades s'anomenen \textbf{equivalents} si una és una reparametrització
+de l'altra; en particular tenen la mateixa imatge.
+\end{definicio}
+
+Fem algunes observacions elementals però útils.
+
+\begin{itemize}
+\item Qualsevol interval $[a,b]$ es transporta a $[0,1]$ mitjançant l'afinitat
+  bijectiva $\varphi(t)=(t-a)/(b-a)$. Per tant tota corba és equivalent a una
+  definida sobre $[0,1]$, i sovint donarem per fet aquest domini.
+\item \textbf{Orientació.} Entenem sempre una corba recorreguda en el sentit
+  dels valors creixents del paràmetre, de $a$ cap a $b$, d'acord amb
+  l'orientació natural de $\R$.
+\item \textbf{Corba oposada.} La corba $-\gamma$ definida per
+  \[
+    (-\gamma)(t)=\gamma(a+b-t),\qquad t\in[a,b],
+  \]
+  recorre la mateixa imatge que $\gamma$ però en sentit contrari.
+\item Una reparametrització $\gamma\circ\varphi$ és \textbf{positiva} si
+  $\varphi$ és creixent (conserva l'orientació) i \textbf{negativa} si $\varphi$
+  és decreixent (la inverteix).
+\end{itemize}
+
+\subsection{Corbes llises i contorns}
+
+\begin{definicio}[Diferenciabilitat]
+La corba $\gamma$ és \textbf{diferenciable} a $t_0\in[a,b]$ si existeix el límit
+\[
+  \gamma'(t_0)=\lim_{h\to 0}\frac{\gamma(t_0+h)-\gamma(t_0)}{h},
+\]
+entès com a límit lateral als extrems $t_0=a$ (per la dreta) i $t_0=b$ (per
+l'esquerra). Si escrivim $\gamma(t)=\gamma_1(t)+i\gamma_2(t)$ amb
+$\gamma_1,\gamma_2$ reals, aleshores la diferenciabilitat de $\gamma$ equival a
+la de $\gamma_1$ i $\gamma_2$, i
+\[
+  \gamma'(t)=\gamma_1'(t)+i\gamma_2'(t).
+\]
+\end{definicio}
+
+\begin{definicio}[Corbes llises, regulars i contorns]
+Sigui $\gamma:[a,b]\to\C$.
+\begin{itemize}
+\item $\gamma$ és \textbf{llisa} si és diferenciable amb derivada contínua, és a
+  dir, de classe $C^1$.
+\item $\gamma$ és \textbf{regular} si a més $\gamma'(t)\neq 0$ per a tot
+  $t\in[a,b]$.
+\item $\gamma$ és \textbf{llisa (resp.\ regular) a trossos} si existeix una
+  partició finita $a=t_0<t_1<\cdots<t_k=b$ tal que la restricció
+  $\gamma_i=\gamma|_{[t_{i-1},t_i]}$ és llisa (resp.\ regular) per a cada
+  $i=1,\dots,k$, amb derivades laterals als extrems de cada subinterval.
+\end{itemize}
+Una corba regular a trossos s'escriu com a concatenació de trossos regulars,
+\[
+  \gamma=\gamma_1+\cdots+\gamma_k,
+\]
+i l'anomenem un \textbf{contorn}. Els contorns seran els camins d'integració
+naturals de tot el que segueix.
+\end{definicio}
+
+\begin{exemple}\label{ex:corbes}\
+\begin{enumerate}
+\item[(i)] La circumferència unitat. Prenem
+  $\gamma(t)=e^{it}=\cos t+i\sin t$, amb $t\in[0,2\pi]$. És una corba simple,
+  regular i tancada, amb derivada $\gamma'(t)=-\sin t+i\cos t=ie^{it}$, que no
+  s'anul·la mai. La seva imatge és el cercle unitat recorregut en sentit
+  \emph{antihorari}. La corba oposada, que podem parametritzar com
+  $e^{-it}$ amb $t\in[0,2\pi]$, recorre el mateix cercle en sentit
+  \emph{horari}.
+\item[(ii)] Un triangle. La corba
+  \[
+    \gamma(t)=\begin{cases}
+      t, & 0\le t\le 1,\\
+      (2-t)+i(t-1), & 1\le t\le 2,\\
+      (3-t)\,i, & 2\le t\le 3,
+    \end{cases}
+  \]
+  té per imatge el triangle de vèrtexs $0$, $1$ i $i$, recorregut en sentit
+  antihorari. És una corba tancada, simple i regular a trossos (un contorn), amb
+  tres trams rectilinis; no és regular als vèrtexs, on la derivada té un salt.
+\end{enumerate}
+\end{exemple}
+
+\subsection{Llargada d'una corba}
+
+\begin{definicio}[Longitud]
+Sigui $\gamma:[a,b]\to\C$ una corba i $\pi=\{a=t_0<t_1<\cdots<t_n=b\}$ una
+partició de $[a,b]$, amb diàmetre $d(\pi)=\max_i|t_i-t_{i-1}|$. Definim la
+llargada de la poligonal inscrita associada,
+\[
+  \ell_\pi(\gamma)=\sum_{j=1}^{n}\abs{\gamma(t_j)-\gamma(t_{j-1})},
+\]
+i la \textbf{longitud} de $\gamma$ com el límit
+\[
+  \ell(\gamma)=\lim_{d(\pi)\to 0}\ell_\pi(\gamma),
+\]
+si aquest existeix i és finit; en tal cas diem que $\gamma$ és
+\textbf{rectificable}.
+\end{definicio}
+
+Per a corbes llises aquesta longitud es calcula amb una integral, com era
+d'esperar.
+
+\begin{proposicio}\label{prop:longitud}
+Tota corba llisa $\gamma:[a,b]\to\C$ és rectificable, i
+\[
+  \ell(\gamma)=\int_a^b \abs{\gamma'(t)}\dd t.
+\]
+\end{proposicio}
+
+\begin{proof}
+Escrivim $\gamma=\gamma_1+i\gamma_2$ amb $\gamma_1,\gamma_2\in C^1([a,b])$.
+Fixat $\epsilon>0$, volem trobar $\delta>0$ tal que $d(\pi)<\delta$ impliqui
+\[
+  \Bigl|\ell_\pi(\gamma)-\int_a^b\abs{\gamma'(t)}\dd t\Bigr|<\epsilon.
+\]
+Pel teorema del valor mig aplicat a $\gamma_1$ i $\gamma_2$ sobre cada
+subinterval $[t_{j-1},t_j]$, existeixen $\eta_j,\xi_j\in[t_{j-1},t_j]$ amb
+\[
+  \gamma_1(t_j)-\gamma_1(t_{j-1})=\gamma_1'(\eta_j)\,(t_j-t_{j-1}),\qquad
+  \gamma_2(t_j)-\gamma_2(t_{j-1})=\gamma_2'(\xi_j)\,(t_j-t_{j-1}).
+\]
+Com que $\gamma_1',\gamma_2'$ són contínues sobre el compacte $[a,b]$, són
+uniformement contínues: donat $\epsilon'>0$ existeix $\delta'>0$ tal que
+$d(\pi)<\delta'$ garanteix, per a qualsevol punt $t_j^*\in[t_{j-1},t_j]$,
+\[
+  \abs{\gamma_1'(\eta_j)-\gamma_1'(t_j^*)}<\epsilon',\qquad
+  \abs{\gamma_2'(\xi_j)-\gamma_2'(t_j^*)}<\epsilon'.
+\]
+Emprant la desigualtat triangular al pla, per a cada $j$,
+\[
+  \Bigl|\,\abs{\gamma(t_j)-\gamma(t_{j-1})}-\abs{\gamma'(t_j^*)}\,(t_j-t_{j-1})\,\Bigr|
+  \le\bigl(\abs{\gamma_1'(\eta_j)-\gamma_1'(t_j^*)}+\abs{\gamma_2'(\xi_j)-\gamma_2'(t_j^*)}\bigr)(t_j-t_{j-1})
+  <2\epsilon'(t_j-t_{j-1}).
+\]
+Sumant en $j$ obtenim
+\[
+  \Bigl|\ell_\pi(\gamma)-\sum_{j=1}^n\abs{\gamma'(t_j^*)}\,(t_j-t_{j-1})\Bigr|
+  \le 2\epsilon'\,(b-a).
+\]
+Ara bé, $\sum_j\abs{\gamma'(t_j^*)}(t_j-t_{j-1})$ és una suma de Riemann de la
+funció contínua $t\mapsto\abs{\gamma'(t)}$; per tant, reduint $\delta$ si cal,
+també
+\[
+  \Bigl|\sum_{j=1}^n\abs{\gamma'(t_j^*)}\,(t_j-t_{j-1})-\int_a^b\abs{\gamma'(t)}\dd t\Bigr|<\epsilon'.
+\]
+Combinant les dues estimacions,
+\[
+  \Bigl|\ell_\pi(\gamma)-\int_a^b\abs{\gamma'(t)}\dd t\Bigr|<\bigl(2(b-a)+1\bigr)\epsilon',
+\]
+i n'hi ha prou de triar $\epsilon'<\epsilon/(2(b-a)+1)$.
+\end{proof}
+
+Per a un contorn $\gamma=\gamma_1+\cdots+\gamma_k$ definim la longitud de manera
+additiva,
+\[
+  \ell(\gamma)=\sum_{i=1}^k\ell(\gamma_i)=\sum_{i=1}^k\int_{t_{i-1}}^{t_i}\abs{\gamma'(t)}\dd t.
+\]
+
+La longitud no depèn de la parametrització concreta que triem, sinó només de la
+corba geomètrica orientada.
+
+\begin{proposicio}\label{prop:longitud-invariant}
+La llargada d'una corba llisa és invariant per reparametritzacions de classe
+$C^1$.
+\end{proposicio}
+
+\begin{proof}
+Sigui $\varphi:[c,d]\to[a,b]$ bijectiva de classe $C^1$. Suposem primer
+$\varphi$ creixent, de manera que $\varphi'\ge 0$, $\varphi(c)=a$ i
+$\varphi(d)=b$. Pel teorema del canvi de variable,
+\[
+  \ell(\gamma)=\int_a^b\abs{\gamma'(t)}\dd t
+  =\int_c^d\abs{\gamma'(\varphi(s))}\,\varphi'(s)\dd s
+  =\int_c^d\abs{\gamma'(\varphi(s))\,\varphi'(s)}\dd s
+  =\int_c^d\abs{(\gamma\circ\varphi)'(s)}\dd s=\ell(\gamma\circ\varphi),
+\]
+on hem usat que $\varphi'(s)\ge 0$ per treure'l del mòdul i la regla de la
+cadena. Si $\varphi$ és decreixent, aleshores $\varphi(c)=b$, $\varphi(d)=a$ i
+$\varphi'\le 0$; el canvi de variable intercanvia els límits d'integració i el
+signe de $\varphi'$, de manera que $\abs{\varphi'}=-\varphi'$ compensa
+exactament i s'obté el mateix resultat.
+\end{proof}
+
+\subsection{Oberts connexos i simplement connexos}
+
+Les hipòtesis topològiques sobre el domini seran tan importants com les
+analítiques sobre la funció. Introduïm les nocions que necessitarem.
+
+\begin{definicio}[Homotopia]
+Siguin $\gamma_0,\gamma_1:[a,b]\to U\subset\C$ dues corbes amb els mateixos
+extrems, $\gamma_0(a)=\gamma_1(a)$ i $\gamma_0(b)=\gamma_1(b)$. Diem que són
+\textbf{homòtopes en $U$} si existeix una aplicació contínua
+\[
+  \phi:[0,1]\times[a,b]\to U,\qquad
+  \phi(0,t)=\gamma_0(t),\quad \phi(1,t)=\gamma_1(t)\ \ \forall t\in[a,b],
+\]
+que a més fixa els extrems per a cada $s$. Intuïtivament, $\gamma_0$ es pot
+deformar contínuament en $\gamma_1$ sense sortir de $U$. Escrivim
+$\gamma_0\sim\gamma_1$; és una relació d'equivalència.
+\end{definicio}
+
+\begin{definicio}[Simplement connex]
+Un obert $U\subset\C$ és \textbf{simplement connex} si és connex i tota corba
+tancada continguda en $U$ és homòtopa a una corba constant (un punt). De manera
+equivalent, dues corbes qualssevol de $U$ amb el mateix origen i el mateix final
+són homòtopes. Informalment, $U$ no té ``forats''.
+\end{definicio}
+
+\begin{observacio}
+L'homotopia és una noció purament topològica: només hi intervé la continuïtat.
+En canvi, per integrar necessitem corbes diferenciables. El resultat següent
+concilia totes dues coses: en un obert connex sempre podem unir dos punts per un
+contorn, i no només per un camí continu qualsevol.
+\end{observacio}
+
+\begin{proposicio}\label{prop:arcconnex}
+Sigui $U\subset\C$ un obert connex. Per a cada parell de punts $z_1,z_2\in U$
+existeix un contorn $\gamma:[a,b]\to\C$ amb imatge continguda en $U$ tal que
+$\gamma(a)=z_1$ i $\gamma(b)=z_2$. De fet es pot prendre una poligonal.
+\end{proposicio}
+
+\begin{proof}
+Vegem primer que $U$ és arc-connex. Fixem $z_1\in U$ i considerem
+\[
+  A=\{z\in U:\ \text{hi ha una poligonal en $U$ de $z_1$ a $z$}\}.
+\]
+El conjunt $A$ és obert: si $z\in A$, prenem un disc $D(z,r)\subset U$; qualsevol
+punt del disc s'uneix a $z$ pel segment rectilini, que roman dins el disc i, per
+tant, dins $U$, així que tot el disc és a $A$. El mateix argument mostra que
+$U\setminus A$ és obert: si un punt $w$ es pogués unir a algun punt de $A$
+dins un disc seu, $w$ seria a $A$. Com que $U$ és connex i $A\neq\varnothing$
+($z_1\in A$), necessàriament $A=U$. Això dona una poligonal de $z_1$ a $z_2$,
+que és en particular un contorn (concatenació de segments, regulars a trossos).
+\end{proof}
+
+\section{Integrals sobre corbes}
+
+Comencem integrant funcions d'una variable real amb valors complexos, i després
+passem a integrar sobre corbes.
+
+\begin{definicio}[{Integral d'una funció $[a,b]\to\C$}]
+Sigui $g:[a,b]\subset\R\to\C$, $g(t)=g_1(t)+ig_2(t)$ amb $g_1,g_2$ reals.
+Definim
+\[
+  \int_a^b g(t)\dd t=\int_a^b g_1(t)\dd t+i\int_a^b g_2(t)\dd t,
+\]
+sempre que les dues integrals reals existeixin.
+\end{definicio}
+
+\begin{definicio}[Integral sobre una corba]
+Sigui $f:U\subset\C\to\C$ contínua i $\gamma:[a,b]\to U$ una corba llisa amb
+imatge en $U$. La \textbf{integral de $f$ sobre $\gamma$} és
+\[
+  \int_\gamma f=\int_\gamma f(z)\dd z=\int_a^b f(\gamma(t))\,\gamma'(t)\dd t.
+\]
+\end{definicio}
+
+Si escrivim $f=u+iv$ i $\gamma=\gamma_1+i\gamma_2$, desenvolupant el producte
+$f(\gamma(t))\gamma'(t)$ i separant parts real i imaginària obtenim l'expressió
+en termes d'integrals de línia reals,
+\[
+  \int_\gamma f=\int_a^b\!\bigl(u(\gamma)\gamma_1'-v(\gamma)\gamma_2'\bigr)\dd t
+  +i\int_a^b\!\bigl(u(\gamma)\gamma_2'+v(\gamma)\gamma_1'\bigr)\dd t.
+  \tag{$*$}
+\]
+Aquesta és exactament la integral de línia del camp vectorial associat, i posa
+de manifest que la teoria és una especialització de la integral de línia
+clàssica. Per a un contorn $\gamma=\gamma_1+\cdots+\gamma_k$ definim
+\[
+  \int_\gamma f=\sum_{i=1}^k\int_{\gamma_i} f.
+\]
+
+\begin{observacio}
+Alternativament, per a $\gamma$ rectificable es pot definir la integral com a
+límit de sumes de Riemann,
+\[
+  \int_\gamma f=\lim_{d(\pi)\to 0}\sum_{i=1}^{n} f(\gamma(t_i^*))\,\bigl(\gamma(t_i)-\gamma(t_{i-1})\bigr),
+\]
+amb $t_i^*\in[t_{i-1},t_i]$. Aquesta versió és la més intuïtiva
+geomètricament i coincideix amb la que hem donat quan $\gamma$ és llisa; no en
+repetim la comprovació, que és la mateixa que per a la integral de línia real.
+\end{observacio}
+
+Com per a la longitud, la integral es comporta bé respecte de les
+reparametritzacions.
+
+\begin{proposicio}\label{prop:reparam-integral}
+Sigui $\gamma:[a,b]\to\C$ llisa i $\gamma\circ\varphi$ una reparametrització amb
+$\varphi\in C^1$. Si la reparametrització és positiva,
+\[
+  \int_{\gamma\circ\varphi} f=\int_\gamma f;
+\]
+si és negativa, la integral canvia de signe.
+\end{proposicio}
+
+\begin{proof}
+Amb $\varphi$ creixent, $\varphi(c)=a$, $\varphi(d)=b$, el canvi de variable
+$t=\varphi(s)$ dona
+\[
+  \int_\gamma f=\int_a^b f(\gamma(t))\gamma'(t)\dd t
+  =\int_c^d f(\gamma(\varphi(s)))\,\gamma'(\varphi(s))\,\varphi'(s)\dd s
+  =\int_c^d f((\gamma\circ\varphi)(s))\,(\gamma\circ\varphi)'(s)\dd s
+  =\int_{\gamma\circ\varphi} f,
+\]
+per la regla de la cadena. Si $\varphi$ és decreixent, aleshores $\varphi(c)=b$
+i $\varphi(d)=a$; el canvi de variable intercanvia els límits d'integració i
+apareix el signe menys.
+\end{proof}
+
+\begin{proposicio}[Propietats de la integral]\label{prop:propietats}
+Siguin $f,g:U\subset\C\to\C$ contínues i $\gamma,\gamma_1,\gamma_2$ contorns amb
+imatge en $U$.
+\begin{enumerate}
+\item[(i)] \textbf{Linealitat.} Per a tot $\alpha,\beta\in\C$,
+  $\displaystyle\int_\gamma(\alpha f+\beta g)=\alpha\int_\gamma f+\beta\int_\gamma g$.
+\item[(ii)] \textbf{Additivitat.} Si $\gamma_1$ i $\gamma_2$ es concatenen,
+  $\displaystyle\int_{\gamma_1+\gamma_2} f=\int_{\gamma_1} f+\int_{\gamma_2} f$.
+\item[(iii)] \textbf{Desigualtat ML.}
+  $\displaystyle\Bigl|\int_\gamma f\Bigr|\le\Bigl(\sup_{t\in[a,b]}\abs{f(\gamma(t))}\Bigr)\,\ell(\gamma)$.
+\item[(iv)] \textbf{Canvi de sentit.}
+  $\displaystyle\int_{-\gamma} f=-\int_\gamma f$.
+\item[(v)] \textbf{Pas al límit uniforme.} Si $f_n\to f$ uniformement sobre la
+  imatge de $\gamma$, aleshores $\displaystyle\lim_{n\to\infty}\int_\gamma f_n=\int_\gamma f$.
+  En particular, si $\sum_{n\ge 0}f_n$ convergeix uniformement sobre els
+  compactes de $U$, $\displaystyle\int_\gamma\sum_{n\ge 0}f_n=\sum_{n\ge 0}\int_\gamma f_n$.
+\end{enumerate}
+\end{proposicio}
+
+\begin{proof}
+Les propietats (i) i (ii) són immediates a partir de l'expressió ($*$) i de la
+linealitat i additivitat de la integral real; per (ii) podem suposar
+$\gamma$ llisa gràcies a la definició de la integral sobre un contorn.
+
+Per a la desigualtat ML, escrivim $\int_\gamma f=re^{i\theta}$ amb $r\ge 0$. Si
+$r=0$ no hi ha res a provar. Si $r>0$, posem $\lambda=e^{-i\theta}$, de manera
+que $\lambda\int_\gamma f=r$ és real i positiu. Aleshores
+\[
+  \Bigl|\int_\gamma f\Bigr|=r=\Re\Bigl(\lambda\int_\gamma f\Bigr)
+  =\Re\int_a^b\lambda f(\gamma(t))\gamma'(t)\dd t
+  =\int_a^b\Re\bigl(\lambda f(\gamma(t))\gamma'(t)\bigr)\dd t
+  \le\int_a^b\abs{f(\gamma(t))}\,\abs{\gamma'(t)}\dd t,
+\]
+on hem usat que la part real d'un nombre no supera el seu mòdul i que
+$\abs{\lambda}=1$. Fitant $\abs{f(\gamma(t))}$ pel seu suprem i recordant que
+$\int_a^b\abs{\gamma'(t)}\dd t=\ell(\gamma)$ (Proposició~\ref{prop:longitud}),
+en resulta (iii).
+
+Per al canvi de sentit, amb $(-\gamma)(t)=\gamma(a+b-t)$ tenim
+$(-\gamma)'(t)=-\gamma'(a+b-t)$, i el canvi $u=a+b-t$ dona
+\[
+  \int_{-\gamma} f=\int_a^b f(\gamma(a+b-t))\,\bigl(-\gamma'(a+b-t)\bigr)\dd t
+  =\int_b^a f(\gamma(u))\gamma'(u)\dd u
+  =-\int_a^b f(\gamma(u))\gamma'(u)\dd u=-\int_\gamma f.
+\]
+
+Finalment, per al pas al límit, la convergència uniforme sobre la imatge de
+$\gamma$ dona, per a tot $\epsilon>0$, un $N$ tal que $\abs{f_n(z)-f(z)}<\epsilon$
+per a $n\ge N$ i tot $z$ de la imatge. Per la desigualtat ML,
+\[
+  \Bigl|\int_\gamma f_n-\int_\gamma f\Bigr|=\Bigl|\int_\gamma(f_n-f)\Bigr|
+  \le\epsilon\,\ell(\gamma)\xrightarrow[n\to\infty]{}0.
+\]
+El cas de sèries s'obté aplicant això a les sumes parcials.
+\end{proof}
+
+\begin{exemple}\label{ex:integrals}\
+\begin{enumerate}
+\item[(i)] Sigui $f(z)=\dfrac{1}{z-z_0}$, holomorfa a $\C\setminus\{z_0\}$.
+  Integrant sobre la circumferència $\gamma(t)=z_0+re^{it}$, $t\in[0,2\pi]$,
+  amb $\gamma'(t)=ire^{it}$,
+  \[
+    \int_\gamma f=\int_0^{2\pi}\frac{ire^{it}}{re^{it}}\dd t
+    =\int_0^{2\pi} i\dd t=2\pi i,
+  \]
+  independentment del radi $r>0$. Aquest valor, no nul, és el fet fonamental que
+  distingeix la variable complexa: la integral d'una funció holomorfa sobre una
+  corba tancada no sempre s'anul·la si hi ha ``forats'' al domini.
+\item[(ii)] Sigui $f(z)=z^n$ amb $n\ge 0$ enter, sobre $\gamma(t)=re^{it}$,
+  $t\in[0,2\pi]$. Aleshores
+  \[
+    \int_\gamma f=\int_0^{2\pi} r^n e^{int}\,ire^{it}\dd t
+    =ir^{n+1}\int_0^{2\pi} e^{i(n+1)t}\dd t=0,
+  \]
+  perquè $\int_0^{2\pi}e^{i(n+1)t}\dd t=0$ per a tot enter $n+1\neq 0$. En
+  conseqüència, per a un polinomi $p(z)=a_0+a_1 z+\cdots+a_n z^n$, la linealitat
+  dona $\int_\gamma p=0$. I per a una funció analítica $f(z)=\sum_{n\ge 0}a_n z^n$
+  amb radi de convergència $R$, si $r<R$ la sèrie convergeix uniformement sobre
+  el cercle i, per la Proposició~\ref{prop:propietats}(v),
+  \[
+    \int_\gamma f=\sum_{n\ge 0}a_n\int_\gamma z^n\dd z=0.
+  \]
+\end{enumerate}
+\end{exemple}
+
+\section{Teorema fonamental del càlcul}
+
+L'exemple anterior suggereix que l'anul·lació de la integral sobre corbes
+tancades està lligada a l'existència d'una primitiva. Aquesta és precisament la
+versió complexa del teorema fonamental del càlcul.
+
+\begin{definicio}[Primitiva]
+Una \textbf{primitiva} de $f:U\subset\C\to\C$ és una funció $F:U\to\C$ holomorfa
+tal que $F'(z)=f(z)$ per a tot $z\in U$.
+\end{definicio}
+
+\begin{teorema}[Teorema fonamental del càlcul]\label{th:tfc}
+Sigui $f:U\subset\C\to\C$ contínua amb primitiva $F$ a $U$. Aleshores, per a
+qualsevol contorn $\gamma:[a,b]\to U$,
+\[
+  \int_\gamma f=F(\gamma(b))-F(\gamma(a)).
+\]
+\end{teorema}
+
+\begin{proof}
+Suposem primer $\gamma$ llisa. La clau és que la composició $F\circ\gamma$
+verifica la regla de la cadena en la forma
+\[
+  (F\circ\gamma)'(t)=F'(\gamma(t))\,\gamma'(t).
+\]
+En efecte, escrivint $F=P+iQ$ i $\gamma=\gamma_1+i\gamma_2$, la derivada real de
+$F\circ\gamma$ és
+\[
+  (F\circ\gamma)'=\Bigl(\tfrac{\partial P}{\partial x}\gamma_1'+\tfrac{\partial P}{\partial y}\gamma_2'\Bigr)
+  +i\Bigl(\tfrac{\partial Q}{\partial x}\gamma_1'+\tfrac{\partial Q}{\partial y}\gamma_2'\Bigr),
+\]
+mentre que
+\[
+  F'(\gamma)\gamma'=\Bigl(\tfrac{\partial P}{\partial x}+i\tfrac{\partial Q}{\partial x}\Bigr)(\gamma_1'+i\gamma_2').
+\]
+Desenvolupant aquest producte i imposant les equacions de Cauchy--Riemann
+$\partial P/\partial x=\partial Q/\partial y$ i
+$\partial P/\partial y=-\partial Q/\partial x$, les dues expressions coincideixen.
+Aleshores, aplicant el teorema fonamental del càlcul real a les parts real i
+imaginària de $(F\circ\gamma)'$,
+\[
+  \int_\gamma f=\int_a^b F'(\gamma(t))\gamma'(t)\dd t
+  =\int_a^b (F\circ\gamma)'(t)\dd t=F(\gamma(b))-F(\gamma(a)).
+\]
+Per a un contorn general $\gamma=\gamma_1+\cdots+\gamma_k$ associat a la partició
+$a=t_0<\cdots<t_k=b$, sumem els trams i la suma és telescòpica,
+\[
+  \int_\gamma f=\sum_{i=1}^k\bigl(F(\gamma(t_i))-F(\gamma(t_{i-1}))\bigr)
+  =F(\gamma(b))-F(\gamma(a)).\qedhere
+\]
+\end{proof}
+
+\begin{corollari}\label{cor:tancat-zero}
+Si $f:U\to\C$ és contínua i té primitiva a $U$, aleshores $\int_\gamma f=0$ per a
+tot contorn tancat $\gamma$ contingut en $U$.
+\end{corollari}
+
+\begin{proof}
+Si $\gamma$ és tancat, $\gamma(a)=\gamma(b)$, i el Teorema~\ref{th:tfc} dona
+$\int_\gamma f=F(\gamma(b))-F(\gamma(a))=0$.
+\end{proof}
+
+\begin{corollari}\label{cor:derivada-nula}
+Una funció holomorfa en un obert connex amb derivada idènticament nul·la és
+constant.
+\end{corollari}
+
+\begin{proof}
+Sigui $g$ holomorfa a $U$ connex amb $g'\equiv 0$. Aleshores $g$ és una
+primitiva de $f\equiv 0$. Donats $z,z'\in U$, per la
+Proposició~\ref{prop:arcconnex} hi ha un contorn $\gamma$ de $z$ a $z'$ dins
+$U$; pel Teorema~\ref{th:tfc}, $0=\int_\gamma 0=g(z')-g(z)$, és a dir
+$g(z)=g(z')$.
+\end{proof}
+
+El recíproc del teorema fonamental del càlcul és igualment cert i molt més
+substancial: l'anul·lació de totes les integrals tancades garanteix l'existència
+d'una primitiva.
+
+\begin{teorema}[Recíproc del TFC]\label{th:reciproc}
+Sigui $f:U\subset\C\to\C$ contínua. Si $\int_\gamma f=0$ per a tot contorn tancat
+$\gamma$ contingut en $U$, aleshores $f$ té una primitiva a $U$. Si $U$ és
+convex, n'hi ha prou que la condició es compleixi per a la vora de tot triangle
+contingut en $U$.
+\end{teorema}
+
+\begin{proof}
+Podem suposar $U$ connex (altrament treballem component a component). Fixem
+$z_0\in U$ i, per a cada $z\in U$, triem un contorn $\gamma_z$ de $z_0$ a $z$
+dins $U$ (existeix per la Proposició~\ref{prop:arcconnex}). Definim
+\[
+  F(z)=\int_{\gamma_z} f.
+\]
+Aquesta $F$ està ben definida, és a dir, no depèn del contorn triat: si
+$\gamma_z,\tilde\gamma_z$ són dos contorns de $z_0$ a $z$, aleshores
+$\gamma_z-\tilde\gamma_z$ (recorregut l'un i després l'altre en sentit invers) és
+un contorn tancat, i per hipòtesi la seva integral és zero, de manera que
+$\int_{\gamma_z}f=\int_{\tilde\gamma_z}f$.
+
+Vegem que $F'(z_1)=f(z_1)$ per a tot $z_1\in U$. Prenem un disc
+$D(z_1,\rho)\subset U$ i, per a $\abs{h}<\rho$, el segment $\sigma_h$ de $z_1$ a
+$z_1+h$, contingut al disc. El contorn tancat
+$\gamma_{z_1}+\sigma_h-\gamma_{z_1+h}$ té integral nul·la, d'on
+\[
+  F(z_1+h)-F(z_1)=\int_{\sigma_h} f.
+\]
+Com que $\int_{\sigma_h}\dd z=h$, podem escriure
+\[
+  \frac{F(z_1+h)-F(z_1)}{h}-f(z_1)
+  =\frac{1}{h}\int_{\sigma_h}\bigl(f(z)-f(z_1)\bigr)\dd z,
+\]
+i per la desigualtat ML, com que $\ell(\sigma_h)=\abs{h}$,
+\[
+  \Bigl|\frac{F(z_1+h)-F(z_1)}{h}-f(z_1)\Bigr|
+  \le\frac{1}{\abs{h}}\sup_{z\in\sigma_h}\abs{f(z)-f(z_1)}\cdot\abs{h}
+  =\sup_{z\in\sigma_h}\abs{f(z)-f(z_1)}\xrightarrow[h\to 0]{}0
+\]
+per la continuïtat de $f$. Així $F$ és holomorfa amb $F'=f$.
+
+Quan $U$ és convex, per a cada $z$ prenem directament el segment $S_z$ de $z_0$ a
+$z$, que roman a $U$; la bona definició de $F(z)=\int_{S_z}f$ es dedueix ara de
+l'anul·lació sobre triangles (el circuit format per $S_z$, $S_{z+h}$ i el segment
+de $z$ a $z+h$ tanca un triangle contingut a $U$), i la resta de l'argument és
+idèntica.
+\end{proof}
+
+\section{Teorema de Cauchy}
+
+Arribem al resultat central. En la seva primera versió, el teorema de Cauchy
+afirma que una funció holomorfa sobre un obert simplement connex té primitiva
+i, per tant, integral nul·la sobre qualsevol contorn tancat. Cal parar atenció a
+les dues hipòtesis: una d'\emph{analítica} sobre $f$ (holomorfia) i una de
+\emph{topològica} sobre $U$ (simplement connex). Cap de les dues es pot suprimir:
+l'Exemple~\ref{ex:integrals}(i) mostra que $1/(z-z_0)$, holomorfa però sobre un
+domini amb un forat, té integral $2\pi i\neq 0$.
+
+\begin{teorema}[Teorema de Cauchy]\label{th:cauchy}
+Sigui $f$ holomorfa sobre un obert simplement connex $U$. Aleshores
+$\int_\gamma f=0$ per a tot contorn tancat $\gamma$ amb imatge en $U$. En
+particular, $f$ té primitiva a $U$.
+\end{teorema}
+
+Construirem la demostració per etapes, seguint la cadena lògica
+\[
+  \text{Goursat (triangles)}\ \Longrightarrow\ \text{Cauchy al disc}\ \Longrightarrow\ \text{Cauchy general}.
+\]
+
+\subsection{El teorema de Goursat}
+
+\begin{teorema}[Goursat]\label{th:goursat}
+Sigui $f:U\subset\C\to\C$ \textbf{holomorfa} i sigui $T$ un triangle contingut a
+$U$ amb el seu interior també contingut a $U$. Aleshores
+\[
+  \int_T f=0,
+\]
+on $T$ denota la vora del triangle recorreguda una vegada.
+\end{teorema}
+
+\begin{proof}
+Escrivim $\Delta$ per al triangle sòlid (vora més interior), $d(\Delta)$ per al
+seu diàmetre i $\ell(T)$ per a la longitud de la vora, orientada en sentit
+antihorari.
+
+\emph{Subdivisió.} Unint els punts mitjos dels tres costats, dividim $T$ en
+quatre triangles $T_1,T_2,T_3,T_4$, cadascun orientat antihorari. Les integrals
+sobre els segments interiors es cancel·len dos a dos (cada un és recorregut en
+sentits oposats per dos subtriangles adjacents), de manera que
+\[
+  \int_T f=\sum_{i=1}^4\int_{T_i} f,\qquad
+  \Bigl|\int_T f\Bigr|\le 4\max_i\Bigl|\int_{T_i} f\Bigr|.
+\]
+Sigui $T^{(1)}$ el subtriangle que maximitza $\bigl|\int_{T_i}f\bigr|$. Els seus
+paràmetres són
+\[
+  \ell(T^{(1)})=\tfrac{1}{2}\ell(T),\qquad d(T^{(1)})=\tfrac{1}{2}d(T).
+\]
+Iterant, obtenim una successió de triangles encaixats $T\supset T^{(1)}\supset
+T^{(2)}\supset\cdots$ amb
+\[
+  \Bigl|\int_T f\Bigr|\le 4^n\Bigl|\int_{T^{(n)}} f\Bigr|,\qquad
+  \ell(T^{(n)})=\frac{\ell(T)}{2^n},\qquad d(T^{(n)})=\frac{d(T)}{2^n}.
+  \tag{$\dagger$}
+\]
+
+\emph{Punt límit.} Els triangles sòlids $\Delta^{(n)}$ formen una successió
+encaixada de compactes no buits amb diàmetre tendint a zero. Per la propietat
+dels tancats encaixats, la seva intersecció és exactament un punt $z_0\in U$.
+
+\emph{Ús de l'holomorfia.} Com que $f$ és derivable a $z_0$, escrivim
+\[
+  f(z)=f(z_0)+f'(z_0)(z-z_0)+\psi(z)(z-z_0),\qquad \psi(z)\xrightarrow[z\to z_0]{}0.
+\]
+La part afí $f(z_0)+f'(z_0)(z-z_0)$ és un polinomi i té primitiva a tot $\C$;
+pel Corol·lari~\ref{cor:tancat-zero}, la seva integral sobre el contorn tancat
+$T^{(n)}$ s'anul·la. Per tant només queda el terme residual, que fitem amb la
+desigualtat ML:
+\[
+  \Bigl|\int_{T^{(n)}} f\Bigr|=\Bigl|\int_{T^{(n)}}\psi(z)(z-z_0)\dd z\Bigr|
+  \le\sup_{z\in T^{(n)}}\abs{\psi(z)}\cdot\sup_{z\in T^{(n)}}\abs{z-z_0}\cdot\ell(T^{(n)}).
+\]
+Per a $z\in T^{(n)}$ tenim $\abs{z-z_0}\le d(T^{(n)})=d(T)/2^n$. Substituint a
+($\dagger$),
+\[
+  \Bigl|\int_T f\Bigr|\le 4^n\cdot\sup_{z\in T^{(n)}}\abs{\psi(z)}\cdot\frac{d(T)}{2^n}\cdot\frac{\ell(T)}{2^n}
+  =\sup_{z\in T^{(n)}}\abs{\psi(z)}\cdot d(T)\,\ell(T).
+\]
+Ara bé, com que $z_0\in T^{(n)}$ per a tot $n$ i el diàmetre tendeix a zero,
+$\sup_{z\in T^{(n)}}\abs{\psi(z)}\to 0$ quan $n\to\infty$. El membre esquerre no
+depèn de $n$, així que $\int_T f=0$.
+\end{proof}
+
+\subsection{Teorema de Cauchy en un disc}
+
+\begin{teorema}[Cauchy al disc]\label{th:cauchy-disc}
+Sigui $f$ holomorfa en un disc $D\subset\C$. Aleshores $\int_\gamma f=0$ per a
+tot contorn tancat $\gamma$ amb imatge en $D$.
+\end{teorema}
+
+\begin{proof}
+Un disc és convex, de manera que tot triangle contingut a $D$ hi té també
+l'interior. Pel teorema de Goursat, $\int_T f=0$ per a la vora de qualsevol
+triangle. Aplicant la versió convexa del recíproc del TFC
+(Teorema~\ref{th:reciproc}), $f$ té una primitiva a $D$. Finalment, el
+Corol·lari~\ref{cor:tancat-zero} dona $\int_\gamma f=0$ per a tot contorn tancat.
+\end{proof}
+
+\subsection{Demostració del teorema de Cauchy}
+
+\begin{proof}[Demostració del Teorema~\ref{th:cauchy}]
+Provar que $\int_\gamma f=0$ per a tot contorn tancat equival a provar que
+$\int_{\gamma_0}f=\int_{\gamma_1}f$ sempre que $\gamma_0,\gamma_1$ tinguin el
+mateix origen i el mateix final. Prenem doncs $\gamma_0,\gamma_1:[0,1]\to U$
+llises amb els mateixos extrems. Com que $U$ és simplement connex, són homòtopes:
+existeix $\phi:[0,1]^2\to U$ contínua amb $\phi(0,t)=\gamma_0(t)$ i
+$\phi(1,t)=\gamma_1(t)$.
+
+Sigui $R=[0,1]^2$. La imatge $\phi(R)$ és un compacte contingut a $U$, així que
+la seva distància al tancat complementari és positiva,
+\[
+  r=\operatorname{dist}\bigl(\phi(R),\,\C\setminus U\bigr)>0.
+\]
+Per la continuïtat uniforme de $\phi$ sobre $R$, existeix $\delta>0$ tal que
+punts a distància $\le\delta$ tenen imatges a distància $<r$. Subdividim $R$ en
+quadrats petits $R_{ij}$ de costat menor que $\delta/\sqrt2$, de manera que els
+quatre vèrtexs de cada $R_{ij}$ tenen imatges dins d'un mateix disc
+$D_{ij}\subset U$ de radi $r$.
+
+Com que la imatge per $\phi$ de la vora de $R_{ij}$ no és necessàriament un
+contorn llis, la substituïm pel \emph{quadrilàter rectilini} $R'_{ij}$ que uneix
+consecutivament, per segments, les imatges dels quatre vèrtexs de $R_{ij}$
+(orientat antihorari). Cada $R'_{ij}$ queda dins el disc $D_{ij}$, on $f$ és
+holomorfa; pel teorema de Cauchy al disc (Teorema~\ref{th:cauchy-disc}),
+\[
+  \int_{R'_{ij}} f=0\quad\text{per a tot }i,j,\qquad\text{d'on}\qquad \sum_{i,j}\int_{R'_{ij}} f=0.
+\]
+En sumar, els segments interiors compartits per dos quadrilàters adjacents es
+recorren en sentits oposats i les seves integrals es cancel·len. Sobreviuen
+només els segments de la vora exterior de $R$. La vora inferior de $R$ correspon
+a $\gamma_0$ i la superior a $\gamma_1$ (aproximades per poligonals dins discos
+on val Cauchy, i per tant amb la mateixa integral que les corbes originals),
+mentre que els dos costats verticals de $R$ es recorren en sentits oposats
+sobre el mateix camí i es cancel·len, ja que $\gamma_0$ i $\gamma_1$ tenen els
+mateixos extrems. Concloem
+\[
+  0=\sum_{i,j}\int_{R'_{ij}} f=\int_{\gamma_0} f-\int_{\gamma_1} f,
+\]
+és a dir $\int_{\gamma_0}f=\int_{\gamma_1}f$. Per tant tota integral sobre un
+contorn tancat és nul·la, i pel recíproc del TFC (Teorema~\ref{th:reciproc}) $f$
+té primitiva a $U$.
+\end{proof}
+
+\subsection{Una extensió: singularitats evitables}
+
+Sovint tindrem una funció holomorfa a tot arreu tret d'un punt, on només sabem
+que és contínua (o fitada). El teorema de Cauchy segueix valent.
+
+\begin{teorema}\label{th:cauchy-sing}
+Sigui $U\subset\C$ obert simplement connex, $z_0\in U$, i $f:U\to\C$ holomorfa a
+$U\setminus\{z_0\}$ i contínua a $z_0$. Aleshores $\int_\gamma f=0$ per a tot
+contorn tancat $\gamma$ amb imatge en $U$.
+\end{teorema}
+
+\begin{proof}
+Pel mateix argument que abans, n'hi ha prou de comprovar l'anul·lació sobre
+triangles, és a dir, de reprovar el teorema de Goursat amb la hipòtesi afeblida.
+Distingim dos casos.
+
+Si $z_0$ és un \textbf{vèrtex} del triangle, no podem repetir l'argument de
+Goursat encaixant triangles, perquè la successió podria convergir cap al mateix
+$z_0$, on la descomposició $f(z)=f(z_0)+f'(z_0)(z-z_0)+\psi(z)(z-z_0)$ no és
+disponible ($f'(z_0)$ pot no existir). En comptes d'això aïllem el vèrtex.
+Sobre els dos costats que surten de $z_0$ triem punts $x$ i $y$ propers a $z_0$,
+i partim $T$ en el triangle petit $z_0xy$ i el polígon restant (un
+quadrilàter) $P$, la clausura del qual evita $z_0$. Cancel·lant el segment $xy$,
+que es recorre en sentits oposats, tenim
+\[
+  \int_T f=\int_{z_0xy} f+\int_P f.
+\]
+Sobre $P$ la funció $f$ és holomorfa (en un obert que conté la clausura de $P$),
+de manera que el teorema de Goursat ja demostrat dona $\int_P f=0$. Sobre el
+triangle petit fitem directament amb la desigualtat ML: si $M$ fita $\abs f$ en
+un entorn de $z_0$ (que existeix per la continuïtat, o la fitació, de $f$ a
+$z_0$),
+\[
+  \Bigl|\int_{z_0xy} f\Bigr|\le M\cdot\ell(z_0xy)\xrightarrow[x,y\to z_0]{}0,
+\]
+ja que el perímetre del triangle $z_0xy$ tendeix a zero. Com que $\int_T f$ no
+depèn de l'elecció de $x,y$, en resulta $\int_T f=0$.
+
+Si $z_0$ \textbf{no és un vèrtex}, subdividim el triangle en subtriangles més
+petits que tinguin $z_0$ com a vèrtex (unint $z_0$ amb els vèrtexs originals, o
+amb un costat si $z_0$ hi cau). Cada subtriangle cau en el cas anterior, i la
+suma de les seves integrals, un cop cancel·lats els segments interiors, és
+$\int_T f=0$.
+\end{proof}
+
+\section{Primeres aplicacions}
+
+\subsection{Determinacions holomorfes de funcions multivaluades}
+
+El logaritme i les potències no enteres són multivaluades a $\C$; el teorema de
+Cauchy en permet triar determinacions holomorfes coherents sobre dominis
+adequats.
+
+\begin{proposicio}\label{prop:log-holo}
+Sigui $U\subset\C$ un obert simplement connex que no conté l'origen. Aleshores
+existeix una determinació holomorfa de $\log z$ a $U$, i, per a tot $w\in\C$,
+una determinació holomorfa de $z^w$.
+\end{proposicio}
+
+\begin{proof}
+La funció $1/z$ és holomorfa a $U$ (perquè $0\notin U$). Com que $U$ és
+simplement connex, pel teorema de Cauchy té una primitiva $f$ a $U$, amb
+$f'(z)=1/z$. Fixem $z_0\in U$ i triem $w_0\in\C$ amb $e^{w_0}=z_0\,e^{-f(z_0)}$
+(possible perquè l'exponencial és exhaustiva sobre $\C^*$ i $z_0\neq 0$).
+Considerem
+\[
+  g(z)=z\,e^{-f(z)-w_0}.
+\]
+Aleshores $g$ és holomorfa a $U$ i, com que $f'(z)=1/z$,
+\[
+  g'(z)=e^{-f(z)-w_0}-z\,f'(z)\,e^{-f(z)-w_0}=e^{-f(z)-w_0}\bigl(1-z\cdot\tfrac{1}{z}\bigr)=0.
+\]
+Per tant $g$ és constant a $U$ (connex), i com que $g(z_0)=z_0\,e^{-f(z_0)-w_0}=1$
+per l'elecció de $w_0$, resulta $g\equiv 1$. Això vol dir $z=e^{f(z)+w_0}$ per a
+tot $z\in U$, de manera que $\Log z:=f(z)+w_0$ és una determinació holomorfa del
+logaritme, amb $(\Log z)'=1/z$. Definint $z^w:=e^{w\Log z}$ obtenim una
+determinació holomorfa de la potència, amb derivada $w\,z^{w-1}$.
+\end{proof}
+
+\subsection{Càlcul d'integrals reals}
+
+La idea és estendre l'integrant real a una funció holomorfa, tancar un contorn
+adequat i aplicar el teorema de Cauchy. Il·lustrem el mètode amb dos exemples
+clàssics.
+
+\begin{proposicio}\label{prop:int1}
+\[
+  \int_0^\infty\frac{1-\cos t}{t^2}\dd t=\frac{\pi}{2}.
+\]
+\end{proposicio}
+
+\begin{proof}
+Considerem
+\[
+  f(z)=\frac{1-e^{iz}}{z^2}=\frac{1}{z^2}\bigl(1-\cos z-i\sin z\bigr),
+\]
+que és holomorfa a $\C^*$; per a $z=t\in\R$, la seva part real és $(1-\cos
+t)/t^2$. Per a $0<r<R$ formem el contorn tancat $\gamma$ recorregut antihorari
+que consta de: el semicercle gran $\gamma_R$, $z=Re^{i\theta}$ amb
+$\theta\in[0,\pi]$; el segment $S_1$ de $-R$ a $-r$; el semicercle petit
+$\gamma_r$, $z=re^{i\theta}$ amb $\theta$ de $\pi$ a $0$ (és a dir en sentit
+horari, per evitar l'origen); i el segment $S_2$ de $r$ a $R$. Com que
+l'interior d'aquest contorn evita l'origen i queda dins un obert simplement
+connex on $f$ és holomorfa, el teorema de Cauchy dona
+\[
+  0=\int_{\gamma_R} f+\int_{S_1} f+\int_{\gamma_r} f+\int_{S_2} f.
+\]
+
+\emph{Sobre $\gamma_R$.} Amb $z=Re^{i\theta}$ tenim
+$\abs{e^{iz}}=e^{-R\sin\theta}\le 1$ per a $\theta\in[0,\pi]$, d'on
+\[
+  \abs{f(z)}=\frac{\abs{1-e^{iz}}}{R^2}\le\frac{1+e^{-R\sin\theta}}{R^2}\le\frac{2}{R^2}.
+\]
+Per la desigualtat ML, com que $\ell(\gamma_R)=\pi R$,
+\[
+  \Bigl|\int_{\gamma_R} f\Bigr|\le\frac{2}{R^2}\cdot\pi R=\frac{2\pi}{R}\xrightarrow[R\to\infty]{}0.
+\]
+
+\emph{Sobre $\gamma_r$.} Prop de l'origen, $e^{iz}=1+iz+O(\abs{z}^2)$, de manera
+que
+\[
+  f(z)=\frac{1-(1+iz+O(\abs z^2))}{z^2}=\frac{-i}{z}+\psi(z),
+\]
+amb $\psi$ fitada a prop de $0$, és a dir $\psi=O(1)$. La contribució de $\psi$ és
+$O(1)\cdot\ell(\gamma_r)=O(r)\to 0$. Per al terme principal, amb
+$z=re^{i\theta}$, $\dd z=ire^{i\theta}\dd\theta$ i $\theta$ de $\pi$ a $0$,
+\[
+  \int_{\gamma_r}\frac{-i}{z}\dd z=\int_\pi^0\frac{-i}{re^{i\theta}}\,ire^{i\theta}\dd\theta
+  =\int_\pi^0\dd\theta=-\pi.
+\]
+Per tant $\int_{\gamma_r}f\to-\pi$ quan $r\to 0$.
+
+\emph{Conclusió.} Fent $r\to 0$ i $R\to\infty$,
+\[
+  \lim\Bigl(\int_{S_1} f+\int_{S_2} f\Bigr)=-\lim\int_{\gamma_R} f-\lim\int_{\gamma_r} f=0-(-\pi)=\pi.
+\]
+Els segments $S_1$ i $S_2$ recorren l'eix real, i en el límit donen
+$\int_{-\infty}^\infty f(t)\dd t$. Prenent parts reals,
+\[
+  \pi=\Re\int_{-\infty}^\infty f(t)\dd t=\int_{-\infty}^\infty\frac{1-\cos t}{t^2}\dd t
+  =2\int_0^\infty\frac{1-\cos t}{t^2}\dd t,
+\]
+on hem usat que l'integrant és parell. Així $\int_0^\infty(1-\cos t)/t^2\dd
+t=\pi/2$.
+\end{proof}
+
+\begin{proposicio}\label{prop:gauss}
+Per a tot $s\in\R$,
+\[
+  \int_{-\infty}^\infty e^{-\pi t^2}\,e^{-2\pi i t s}\dd t=e^{-\pi s^2}.
+\]
+\end{proposicio}
+
+\begin{proof}
+La funció $f(z)=e^{-\pi z^2}$ és entera. Fixat $s>0$ (el cas $s<0$ és anàleg i
+$s=0$ és la integral gaussiana), integrem sobre la vora del rectangle de vèrtexs
+$-R,\,R,\,R+is,\,-R+is$, recorreguda antihorari, formada pels quatre trams
+\[
+  A_R:\,-R\to R,\qquad B_R:\,R\to R+is,\qquad C_R:\,R+is\to -R+is,\qquad D_R:\,-R+is\to -R.
+\]
+Pel teorema de Cauchy, $\int_{A_R}f+\int_{B_R}f+\int_{C_R}f+\int_{D_R}f=0$.
+
+\emph{Tram $A_R$.} És la integral gaussiana real,
+\[
+  \lim_{R\to\infty}\int_{A_R} f=\int_{-\infty}^\infty e^{-\pi t^2}\dd t=1,
+\]
+com es comprova amb el càlcul clàssic
+$\bigl(\int_\R e^{-\pi x^2}\dd x\bigr)^2=\int_{\R^2}e^{-\pi(x^2+y^2)}\dd x\dd y
+=\int_0^{2\pi}\!\!\int_0^\infty r\,e^{-\pi r^2}\dd r\dd\theta=1$.
+
+\emph{Trams verticals.} Sobre $B_R$, amb $z=R+it$, $t\in[0,s]$,
+\[
+  \Bigl|\int_{B_R} f\Bigr|=\Bigl|\int_0^s e^{-\pi(R+it)^2}\,i\dd t\Bigr|
+  \le\sup_{t\in[0,s]}\abs{e^{-\pi(R+it)^2}}\cdot s
+  =e^{-\pi(R^2-s^2)}\cdot s\xrightarrow[R\to\infty]{}0,
+\]
+ja que $\Re\bigl(-\pi(R+it)^2\bigr)=-\pi(R^2-t^2)\le-\pi(R^2-s^2)$. Anàlogament
+$\int_{D_R}f\to 0$.
+
+\emph{Conclusió.} En el límit $R\to\infty$, l'anul·lació de la integral total
+dona
+\[
+  1=-\lim_{R\to\infty}\int_{C_R} f=\lim_{R\to\infty}\int_{-R}^R e^{-\pi(t+is)^2}\dd t,
+\]
+on el signe canvia perquè $C_R$ es recorre de dreta a esquerra. Desenvolupant
+l'exponent, $-\pi(t+is)^2=-\pi t^2-2\pi i ts+\pi s^2$, de manera que
+\[
+  1=e^{\pi s^2}\int_{-\infty}^\infty e^{-\pi t^2}\,e^{-2\pi i t s}\dd t,
+\]
+és a dir $\int_{-\infty}^\infty e^{-\pi t^2}e^{-2\pi i t s}\dd t=e^{-\pi s^2}$.
+\end{proof}
+
+\begin{observacio}
+La integral $\int_{-\infty}^\infty e^{-\pi t^2}e^{-2\pi i t s}\dd t$ és la
+transformada de Fourier de la gaussiana $e^{-\pi t^2}$. La
+Proposició~\ref{prop:gauss} diu, doncs, que aquesta gaussiana és un punt fix de
+la transformada de Fourier, un fet notable amb moltes conseqüències en anàlisi.
+\end{observacio}

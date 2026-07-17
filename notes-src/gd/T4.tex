@@ -1,0 +1,647 @@
+\chapter{Geodèsiques}
+
+Fins ara hem estudiat com es corba una superfície dins de l'espai que la
+conté. En aquest tema canviem de punt de vista: volem entendre la geometria
+que percep un habitant de la superfície, algú que no disposa de la direcció
+normal $N$ i que només pot mesurar longituds i angles amb la primera forma
+fonamental. La noció central serà la de \emph{derivada covariant}, que ens
+permetrà comparar vectors tangents en punts diferents i, amb ella, definir les
+corbes que fan el paper de les rectes: les geodèsiques.
+
+Al llarg del tema $S\subseteq\R^3$ serà una superfície regular orientada, amb
+camp normal unitari $N$, i $\varphi:U\to S$ una parametrització local. Escriurem
+$\varphi_1=\varphi_u$, $\varphi_2=\varphi_v$ per als vectors tangents
+coordenats, $g_{ij}=\inner{\varphi_i}{\varphi_j}$ per als coeficients de la
+primera forma fonamental (de manera que $g_{11}=E$, $g_{12}=g_{21}=F$,
+$g_{22}=G$) i $(g^{ij})=(g_{ij})^{-1}$ per a la matriu inversa. Recordem la
+fórmula de Gauss del tema anterior,
+\[
+  \varphi_{ij}=\sum_{k}\Gamma^k_{ij}\,\varphi_k+h_{ij}\,N,
+  \qquad
+  \Gamma^k_{ij}=\tfrac12\sum_{l}g^{kl}\Big(\partial_i g_{jl}+\partial_j g_{il}-\partial_l g_{ij}\Big),
+\]
+on els símbols de Christoffel $\Gamma^k_{ij}$ depenen \emph{únicament} de
+$(g_{ij})$ i de les seves derivades. Aquest fet, aparentment tècnic, és el que
+farà intrínseca tota la teoria que segueix.
+
+\section{Camps vectorials al llarg d'una corba}
+
+\begin{definicio}[Camp vectorial sobre una superfície]
+Un \emph{camp vectorial} sobre un obert $W\subseteq\R^3$ és una aplicació
+$X:W\to T\R^3$ que a cada $p$ li assigna un vector $X(p)\in T_p\R^3$; escrivint
+$X=\sum_i X^i E_i$ en la base canònica, direm que $X$ és diferenciable si ho són
+les seves components $X^i$. Sobre una superfície $S$, un camp \emph{tangent} és
+una aplicació $X:S\to TS$ amb $X(p)\in T_pS$ per a tot $p$; en una carta
+s'expressa com $X=\sum_i X^i\varphi_i$.
+\end{definicio}
+
+Ens interessarà sobretot la versió d'aquesta noció al llarg d'una trajectòria,
+que és el context natural on apareixerà la derivació.
+
+\begin{definicio}[Camp al llarg d'un camí]
+Sigui $\gamma:I\to S$ una corba diferenciable. Un \emph{camp vectorial al llarg
+de $\gamma$} és una aplicació $V:I\to T\R^3$ tal que $V(t)\in T_{\gamma(t)}\R^3$
+per a cada $t$. Direm que $V$ és \emph{tangent a $S$} si a més
+$V(t)\in T_{\gamma(t)}S$ per a tot $t$; en aquest cas, si
+$\gamma(t)=\varphi(u^1(t),u^2(t))$, podem escriure
+\[
+  V(t)=\sum_i v^i(t)\,\varphi_i(\gamma(t)).
+\]
+\end{definicio}
+
+Els exemples més immediats són el camp velocitat $\gamma'$ i el camp acceleració
+$\gamma''$, que són camps al llarg de $\gamma$; el primer és sempre tangent a
+$S$, però el segon en general no ho és, i és precisament aquesta obstrucció la
+que motiva tota la secció següent.
+
+\section{La derivada covariant}
+
+Si $V$ és un camp tangent al llarg de $\gamma$, la seva derivada ordinària
+$\dfrac{dV}{dt}$ és un camp al llarg de $\gamma$, però no té per què ser tangent
+a $S$: en derivar hem sortit de la superfície. Un habitant de $S$ no percep la
+component normal d'aquesta derivada; per a ell, l'única part que té sentit
+intrínsec és la projecció ortogonal sobre el pla tangent. Aquesta observació és
+la definició de derivada covariant.
+
+\begin{definicio}[Derivada covariant]
+Sigui $V$ un camp tangent al llarg de $\gamma:I\to S$. La \emph{derivada
+covariant} de $V$ és la projecció ortogonal de $dV/dt$ sobre el pla tangent:
+\[
+  \frac{DV}{dt}
+  =\Big(\frac{dV}{dt}\Big)^{\!\top}
+  =\frac{dV}{dt}-\Big\langle \frac{dV}{dt},N\Big\rangle\,N ,
+\]
+on $N$ s'entén composat amb $\gamma$. Direm que $V$ és \emph{paral·lel} al llarg
+de $\gamma$ si $DV/dt\equiv 0$, és a dir, si $dV/dt$ és normal a $S$ en cada
+punt.
+\end{definicio}
+
+La descomposició $T_{\gamma(t)}\R^3=T_{\gamma(t)}S\oplus (T_{\gamma(t)}S)^\perp$
+és el que fa que aquesta projecció estigui ben definida i sigui única. El fet
+remarcable és que la derivada covariant, tot i haver-se definit recorrent a la
+normal $N$ (un objecte extrínsec), s'expressa només amb els símbols de
+Christoffel i, per tant, és intrínseca.
+
+\begin{lema}[Expressió en coordenades]
+Sigui $\gamma(t)=\varphi(u^1(t),u^2(t))$ i $V=\sum_i v^i\varphi_i$ un camp
+tangent al llarg de $\gamma$. Aleshores
+\[
+  \frac{DV}{dt}
+  =\sum_k\Big(\dot v^{\,k}+\sum_{i,j}\Gamma^k_{ij}\,\dot u^{\,i}\,v^j\Big)\varphi_k(\gamma).
+\]
+En particular, $V$ és paral·lel al llarg de $\gamma$ si i només si
+\[
+  \dot v^{\,k}+\sum_{i,j}\Gamma^k_{ij}\,\dot u^{\,i}\,v^j=0,\qquad k=1,2.
+\]
+\end{lema}
+
+\begin{proof}
+Derivem $V=\sum_j v^j\varphi_j(\gamma)$ respecte de $t$. Aplicant la regla del
+producte i la regla de la cadena a $\varphi_j(\gamma(t))$,
+\[
+  \frac{dV}{dt}
+  =\sum_j\dot v^{\,j}\varphi_j
+  +\sum_{i,j}v^j\,\dot u^{\,i}\,\varphi_{ij},
+\]
+on hem usat $\dfrac{d}{dt}\varphi_j(\gamma)=\sum_i \varphi_{ij}\,\dot u^{\,i}$.
+Substituïm ara la fórmula de Gauss
+$\varphi_{ij}=\sum_k\Gamma^k_{ij}\varphi_k+h_{ij}N$:
+\[
+  \frac{dV}{dt}
+  =\sum_k\Big(\dot v^{\,k}+\sum_{i,j}\Gamma^k_{ij}\,\dot u^{\,i}\,v^j\Big)\varphi_k
+  +\Big(\sum_{i,j}h_{ij}\,\dot u^{\,i}\,v^j\Big)N .
+\]
+El primer sumand és tangent a $S$ i el segon és normal; en projectar
+ortogonalment sobre $T_{\gamma}S$ s'elimina el terme amb $N$ i queda l'expressió
+enunciada.
+\end{proof}
+
+\begin{exemple}[Derivada covariant sobre l'esfera unitat]
+Prenem l'esfera unitat amb la parametrització
+$\varphi(u,v)=(\cos u\cos v,\ \sin u\cos v,\ \sin v)$ i estudiem el camp
+$w=\varphi_v$, tangent als meridians, restringit a diverses corbes. Es té
+$\varphi_v=(-\cos u\sin v,\,-\sin u\sin v,\,\cos v)$; com que $\varphi_v\perp N$
+en tot punt (és tangent), en calcular la derivada covariant la component normal
+que cal restar prové només de $dw/dt$.
+
+\emph{(a) Sobre l'equador $v=0$}: aquí $w=(0,0,1)$ és constant al llarg de la
+corba, de manera que $dw/dt=0$ i, per tant, $Dw/dt=0$. El camp és paral·lel.
+
+\emph{(b) Sobre el paral·lel $v=\tfrac\pi4$}, recorregut com $u=t$: derivant
+$w(t)=\varphi_v(t,\tfrac\pi4)$ s'obté
+$dw/dt=\big(\tfrac{\sqrt2}{2}\sin t,\,-\tfrac{\sqrt2}{2}\cos t,\,0\big)$. Aquest
+vector és ja tangent a l'esfera (té projecció nul·la sobre $N$), i per tant
+coincideix amb $Dw/dt$: el camp \emph{no} és paral·lel al llarg d'aquest
+paral·lel.
+
+\emph{(c) Sobre el meridià $u=\tfrac\pi2$}, recorregut com $v=t$: un càlcul
+directe dóna $\inner{dw/dt}{N}=-1$, de manera que en restar la component normal
+s'obté $Dw/dt=0$; el camp torna a ser paral·lel.
+
+El contrast entre (a)--(c) il·lustra el paper essencial de la projecció: només
+en direccions especials la derivada ordinària és ja tangent.
+\end{exemple}
+
+\section{Transport paral·lel}
+
+L'equació de paral·lelisme del lema anterior és un sistema lineal d'equacions
+diferencials de primer ordre en les incògnites $v^1,v^2$. La teoria estàndard
+d'equacions diferencials en dóna immediatament existència i unicitat de
+solucions, cosa que permet transportar qualsevol vector al llarg d'una corba.
+
+\begin{proposicio}[Existència i unicitat del transport paral·lel]
+Siguin $\gamma:I\to S$ una corba diferenciable, $t_0\in I$ i
+$v_0\in T_{\gamma(t_0)}S$. Aleshores existeix un únic camp paral·lel $V$ al
+llarg de $\gamma$ amb $V(t_0)=v_0$.
+\end{proposicio}
+
+\begin{proof}
+En coordenades, la condició de paral·lelisme és el sistema lineal
+$\dot v^{\,k}=-\sum_{i,j}\Gamma^k_{ij}\,\dot u^{\,i}\,v^j$, $k=1,2$, amb
+coeficients continus en $t$. El teorema d'existència i unicitat per a sistemes
+lineals garanteix una única solució $(v^1,v^2)$ amb la condició inicial
+$v^k(t_0)$ prescrita per $v_0$, definida en tot l'interval $I$.
+\end{proof}
+
+\begin{definicio}[Transport paral·lel]
+L'aplicació que a cada $v_0\in T_{\gamma(t_0)}S$ li assigna $V(t_1)$, on $V$ és
+l'únic camp paral·lel amb $V(t_0)=v_0$, s'anomena \emph{transport paral·lel al
+llarg de $\gamma$} i es denota
+\[
+  T^\gamma_{t_0,t_1}:T_{\gamma(t_0)}S\longrightarrow T_{\gamma(t_1)}S .
+\]
+És lineal per la linealitat del sistema.
+\end{definicio}
+
+\begin{lema}[Propietats del transport paral·lel]
+Siguin $V,W$ camps paral·lels al llarg de $\gamma$. Aleshores
+$\inner{V}{W}$ és constant. En conseqüència, $T^\gamma_{t_0,t_1}$ és una
+isometria lineal: conserva normes i angles.
+\end{lema}
+
+\begin{proof}
+Derivem el producte escalar. Com que $V'=dV/dt$ i $DV/dt$ es diferencien només
+en una component normal a $S$, i $W$ és tangent, es té
+$\inner{dV/dt}{W}=\inner{DV/dt}{W}$; anàlogament amb els papers intercanviats.
+Aleshores
+\[
+  \frac{d}{dt}\inner{V}{W}
+  =\Big\langle\frac{dV}{dt},W\Big\rangle+\Big\langle V,\frac{dW}{dt}\Big\rangle
+  =\Big\langle\frac{DV}{dt},W\Big\rangle+\Big\langle V,\frac{DW}{dt}\Big\rangle
+  =0,
+\]
+perquè $DV/dt=DW/dt=0$. Així $\inner{V}{W}$ és constant. Prenent $W=V$ es veu
+que es conserven les normes, i la conservació dels productes escalars dóna la
+dels angles; com que $T^\gamma_{t_0,t_1}$ és a més lineal i bijectiva (la seva
+inversa és $T^\gamma_{t_1,t_0}$), és una isometria lineal.
+\end{proof}
+
+\begin{observacio}
+La derivada covariant es pot recuperar a partir del transport paral·lel: si $V$
+és un camp tangent al llarg de $\gamma$, aleshores
+\[
+  \frac{DV}{dt}(t_0)=\lim_{h\to 0}\frac{T^\gamma_{t_0+h,\,t_0}\,V(t_0+h)-V(t_0)}{h}.
+\]
+Aquesta fórmula formalitza la idea que $DV/dt$ mesura la variació de $V$ un cop
+hem retornat, mitjançant transport paral·lel, tots els vectors al mateix pla
+tangent per poder-los comparar.
+\end{observacio}
+
+\begin{exemple}[Transport paral·lel al llarg d'un paral·lel de l'esfera]
+Sobre l'esfera de radi $a$, amb coordenades $(\theta,\phi)$ (colatitud i
+longitud), la primera forma fonamental és
+$g=a^2\big(d\theta^2+\sin^2\theta\,d\phi^2\big)$ i els únics símbols de
+Christoffel no nuls són
+\[
+  \Gamma^\theta_{\phi\phi}=-\sin\theta\cos\theta,\qquad
+  \Gamma^\phi_{\theta\phi}=\Gamma^\phi_{\phi\theta}=\cot\theta .
+\]
+Considerem el paral·lel de colatitud fixada $\theta_0$, recorregut amb
+$\phi=t$. Escrivint $V=v^\theta\varphi_\theta+v^\phi\varphi_\phi$, les equacions
+del transport paral·lel es redueixen a
+\[
+  \dot v^{\,\theta}-\sin\theta_0\cos\theta_0\,v^\phi=0,\qquad
+  \dot v^{\,\phi}+\cot\theta_0\,v^\theta=0 .
+\]
+Derivant la primera i substituint la segona s'obté
+$\ddot v^{\,\theta}+\cos^2\theta_0\,v^\theta=0$, un oscil·lador harmònic de
+freqüència $\cos\theta_0$. Les solucions són combinacions de
+$\cos(t\cos\theta_0)$ i $\sin(t\cos\theta_0)$. En completar una volta sencera,
+$t:0\to 2\pi$, el vector transportat ha girat, respecte de la seva posició
+inicial, un angle
+\[
+  2\pi\,(1-\cos\theta_0).
+\]
+Aquest angle, no nul llevat de l'equador ($\theta_0=\pi/2$ dóna gir $2\pi$, és a
+dir, cap gir aparent en aquest cas particular límit), és la \emph{holonomia} del
+paral·lel: transportar paral·lelament al voltant d'una corba tancada d'una
+superfície corbada no torna, en general, el vector a la posició de partida.
+\end{exemple}
+
+\section{Curvatura geodèsica}
+
+Abans de definir les geodèsiques convé recordar la descomposició de
+l'acceleració d'una corba, que ja va aparèixer en l'estudi de la curvatura de
+les superfícies. Sigui $\gamma:I\to S$ una corba parametritzada per l'arc. Com
+que $\norm{\gamma'}\equiv 1$, es té $\gamma''\perp\gamma'$, i el trièdre
+$\{\gamma',N,N\wedge\gamma'\}$ és una base ortonormal al llarg de $\gamma$.
+Descomponem l'acceleració en aquesta base:
+\[
+  \gamma''=k_n\,N+k_g\,(N\wedge\gamma').
+\]
+
+\begin{definicio}[Curvatura normal i geodèsica]
+Els escalars $k_n=\inner{\gamma''}{N}$ i $k_g=\inner{\gamma''}{N\wedge\gamma'}$
+s'anomenen \emph{curvatura normal} i \emph{curvatura geodèsica} de $\gamma$. Com
+que les dues components són ortogonals, $\kappa^2=k_n^2+k_g^2$, on
+$\kappa=\norm{\gamma''}$ és la curvatura de $\gamma$ com a corba de l'espai.
+\end{definicio}
+
+La curvatura normal mesura la part de l'acceleració que la superfície imposa
+inevitablement (depèn només de la direcció tangent, pel teorema de Meusnier), i
+la curvatura geodèsica mesura la part que un habitant de $S$ percep com a gir
+dins de la superfície. La clau del que segueix és que la curvatura geodèsica és
+exactament la norma de la derivada covariant de la velocitat.
+
+\begin{observacio}
+Per a una corba parametritzada per l'arc, la component tangencial de $\gamma''$
+és precisament $D\gamma'/dt$. En efecte, $\gamma''=d\gamma'/dt$ i la seva
+projecció sobre el pla tangent és, per definició, $D\gamma'/dt$; però aquesta
+projecció és justament el terme $k_g\,(N\wedge\gamma')$, ja que $k_n N$ és
+normal. Per tant $\norm{D\gamma'/dt}=\abs{k_g}$.
+\end{observacio}
+
+\section{Geodèsiques i l'equació de les geodèsiques}
+
+Una recta de l'espai es caracteritza per tenir acceleració nul·la; un habitant
+de $S$, que només percep la part tangencial de l'acceleració, anomenarà
+«rectes» les corbes amb derivada covariant de la velocitat nul·la.
+
+\begin{definicio}[Geodèsica]
+Una corba $\gamma:I\to S$ és una \emph{geodèsica} si el seu camp velocitat és
+paral·lel al llarg d'ella mateixa, és a dir, $D\gamma'/dt\equiv 0$.
+Equivalentment, $\gamma''$ és normal a $S$ en tot punt.
+\end{definicio}
+
+\begin{lema}
+Si $\gamma$ és una geodèsica, aleshores $\norm{\gamma'}$ és constant.
+\end{lema}
+
+\begin{proof}
+Com que $\gamma'$ és tangent i $D\gamma'/dt=0$,
+\[
+  \frac{d}{dt}\inner{\gamma'}{\gamma'}
+  =2\Big\langle\frac{d\gamma'}{dt},\gamma'\Big\rangle
+  =2\Big\langle\frac{D\gamma'}{dt},\gamma'\Big\rangle=0,
+\]
+on hem usat que $d\gamma'/dt$ i $D\gamma'/dt$ es diferencien en un vector normal
+a $S$, ortogonal a $\gamma'$. Per tant $\norm{\gamma'}$ és constant.
+\end{proof}
+
+Així, tota geodèsica es recorre a velocitat constant: està parametritzada per un
+múltiple de l'arc. Això explica que la parametrització no sigui lliure, i que
+una corba recorreguda a velocitat variable no pugui ser geodèsica encara que la
+seva traça ho sembli.
+
+\begin{lema}[Reparametrització]
+Sigui $\tilde\gamma=\gamma\circ\phi$ amb $\phi$ un canvi de paràmetre.
+Aleshores
+\[
+  \frac{D\tilde\gamma'}{dt}
+  =(\phi')^2\,\Big(\frac{D\gamma'}{dt}\circ\phi\Big)+\phi''\,(\gamma'\circ\phi).
+\]
+En conseqüència, si $\gamma$ és geodèsica, $\tilde\gamma$ ho és si i només si
+$\phi$ és afí, $\phi(t)=at+b$. A més, tota corba no constant amb
+$D\tilde\gamma'/dt$ proporcional a $\tilde\gamma'$ és una reparametrització d'una
+geodèsica, i la seva reparametrització per l'arc és una geodèsica.
+\end{lema}
+
+\begin{proof}
+Per la regla de la cadena $\tilde\gamma'=\phi'\,(\gamma'\circ\phi)$; derivant de
+nou i projectant sobre el pla tangent s'obté la fórmula, on el terme $\phi''$
+sobreviu perquè $\gamma'\circ\phi$ ja és tangent. Si $\gamma$ és geodèsica el
+primer sumand s'anul·la, i $D\tilde\gamma'/dt=0$ equival a $\phi''=0$ (ja que
+$\gamma'\neq 0$), és a dir, $\phi$ afí. L'última afirmació surt d'imposar
+proporcionalitat i resoldre l'equació diferencial resultant per a $\phi$.
+\end{proof}
+
+\begin{proposicio}
+Una corba $\gamma$ parametritzada per l'arc és una geodèsica si i només si
+$k_g\equiv 0$.
+\end{proposicio}
+
+\begin{proof}
+En parametrització per l'arc, $\gamma''=k_n N+k_g(N\wedge\gamma')$, i la
+component tangencial és $D\gamma'/dt=k_g(N\wedge\gamma')$. Per tant
+$D\gamma'/dt=0$ si i només si $k_g=0$.
+\end{proof}
+
+\begin{exemple}\label{ex:geod-classiques}
+Vegem alguns casos immediats.
+\begin{enumerate}[label=(\arabic*)]
+\item Tota recta continguda en una superfície és geodèsica: té $\gamma''=0$, que
+és trivialment normal.
+\item Al pla, les geodèsiques són exactament les rectes.
+\item A l'esfera, les geodèsiques són els cercles màxims: si $\gamma$ recorre un
+cercle màxim a velocitat constant, $\gamma''$ apunta cap al centre de l'esfera,
+que és la direcció normal.
+\item Al cilindre, les geodèsiques són les hèlixs, incloent-hi com a casos límit
+les generatrius rectes i els cercles perpendiculars a l'eix.
+\end{enumerate}
+\end{exemple}
+
+Traduïm ara la condició $D\gamma'/dt=0$ a coordenades. El resultat és el sistema
+d'equacions diferencials que governa totes les geodèsiques.
+
+\begin{proposicio}[Equació de les geodèsiques]
+En coordenades locals $\gamma(t)=\varphi(u^1(t),u^2(t))$, la condició
+$D\gamma'/dt=0$ equival al sistema
+\[
+  \ddot u^{\,k}+\sum_{i,j}\Gamma^k_{ij}\,\dot u^{\,i}\,\dot u^{\,j}=0,
+  \qquad k=1,2.
+\]
+\end{proposicio}
+
+\begin{proof}
+Apliquem l'expressió en coordenades de la derivada covariant al camp
+$V=\gamma'=\sum_i \dot u^{\,i}\varphi_i$, és a dir, amb $v^i=\dot u^{\,i}$.
+Llavors $\dot v^{\,k}=\ddot u^{\,k}$ i
+\[
+  \frac{D\gamma'}{dt}
+  =\sum_k\Big(\ddot u^{\,k}+\sum_{i,j}\Gamma^k_{ij}\,\dot u^{\,i}\,\dot u^{\,j}\Big)\varphi_k .
+\]
+Aquest camp és nul si i només si s'anul·la cada coeficient, que és el sistema
+enunciat.
+\end{proof}
+
+\begin{proposicio}[Existència i unicitat]
+Per a tot $p\in S$ i tot $v\in T_pS$ existeix una única geodèsica maximal
+$\gamma:I\to S$ amb $\gamma(0)=p$ i $\gamma'(0)=v$.
+\end{proposicio}
+
+\begin{proof}
+L'equació de les geodèsiques és un sistema autònom de segon ordre en
+$(u^1,u^2)$; escrit com a sistema de primer ordre en
+$(u^1,u^2,\dot u^1,\dot u^2)$, té costat dret de classe $C^\infty$ (els
+$\Gamma^k_{ij}$ són diferenciables). El teorema de Picard--Lindelöf dóna
+existència i unicitat local per a cada condició inicial
+$(p,v)$; enganxant solucions s'obté una única geodèsica maximal.
+\end{proof}
+
+Com que els símbols de Christoffel només depenen de la primera forma
+fonamental, l'equació de les geodèsiques és intrínseca, i per tant es conserva
+per isometries.
+
+\begin{proposicio}
+Tota isometria local envia geodèsiques a geodèsiques.
+\end{proposicio}
+
+\begin{proof}
+Una isometria local conserva $(g_{ij})$, i per tant els símbols de Christoffel i
+l'equació de les geodèsiques. Si $\gamma$ satisfà l'equació en $S_1$, la seva
+imatge la satisfà en $S_2$ amb les mateixes funcions coordenades.
+\end{proof}
+
+Finalment, l'equació de les geodèsiques admet una lectura variacional que serà
+la porta d'entrada a la secció sobre minimització.
+
+\begin{proposicio}[Caracterització variacional]
+L'equació de les geodèsiques és l'equació d'Euler--Lagrange del funcional
+d'energia
+\[
+  E[\gamma]=\frac12\int \sum_{i,j} g_{ij}\,\dot u^{\,i}\,\dot u^{\,j}\,dt .
+\]
+Al llarg de tota geodèsica, la quantitat $\tfrac12\norm{\gamma'}^2$ es conserva.
+\end{proposicio}
+
+\begin{proof}
+Amb el lagrangià $L=\tfrac12\sum_{i,j}g_{ij}\dot u^{\,i}\dot u^{\,j}$, es té
+$\partial L/\partial\dot u^{\,l}=\sum_j g_{lj}\dot u^{\,j}$ i
+$\partial L/\partial u^{\,l}=\tfrac12\sum_{i,j}\partial_l g_{ij}\,\dot u^{\,i}\dot u^{\,j}$.
+L'equació d'Euler--Lagrange
+$\frac{d}{dt}\big(\partial L/\partial\dot u^{\,l}\big)-\partial L/\partial u^{\,l}=0$
+esdevé
+\[
+  \sum_j g_{lj}\ddot u^{\,j}
+  +\sum_{i,j}\partial_i g_{lj}\,\dot u^{\,i}\dot u^{\,j}
+  -\tfrac12\sum_{i,j}\partial_l g_{ij}\,\dot u^{\,i}\dot u^{\,j}=0 .
+\]
+Simetritzant el segon terme en $i,j$ i multiplicant per $g^{kl}$ es recupera
+exactament $\ddot u^{\,k}+\sum_{i,j}\Gamma^k_{ij}\dot u^{\,i}\dot u^{\,j}=0$. La
+conservació de $\tfrac12\norm{\gamma'}^2$ és el lema anterior sobre la
+constància de $\norm{\gamma'}$.
+\end{proof}
+
+\section{Geodèsiques en superfícies de revolució i la relació de Clairaut}
+
+Les superfícies de revolució ofereixen el terreny ideal per veure l'equació de
+les geodèsiques en acció, perquè posseeixen una simetria que produeix una
+quantitat conservada. Prenem la parametrització
+$\varphi(u,v)=(f(u)\cos v,\,f(u)\sin v,\,g(u))$ amb la generatriu parametritzada
+per l'arc, de manera que $f'^2+g'^2=1$. La primera forma fonamental és
+$I=du^2+f^2\,dv^2$, i el lagrangià d'energia val
+$L=\tfrac12\big(\dot u^2+f^2\dot v^2\big)$.
+
+\begin{proposicio}
+En una superfície de revolució:
+\begin{enumerate}[label=(\roman*)]
+\item els meridians $v=v_0$ són geodèsiques;
+\item un paral·lel $u=u_0$ és geodèsica si i només si $f'(u_0)=0$;
+\item al llarg de tota geodèsica, la quantitat $f^2\dot v$ és constant.
+\end{enumerate}
+\end{proposicio}
+
+\begin{proof}
+Les equacions d'Euler--Lagrange de $L$ són
+\[
+  \ddot u-f f'\,\dot v^2=0,\qquad \frac{d}{dt}\big(f^2\dot v\big)=0 .
+\]
+La segona equació és exactament (iii). Per a un meridià, $v\equiv v_0$ dóna
+$\dot v=0$; la segona equació es compleix trivialment i la primera esdevé
+$\ddot u=0$, satisfeta si $u$ es recorre a velocitat constant (com correspon a
+una geodèsica). Per a un paral·lel, $u\equiv u_0$ dóna $\ddot u=0$, de manera que
+la primera equació exigeix $f(u_0)f'(u_0)\dot v^2=0$; com que $f(u_0)>0$ i
+$\dot v\neq 0$, cal $f'(u_0)=0$. Recíprocament, si $f'(u_0)=0$ ambdues equacions
+es satisfan i el paral·lel és geodèsica.
+\end{proof}
+
+La quantitat conservada $f^2\dot v$ admet una interpretació geomètrica molt
+neta, que és el contingut de la relació de Clairaut.
+
+\begin{teorema}[Relació de Clairaut]
+Sigui $\gamma$ una corba amb $\gamma'\neq 0$ sobre una superfície de revolució, i
+sigui $\psi(t)$ l'angle entre $\gamma'$ i el paral·lel que passa per
+$\gamma(t)$. Si $\gamma$ és geodèsica, aleshores
+\[
+  f(\gamma(t))\cos\psi(t)=\text{constant}.
+\]
+Recíprocament, si $\gamma$ satisfà aquesta relació i no recorre cap tros de
+paral·lel, aleshores és una geodèsica.
+\end{teorema}
+
+\begin{proof}
+Suposem $\gamma$ parametritzada per l'arc, de manera que $\norm{\gamma'}=1$.
+L'angle $\psi$ amb el paral·lel es mesura respecte del vector tangent al
+paral·lel, que és $\varphi_v$, de norma $\norm{\varphi_v}=f$. Aleshores
+\[
+  \cos\psi
+  =\frac{\inner{\gamma'}{\varphi_v}}{\norm{\gamma'}\,\norm{\varphi_v}}
+  =\frac{\inner{\dot u\,\varphi_u+\dot v\,\varphi_v}{\varphi_v}}{f}
+  =\frac{f^2\dot v}{f}=f\dot v,
+\]
+on hem usat $F=\inner{\varphi_u}{\varphi_v}=0$ i $G=f^2$. Per tant
+$f\cos\psi=f^2\dot v$, que és constant al llarg de la geodèsica per l'apartat
+(iii) de la proposició anterior. Per al recíproc, si $f^2\dot v$ és constant es
+compleix la segona equació d'Euler--Lagrange; combinada amb la conservació de la
+velocitat (parametrització per l'arc) es dedueix la primera equació allà on
+$\dot u\neq 0$, és a dir, allà on $\gamma$ no recorre un paral·lel.
+\end{proof}
+
+\begin{exemple}[Geodèsiques de la pseudosfera]
+La pseudosfera és la superfície de revolució de curvatura de Gauss constant
+$K=-1$ generada per una tractriu. Amb una parametrització adequada, la seva
+primera forma fonamental és $I=du^2+e^{2u}\,dv^2$ amb $u<0$. Introduïm el canvi
+$w=e^{-u}$; aleshores $du=-dw/w$ i $e^{2u}=1/w^2$, de manera que
+\[
+  I=\frac{dv^2+dw^2}{w^2},
+\]
+que és exactament la mètrica del \emph{model del semiplà superior de Poincaré}.
+La distància a l'eix de rotació és $f=e^{u}=1/w$, i la relació de Clairaut
+$f\cos\psi=\text{const}$ es tradueix, després d'integrar amb la lligadura
+$\dot v^2+\dot w^2=w^2$ (parametrització per l'arc), en
+\[
+  (v-v_0)^2+w^2=\frac{1}{\Omega^2},
+\]
+on $\Omega$ és la constant de Clairaut. Les geodèsiques són, doncs, les
+semicircumferències centrades sobre l'eix $w=0$, juntament amb les rectes
+verticals $v=\text{const}$ (el cas límit $\Omega=0$, els meridians). Aquestes
+són precisament les geodèsiques de la geometria hiperbòlica. Convé notar que la
+condició $u<0$ imposa $w>1$, de manera que sobre la pseudosfera les geodèsiques
+no es poden tancar: la pseudosfera realitza només una part del pla hiperbòlic.
+\end{exemple}
+
+\section{Longitud, energia i minimització local}
+
+Les geodèsiques s'han definit com les corbes «rectes» de la superfície, però
+històricament les rectes es caracteritzen també com els camins més curts. Volem
+veure fins a quin punt les dues nocions coincideixen. Introduïm els dos
+funcionals rellevants,
+\[
+  L[\gamma]=\int_a^b \norm{\gamma'}\,dt
+  =\int_a^b\sqrt{\textstyle\sum_{i,j} g_{ij}\dot u^{\,i}\dot u^{\,j}}\,dt,
+  \qquad
+  E[\gamma]=\frac12\int_a^b \sum_{i,j} g_{ij}\dot u^{\,i}\dot u^{\,j}\,dt,
+\]
+la \emph{longitud} i l'\emph{energia}. La diferència essencial és que la
+longitud és invariant per reparametritzacions, mentre que l'energia no: l'energia
+fixa la parametrització (a velocitat constant), la longitud no.
+
+\begin{proposicio}
+Els punts crítics del funcional longitud són exactament les geodèsiques
+reparametritzades. En particular, tota corba que minimitzi la longitud entre els
+seus extrems és una reparametrització d'una geodèsica.
+\end{proposicio}
+
+\begin{proof}
+Escrivim $T=\tfrac12\sum g_{ij}\dot u^{\,i}\dot u^{\,j}$, de manera que
+$L=\sqrt{2T}$. Denotant per $[\,\cdot\,]_k$ l'operador d'Euler--Lagrange respecte
+de $u^k$, la regla de la cadena dóna
+\[
+  [L]_k=\frac{1}{L}\,[T]_k+\frac{d}{dt}\!\Big(\frac{1}{L}\Big)\frac{\partial T}{\partial\dot u^{\,k}} .
+\]
+Si parametritzem la corba per l'arc, $L\equiv 1$ és constant, el segon terme
+s'anul·la i $[L]_k=[T]_k$. Per tant $\gamma$ és punt crític de la longitud (en
+parametrització per l'arc) si i només si ho és de l'energia, és a dir, si i
+només si és geodèsica. Com que la longitud és invariant per reparametrització,
+qualsevol punt crític és una reparametrització d'una tal corba. En particular,
+un minimitzant de la longitud n'és un punt crític i, doncs, una geodèsica
+reparametritzada.
+\end{proof}
+
+Aquesta proposició diu que els camins més curts, si existeixen, són
+geodèsiques. El recíproc, en canvi, no és cert globalment: una geodèsica pot
+deixar de ser el camí més curt més enllà d'una certa distància (pensem en dos
+punts propers sobre un cercle màxim de l'esfera, units tant per l'arc curt com
+pel llarg; només el primer minimitza). El resultat correcte és local.
+
+\begin{teorema}[Distància intrínseca i minimització local]
+Sigui $S$ connexa. La funció
+\[
+  d(p,q)=\inf\big\{\,L[\gamma]:\gamma\ \text{camí } C^1\text{ a trossos de } p \text{ a } q \text{ en } S\,\big\}
+\]
+és una distància que indueix la topologia de $S$. A més, tot punt té un entorn
+prou petit dins del qual dos punts qualssevol estan units per una única
+geodèsica minimitzant, de longitud $d(p,q)$. Aquesta minimització no és, en
+general, global (per exemple sobre $\R^2\setminus\{0\}$).
+\end{teorema}
+
+\begin{proof}[Esquema de la demostració]
+La simetria i la desigualtat triangular de $d$ són immediates a partir de la
+definició per ínfim i de la concatenació de camins; que $d(p,q)=0$ impliqui
+$p=q$ i que $d$ indueixi la topologia de $S$ es dedueix comparant, en una carta,
+la longitud intrínseca amb la distància euclidiana. Per a la minimització
+local, es considera l'\emph{aplicació exponencial} $\exp_p$, que a cada
+$v\in T_pS$ prou petit li assigna $\gamma_v(1)$, on $\gamma_v$ és la geodèsica
+amb $\gamma_v(0)=p$, $\gamma_v'(0)=v$. Aquesta aplicació és un difeomorfisme
+local en un entorn de l'origen; en coordenades polars geodèsiques la mètrica
+pren la forma $I=dr^2+G(r,\vartheta)\,d\vartheta^2$, i el \emph{lema de Gauss}
+(els cercles geodèsics són ortogonals als radis geodèsics) permet comparar
+qualsevol camí amb el radi geodèsic i concloure que aquest darrer és l'únic
+minimitzant.
+\end{proof}
+
+\section{El teorema de Hopf--Rinow}
+
+El teorema local anterior deixa oberta la pregunta global: quan podem garantir
+que dos punts qualssevol estan units per una geodèsica minimitzant, i que les
+geodèsiques es poden prolongar indefinidament? La resposta la dóna el teorema de
+Hopf--Rinow, que relaciona una propietat geomètrica (la prolongabilitat de les
+geodèsiques) amb una propietat mètrica (la completesa de l'espai de distàncies).
+
+\begin{teorema}[Hopf--Rinow]
+Sigui $S$ una superfície regular connexa. Les condicions següents són
+equivalents:
+\begin{enumerate}[label=(\roman*)]
+\item les geodèsiques maximals estan definides per a tot $t\in\R$ (és a dir, $S$
+és \emph{geodèsicament completa});
+\item l'espai mètric $(S,d)$ és complet.
+\end{enumerate}
+Quan es compleixen, dos punts qualssevol $p,q\in S$ estan units per una
+geodèsica de longitud exactament $d(p,q)$. En particular, tota superfície tancada
+de $\R^3$ satisfà aquestes condicions.
+\end{teorema}
+
+\begin{proof}[Esquema de la demostració]
+$(i)\Rightarrow(ii)$: si les geodèsiques es prolonguen indefinidament,
+l'aplicació exponencial $\exp_p$ està definida en tot $T_pS$, i els conjunts
+$\exp_p(\overline{B(0,r)})$ són compactes; el pas substancial és veure que tota
+bola mètrica tancada hi queda continguda (cosa que equival a l'exhaustivitat de
+$\exp_p$). Admès això, una successió de Cauchy en $(S,d)$, en ser fitada, queda
+continguda en un d'aquests compactes i, per compacitat, convergeix, de manera
+que $(S,d)$ és complet.
+
+$(ii)\Rightarrow(i)$: si una geodèsica maximal $\gamma$ estigués definida només
+en un interval acotat $[0,T)$, prenent una successió $t_n\to T$ la successió
+$\gamma(t_n)$ seria de Cauchy (perquè $\norm{\gamma'}$ és constant i controla la
+distància); pel fet de ser $(S,d)$ complet convergiria a un punt, al voltant del
+qual el teorema d'existència local permetria prolongar $\gamma$ més enllà de
+$T$, contradient la maximalitat.
+
+Existència d'un minimitzant: fixats $p,q$, es pren la geodèsica que surt de $p$
+en la direcció que apunta «cap a $q$», triada per compacitat de l'esfera unitat
+de $T_pS$; un argument de continuïtat sobre el conjunt dels paràmetres on
+aquesta geodèsica realitza la distància fins a $q$ mostra que arriba a $q$ amb
+longitud $d(p,q)$. Finalment, una superfície tancada de $\R^3$ és completa com a
+subespai mètric de $\R^3$, i la distància intrínseca $d$ domina la distància
+euclidiana, de manera que $(S,d)$ també és complet.
+\end{proof}
+
+\begin{observacio}
+La hipòtesi de completesa és imprescindible: sobre el pla amb un punt tret,
+$\R^2\setminus\{0\}$, les geodèsiques que apunten cap a l'origen no es poden
+prolongar, l'espai no és complet, i dos punts diametralment oposats respecte del
+forat no es poden unir amb una geodèsica minimitzant. La pseudosfera, tot i tenir
+curvatura constant $K=-1$, tampoc és completa, perquè té una vora singular; és el
+pla hiperbòlic abstracte, i no la pseudosfera, el que realitza completament la
+geometria de curvatura $-1$.
+\end{observacio}

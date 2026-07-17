@@ -1,0 +1,578 @@
+\chapter{Superfícies}
+
+En el capítol anterior hem estudiat els objectes geomètrics de dimensió $1$
+immersos en l'espai euclidià. Ara pugem una dimensió: volem donar un sentit
+precís a la idea intuïtiva de superfície, un objecte que localment s'assembla a
+un tros de pla però que globalment pot corbar-se, tancar-se o retorçar-se.
+
+La manera de fer-ho rigorós consisteix a exigir que, al voltant de cada punt, la
+superfície es pugui descriure com la imatge d'un tros de pla mitjançant una
+aplicació prou regular. Aquesta idea, la parametrització, és l'eina de treball
+de tot el capítol. A partir d'ella construirem l'espai tangent, aprendrem a
+derivar aplicacions entre superfícies i, finalment, introduirem la primera forma
+fonamental, que codifica tota la geometria mètrica \emph{intrínseca}: longituds,
+angles i àrees mesurats sobre la superfície mateixa, sense sortir-ne.
+
+Al llarg del capítol treballarem sobre $\R^3$ amb el producte escalar habitual,
+que denotem $\inner{\cdot}{\cdot}$, tot i que bona part de les definicions tenen
+sentit en $\R^n$. Suposem sempre que les aplicacions són de classe $C^k$ amb $k$
+prou gran (o directament $C^\infty$).
+
+\section{Superfícies regulars i parametritzacions}
+
+\begin{definicio}[Superfície regular]
+Un subconjunt $S\subseteq\R^3$ és una \emph{superfície regular} si per a cada
+punt $p\in S$ existeixen un obert $V\subseteq\R^3$ amb $p\in V$, un obert
+$W\subseteq\R^2$ i una aplicació $\varphi:W\to\R^3$ de classe $C^k$, anomenada
+\emph{parametrització} (o \emph{carta}) al voltant de $p$, que compleix:
+\begin{enumerate}[label=(\roman*)]
+  \item $\varphi(W)=V\cap S$ i $\varphi:W\to V\cap S$ és un homeomorfisme;
+  \item la diferencial $D\varphi(q)$ té rang $2$ per a tot $q\in W$.
+\end{enumerate}
+Un conjunt de parametritzacions les imatges de les quals recobreixen $S$ es diu
+un \emph{atles} de $S$.
+\end{definicio}
+
+Escrivint $\varphi(u,v)=\bigl(\varphi^1(u,v),\varphi^2(u,v),\varphi^3(u,v)\bigr)$
+i denotant $\varphi_u=\partial\varphi/\partial u$, $\varphi_v=\partial\varphi/\partial v$,
+la condició de rang $2$ equival a que $\varphi_u$ i $\varphi_v$ siguin linealment
+independents en cada punt, és a dir, a que
+\[
+  \varphi_u\wedge\varphi_v\neq 0 \qquad\text{arreu.}
+\]
+
+\begin{observacio}
+Cadascuna de les dues condicions té un paper concret. El rang $2$ garanteix que
+$\varphi$ no col·lapsa direccions ni crea plecs infinitesimals; és la condició
+diferencial de \emph{regularitat}. Que $\varphi$ sigui un homeomorfisme sobre la
+seva imatge és una condició \emph{topològica} que impedeix autointerseccions i
+recobriments no injectius. Cap de les dues per si sola és suficient: hi ha
+aplicacions de rang $2$ la imatge de les quals es talla a si mateixa, i n'hi ha
+d'injectives però amb diferencial degenerada.
+\end{observacio}
+
+Sovint una superfície apareix descrita implícitament, com el conjunt de solucions
+d'una equació. El resultat següent explica quan aquesta descripció produeix una
+superfície regular.
+
+\begin{proposicio}[Superfície com a conjunt de nivell]\label{prop:nivell}
+Siguin $W\subseteq\R^3$ un obert, $F:W\to\R$ de classe $C^k$ i $c\in\R$. Posem
+$S=F^{-1}(c)$ i suposem $S\neq\emptyset$. Si $DF(x)\neq 0$ per a tot $x\in S$
+(és a dir, $c$ és un \emph{valor regular} de $F$), aleshores $S$ és una
+superfície regular.
+\end{proposicio}
+
+\begin{proof}
+Sigui $p=(x_0,y_0,z_0)\in S$. Com que $DF(p)=(F_x,F_y,F_z)(p)\neq 0$, alguna de
+les derivades parcials no s'anul·la; sense pèrdua de generalitat suposem
+$F_z(p)\neq 0$. El teorema de la funció implícita proporciona un obert
+$W'\subseteq\R^2$ amb $(x_0,y_0)\in W'$ i una funció $h:W'\to\R$ de classe $C^k$
+tal que $h(x_0,y_0)=z_0$ i
+\[
+  F\bigl(x,y,h(x,y)\bigr)=c \qquad\text{per a tot }(x,y)\in W',
+\]
+de manera que en un entorn $V$ de $p$ el conjunt $S$ coincideix amb el gràfic
+$z=h(x,y)$. Definim
+\[
+  \varphi:W'\to\R^3,\qquad \varphi(x,y)=\bigl(x,y,h(x,y)\bigr).
+\]
+Aleshores $\varphi$ és de classe $C^k$ i $\varphi_x=(1,0,h_x)$,
+$\varphi_y=(0,1,h_y)$ són linealment independents, així que $D\varphi$ té rang $2$.
+A més $\varphi$ és un homeomorfisme sobre $V\cap S$: la seva inversa és la
+projecció $(x,y,z)\mapsto(x,y)$, que és contínua. Per tant $\varphi$ és una
+parametrització al voltant de $p$; com que $p$ era arbitrari, $S$ és una
+superfície regular.
+\end{proof}
+
+La demostració anterior mostra, de passada, un tipus especialment còmode de
+parametrització.
+
+\begin{definicio}[Gràfic]
+Si $h:W'\to\R$ és de classe $C^k$ sobre un obert $W'\subseteq\R^2$, el seu
+\emph{gràfic}
+\[
+  S=\{(x,y,h(x,y)):(x,y)\in W'\}
+\]
+és una superfície regular, parametritzada globalment per
+$\varphi(x,y)=(x,y,h(x,y))$. Aquestes cartes s'anomenen \emph{cartes de Monge}.
+\end{definicio}
+
+\begin{definicio}[Superfície parametritzada regular]\label{def:spr}
+Una \emph{superfície parametritzada regular} és una aplicació $\varphi:U\to\R^3$
+de classe $C^k$, amb $U\subseteq\R^2$ obert, tal que $D\varphi(q)$ té rang $2$
+per a tot $q\in U$. No s'exigeix que $\varphi$ sigui injectiva ni homeomorfisme.
+\end{definicio}
+
+Aquesta noció és estrictament més feble: la imatge $\varphi(U)$ pot no ser una
+superfície regular si $\varphi$ no és injectiva o no és homeomorfisme sobre la
+seva imatge. La regularitat només és una propietat \emph{local}, com precisa el
+lema següent, que a més és la clau tècnica de gairebé tot el que segueix.
+
+\begin{lema}[Extensió local d'una parametrització]\label{lema:extensio}
+Sigui $\varphi:U\to\R^3$ una superfície parametritzada regular i $q_0\in U$.
+Aleshores existeixen un obert $U_0\subseteq U$ amb $q_0\in U_0$, un obert
+$\Omega\subseteq\R^3$ i un difeomorfisme $C^k$ $\Phi:\Omega\to\Phi(\Omega)$ tal que
+\[
+  \Phi(u,v,0)=\varphi(u,v)\qquad\text{per a }(u,v,0)\in\Omega.
+\]
+En conseqüència, sobre $\varphi(U_0)$ la inversa $\varphi^{-1}$ és la restricció
+d'una aplicació $C^k$ (a saber, $\pi\circ\Phi^{-1}$, amb $\pi(x,y,z)=(x,y)$).
+\end{lema}
+
+\begin{proof}
+Fixem el vector $n=\varphi_u(q_0)\wedge\varphi_v(q_0)$, que és no nul i
+perpendicular al pla generat per $\varphi_u(q_0)$ i $\varphi_v(q_0)$. Definim
+\[
+  \Phi(u,v,t)=\varphi(u,v)+t\,n.
+\]
+La seva diferencial en $(q_0,0)$ té per columnes $\varphi_u(q_0)$,
+$\varphi_v(q_0)$ i $n$, que són linealment independents; per tant $D\Phi(q_0,0)$
+és invertible. Pel teorema de la funció inversa, $\Phi$ és un difeomorfisme $C^k$
+d'un entorn $\Omega$ de $(q_0,0)$ sobre un obert de $\R^3$. Fent $t=0$ recuperem
+$\varphi$, i component amb la projecció $\pi$ obtenim $\pi\circ\Phi^{-1}=\varphi^{-1}$
+sobre la imatge corresponent.
+\end{proof}
+
+\begin{exemple}[Superfícies clàssiques]\label{ex:classiques}
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{Cilindre} $x^2+y^2=a^2$. És el conjunt de nivell de
+  $F(x,y,z)=x^2+y^2$ amb $DF=(2x,2y,0)\neq 0$ sobre $S$; per la
+  Proposició~\ref{prop:nivell} és regular. Una carta és
+  $\varphi(u,v)=(a\cos u,a\sin u,v)$.
+  \item \textbf{Esfera} $x^2+y^2+z^2=a^2$. Valor regular de
+  $F(x,y,z)=x^2+y^2+z^2$: $DF=(2x,2y,2z)$ només s'anul·la a l'origen, que no
+  pertany a $S$; per tant regular. En
+  coordenades esfèriques $\varphi(\theta,\phi)=(a\sin\theta\cos\phi,
+  a\sin\theta\sin\phi,a\cos\theta)$, que cobreix l'esfera menys un semimeridià i
+  els dos pols (on la parametrització degenera); per recobrir-la del tot calen
+  diverses cartes.
+  \item \textbf{Tor}. Amb $a>b>0$,
+  $\varphi(u,v)=\bigl((a+b\cos u)\cos v,(a+b\cos u)\sin v,b\sin u\bigr)$
+  parametritza el tor de revolució, una superfície regular.
+  \item \textbf{Con} $x^2+y^2=z^2$. \emph{No} és una superfície regular: al
+  vèrtex $z=0$ la descripció implícita perd el rang màxim i, geomètricament, hi
+  ha una punta. En canvi $S\setminus\{0\}$ sí que ho és.
+  \item L'aplicació $\varphi(u,v)=(u^2,u^3,v)$ és injectiva però \emph{no}
+  regular a $u=0$: allà $\varphi_u=(2u,3u^2,0)$ s'anul·la i apareix una arrel
+  (una cúspide en cada tall $v=\text{const}$).
+\end{enumerate}
+\end{exemple}
+
+\section{Canvi de paràmetres i aplicacions diferenciables}
+
+Un mateix tros de superfície admet moltes parametritzacions. Per poder parlar de
+propietats de la superfície (i no de la carta triada) cal comprovar que el pas
+d'una parametrització a una altra és prou suau.
+
+\begin{lema}[Canvi de paràmetres]\label{lema:canvi}
+Siguin $\varphi:W\to S$ i $\psi:W'\to S$ dues parametritzacions d'una superfície
+regular $S$ amb imatges que es tallen, i sigui $V=\varphi(W)\cap\psi(W')\neq\emptyset$.
+Aleshores el \emph{canvi de coordenades}
+\[
+  \psi^{-1}\circ\varphi:\varphi^{-1}(V)\longrightarrow\psi^{-1}(V)
+\]
+és un difeomorfisme $C^k$ entre oberts de $\R^2$.
+\end{lema}
+
+\begin{proof}
+Sobre $\varphi^{-1}(V)$ escrivim, aplicant el Lema~\ref{lema:extensio} a $\psi$,
+\[
+  \psi^{-1}\circ\varphi=(\pi\circ\Psi^{-1})\circ\varphi,
+\]
+on $\Psi$ és l'extensió local de $\psi$. Com que $\Psi^{-1}$ i $\varphi$ són de
+classe $C^k$, la composició també ho és. Intercanviant els papers de $\varphi$ i
+$\psi$ obtenim que la inversa $\varphi^{-1}\circ\psi$ és igualment $C^k$. Per
+tant $\psi^{-1}\circ\varphi$ és un difeomorfisme.
+\end{proof}
+
+Aquest lema legitima la definició següent: una propietat expressada en
+coordenades és intrínseca si es preserva pel canvi de paràmetres.
+
+\begin{definicio}[Funció diferenciable sobre una superfície]
+Una funció $f:S\to\R$ és \emph{diferenciable} en $p\in S$ si per a alguna
+parametrització $\varphi$ al voltant de $p$ la composició $f\circ\varphi$ és de
+classe $C^k$ en un entorn de $\varphi^{-1}(p)$. Pel Lema~\ref{lema:canvi} la
+condició no depèn de la carta triada: si val per a una, val per a totes, ja que
+$f\circ\psi=(f\circ\varphi)\circ(\varphi^{-1}\circ\psi)$.
+\end{definicio}
+
+\begin{definicio}[Aplicació diferenciable entre superfícies]
+Siguin $S_1,S_2\subseteq\R^3$ superfícies regulars i $f:S_1\to S_2$. Diem que $f$
+és \emph{diferenciable} en $p\in S_1$ si, prenent parametritzacions
+$\varphi$ de $S_1$ al voltant de $p$ i $\psi$ de $S_2$ al voltant de $f(p)$, la
+\emph{expressió local}
+\[
+  \psi^{-1}\circ f\circ\varphi
+\]
+és de classe $C^k$ en un entorn de $\varphi^{-1}(p)$. De nou, el
+Lema~\ref{lema:canvi} garanteix que la definició és independent de les cartes.
+\end{definicio}
+
+\begin{lema}\label{lema:restriccio}
+Si $F:\R^3\to\R^3$ (o, més en general, definida en un obert) és de classe $C^k$ i
+compleix $F(S_1)\subseteq S_2$, aleshores la restricció $f=F|_{S_1}:S_1\to S_2$ és
+diferenciable.
+\end{lema}
+
+\begin{proof}
+Amb parametritzacions $\varphi,\psi$ com abans, l'expressió local és
+$\psi^{-1}\circ F\circ\varphi=(\pi\circ\Psi^{-1})\circ F\circ\varphi$, composició
+d'aplicacions $C^k$ gràcies al Lema~\ref{lema:extensio}.
+\end{proof}
+
+\begin{definicio}[Difeomorfisme]
+Una aplicació $f:S_1\to S_2$ és un \emph{difeomorfisme} si és bijectiva,
+diferenciable i amb inversa diferenciable. En aquest cas $S_1$ i $S_2$ són
+\emph{difeomorfes}. Tota parametrització $\varphi:U\to\varphi(U)\subseteq S$ és,
+en particular, un difeomorfisme sobre la seva imatge.
+\end{definicio}
+
+\begin{exemple}
+El cilindre $S=\{x^2+y^2=1\}$ és difeomorf al pla foradat $\R^2\setminus\{0\}$.
+L'aplicació $F(x,y,z)=(e^{z}x,e^{z}y)$ el porta sobre $\R^2\setminus\{0\}$ i té
+inversa diferenciable $G(a,b)=\bigl(a/r,\,b/r,\,\log r\bigr)$ amb
+$r=\sqrt{a^2+b^2}$. Pel Lema~\ref{lema:restriccio}, tant $F$ com $G$ són
+diferenciables com a aplicacions entre superfícies.
+\end{exemple}
+
+\section{El pla tangent i el diferencial}
+
+Volem associar a cada punt de la superfície un pla que l'aproximi a primer ordre.
+La manera més geomètrica de fer-ho és a través de les velocitats de les corbes
+que hi passen.
+
+\begin{definicio}[Espai tangent]
+Sigui $S$ una superfície regular i $p\in S$. L'\emph{espai tangent} a $S$ en $p$ és
+\[
+  T_pS=\bigl\{\gamma'(0):\gamma:(-\varepsilon,\varepsilon)\to S\ \text{diferenciable},\ \gamma(0)=p\bigr\}.
+\]
+El \emph{pla tangent} és el subespai afí $p+T_pS$.
+\end{definicio}
+
+\begin{lema}\label{lema:tangent}
+Sigui $\varphi:W\to S$ una parametrització amb $\varphi(q_0)=p$. Aleshores
+\[
+  T_pS=\operatorname{Im}D\varphi(q_0)=\operatorname{span}\{\varphi_u(q_0),\varphi_v(q_0)\},
+\]
+que és un subespai vectorial de dimensió $2$.
+\end{lema}
+
+\begin{proof}
+Vegem primer $\operatorname{Im}D\varphi(q_0)\subseteq T_pS$. Donat
+$w=D\varphi(q_0)(a,b)=a\,\varphi_u(q_0)+b\,\varphi_v(q_0)$, considerem la recta
+$q(t)=q_0+t(a,b)$, que roman dins $W$ per a $|t|$ petit, i la corba
+$\gamma=\varphi\circ q$. Aleshores $\gamma$ pren valors a $S$, $\gamma(0)=p$ i,
+per la regla de la cadena, $\gamma'(0)=D\varphi(q_0)(a,b)=w$; per tant $w\in T_pS$.
+
+Recíprocament, sigui $\gamma:(-\varepsilon,\varepsilon)\to S$ amb $\gamma(0)=p$.
+Per a $t$ petit $\gamma(t)$ cau dins la imatge de $\varphi$, i pel
+Lema~\ref{lema:extensio} l'aplicació $\varphi^{-1}$ és la restricció d'una
+aplicació $C^k$; així $q=\varphi^{-1}\circ\gamma$ és una corba diferenciable a
+$W$ amb $q(0)=q_0$. Derivant $\gamma=\varphi\circ q$ resulta
+$\gamma'(0)=D\varphi(q_0)\,q'(0)\in\operatorname{Im}D\varphi(q_0)$.
+
+Finalment, com que $D\varphi(q_0)$ té rang $2$, la seva imatge és un subespai de
+dimensió $2$.
+\end{proof}
+
+Notem que la igualtat $T_pS=\operatorname{Im}D\varphi(q_0)$ no depèn de la carta:
+per la regla de la cadena, un altre parametritzat $\psi$ dóna la mateixa imatge,
+ja que les seves bases $\{\psi_u,\psi_v\}$ i $\{\varphi_u,\varphi_v\}$ es
+relacionen per la matriu jacobiana (invertible) del canvi de paràmetres.
+
+Quan la superfície ve donada implícitament, l'espai tangent té una descripció
+immediata.
+
+\begin{proposicio}\label{prop:kerDF}
+Sigui $S=F^{-1}(c)\subseteq\R^3$ amb $F$ de rang màxim sobre $S$, com a la
+Proposició~\ref{prop:nivell}. Aleshores, per a $p\in S$,
+\[
+  T_pS=\ker DF(p).
+\]
+\end{proposicio}
+
+\begin{proof}
+Si $v\in T_pS$, prenem $\gamma$ dins $S$ amb $\gamma(0)=p$, $\gamma'(0)=v$.
+Derivant la identitat $F(\gamma(t))=c$ obtenim $DF(p)\,v=0$, és a dir,
+$v\in\ker DF(p)$. Això prova $T_pS\subseteq\ker DF(p)$. Ara bé, com que
+$DF(p)\neq 0$, el nucli $\ker DF(p)$ té dimensió $2$, igual que $T_pS$; per tant
+els dos subespais coincideixen.
+\end{proof}
+
+Amb l'espai tangent podem derivar aplicacions entre superfícies.
+
+\begin{definicio}[Diferencial d'una aplicació entre superfícies]
+Sigui $f:S_1\to S_2$ diferenciable i $p\in S_1$. El \emph{diferencial} de $f$ en
+$p$ és l'aplicació
+\[
+  T_pf:T_pS_1\to T_{f(p)}S_2,\qquad T_pf\bigl(\gamma'(0)\bigr)=(f\circ\gamma)'(0),
+\]
+on $\gamma$ és qualsevol corba a $S_1$ amb $\gamma(0)=p$.
+\end{definicio}
+
+\begin{lema}\label{lema:diferencial}
+El diferencial $T_pf$ està ben definit i és lineal. A més, en les bases
+$\{\varphi_u,\varphi_v\}$ de $T_pS_1$ i $\{\psi_u,\psi_v\}$ de $T_{f(p)}S_2$, la
+seva matriu és la matriu jacobiana de l'expressió local $\psi^{-1}\circ f\circ\varphi$.
+\end{lema}
+
+\begin{proof}
+Escrivim $g=\psi^{-1}\circ f\circ\varphi$, l'expressió local, i sigui
+$\gamma=\varphi\circ q$ amb $q(0)=q_0=\varphi^{-1}(p)$. Aleshores
+$f\circ\gamma=\psi\circ(g\circ q)$, i derivant,
+\[
+  (f\circ\gamma)'(0)=D\psi(g(q_0))\,Dg(q_0)\,q'(0).
+\]
+D'una banda, això demostra que $(f\circ\gamma)'(0)$ només depèn de
+$\gamma'(0)=D\varphi(q_0)\,q'(0)$ i no de la corba concreta, de manera que $T_pf$
+està ben definit. De l'altra, la fórmula diu que en les bases indicades $T_pf$
+actua per la matriu $Dg(q_0)$, que és lineal.
+\end{proof}
+
+\begin{proposicio}[Functorialitat]\label{prop:functor}
+\begin{enumerate}[label=(\roman*)]
+  \item $T_p\Id_S=\Id_{T_pS}$.
+  \item $T_p(g\circ f)=T_{f(p)}g\circ T_pf$ per a $f:S_1\to S_2$, $g:S_2\to S_3$.
+  \item Si $f$ és un difeomorfisme, $T_pf$ és un isomorfisme, amb
+  $(T_pf)^{-1}=T_{f(p)}(f^{-1})$. Recíprocament, $f$ és un difeomorfisme local en
+  $p$ si i només si $T_pf$ és un isomorfisme.
+\end{enumerate}
+\end{proposicio}
+
+\begin{proof}
+Els apartats (i) i (ii) surten directament de la definició via corbes i de la
+regla de la cadena: per a (ii),
+$T_p(g\circ f)(\gamma'(0))=(g\circ f\circ\gamma)'(0)
+=T_{f(p)}g\bigl((f\circ\gamma)'(0)\bigr)=T_{f(p)}g\circ T_pf(\gamma'(0))$.
+Per a (iii), derivant $f^{-1}\circ f=\Id$ i aplicant (i)–(ii) tenim
+$T_{f(p)}(f^{-1})\circ T_pf=\Id$, i simètricament; per tant $T_pf$ és
+isomorfisme. L'equivalència amb ser difeomorfisme local prové del teorema de la
+funció inversa aplicat a l'expressió local $g$: pel Lema~\ref{lema:diferencial},
+$T_pf$ és isomorfisme si i només si $Dg(q_0)$ és invertible.
+\end{proof}
+
+\section{La primera forma fonamental}
+
+L'espai tangent hereta el producte escalar de $\R^3$. Restringir-lo a cada pla
+tangent és el gest que converteix una superfície en un espai on es poden mesurar
+longituds, angles i àrees.
+
+\begin{definicio}[Primera forma fonamental]
+Sigui $S$ una superfície regular i $p\in S$. La \emph{primera forma fonamental}
+de $S$ en $p$ és la forma bilineal simètrica definida positiva
+\[
+  \Iff_p:T_pS\times T_pS\to\R,\qquad \Iff_p(v,w)=\inner{v}{w}.
+\]
+Fixada una parametrització $\varphi$, els seus coeficients en la base
+$\{\varphi_u,\varphi_v\}$ són
+\[
+  E=\inner{\varphi_u}{\varphi_u},\qquad
+  F=\inner{\varphi_u}{\varphi_v},\qquad
+  G=\inner{\varphi_v}{\varphi_v},
+\]
+i la seva matriu de Gram és
+\[
+  P=\begin{pmatrix}E&F\\ F&G\end{pmatrix}.
+\]
+Simbòlicament s'escriu
+\[
+  \Iff=E\,\dd u^2+2F\,\dd u\,\dd v+G\,\dd v^2.
+\]
+\end{definicio}
+
+Que $\Iff_p$ sigui definida positiva es dedueix de la regularitat: $E>0$ i, per
+la desigualtat de Cauchy–Schwarz aplicada a $\varphi_u,\varphi_v$ linealment
+independents, $EG-F^2=\norm{\varphi_u\wedge\varphi_v}^2>0$.
+
+\begin{observacio}
+Sota un canvi de paràmetres amb matriu jacobiana $J$, les noves derivades són
+combinació lineal de les antigues amb coeficients $J$, i per tant la matriu de la
+primera forma es transforma per congruència:
+\[
+  \bar P=J^{\top}P\,J.
+\]
+En particular $\det\bar P=(\det J)^2\det P$, cosa que serà útil per a l'àrea.
+\end{observacio}
+
+El resultat central d'aquesta secció és que $\Iff$ conté tota la informació
+mètrica que es pot mesurar sobre la superfície.
+
+\begin{proposicio}[Longitud, angle i àrea en coordenades]\label{prop:mesura}
+Sigui $\varphi:U\to S$ una parametrització i $R\subseteq U$ una regió on
+s'integra.
+\begin{enumerate}[label=(\alph*)]
+  \item Per a una corba $\gamma(t)=\varphi(u(t),v(t))$ sobre $S$,
+  \[
+    \gamma'=u'\varphi_u+v'\varphi_v,\qquad
+    \norm{\gamma'}^2=E\,u'^2+2F\,u'v'+G\,v'^2,
+  \]
+  i la seva longitud entre $t=a$ i $t=b$ és
+  \[
+    \operatorname{long}(\gamma)=\int_a^b\sqrt{E\,u'^2+2F\,u'v'+G\,v'^2}\;\dd t.
+  \]
+  \item L'angle $\vartheta$ entre dos vectors tangents $v,w$ satisfà
+  $\cos\vartheta=\dfrac{\Iff_p(v,w)}{\sqrt{\Iff_p(v,v)}\,\sqrt{\Iff_p(w,w)}}$.
+  En particular, l'angle entre les corbes coordenades compleix
+  $\cos\vartheta=\dfrac{F}{\sqrt{EG}}$; són ortogonals si i només si $F=0$.
+  \item L'àrea de la porció $\varphi(R)$ és
+  \[
+    \operatorname{\text{À}rea}\bigl(\varphi(R)\bigr)
+    =\iint_R\norm{\varphi_u\wedge\varphi_v}\;\dd u\,\dd v
+    =\iint_R\sqrt{EG-F^2}\;\dd u\,\dd v.
+  \]
+\end{enumerate}
+\end{proposicio}
+
+\begin{proof}
+(a) Per la regla de la cadena $\gamma'=u'\varphi_u+v'\varphi_v$; desenvolupant el
+producte escalar $\inner{\gamma'}{\gamma'}$ i agrupant apareixen exactament els
+coeficients $E,F,G$. La fórmula de la longitud és la del capítol anterior,
+$\operatorname{long}(\gamma)=\int_a^b\norm{\gamma'}\,\dd t$, substituint aquesta
+expressió.
+
+(b) La primera igualtat és la definició de cosinus d'angle a partir del producte
+escalar. Prenent $v=\varphi_u$ i $w=\varphi_v$ (els vectors tangents a les corbes
+coordenades) s'obté $\cos\vartheta=F/\sqrt{EG}$, que s'anul·la si i només si
+$F=0$.
+
+(c) L'element d'àrea del paral·lelogram infinitesimal generat per
+$\varphi_u\,\dd u$ i $\varphi_v\,\dd v$ és $\norm{\varphi_u\wedge\varphi_v}\,
+\dd u\,\dd v$. Per a passar a $EG-F^2$ fem servir la identitat de Lagrange
+\[
+  \norm{a\wedge b}^2=\norm{a}^2\norm{b}^2-\inner{a}{b}^2,
+\]
+amb $a=\varphi_u$, $b=\varphi_v$, que dóna
+$\norm{\varphi_u\wedge\varphi_v}^2=EG-F^2$.
+\end{proof}
+
+\begin{observacio}
+L'àrea no depèn de la parametrització. En efecte, sota un canvi de paràmetres
+amb jacobià $J$ es té $\norm{\bar\varphi_{\bar u}\wedge\bar\varphi_{\bar v}}
+=\norm{\varphi_u\wedge\varphi_v}\,\abs{\det J}$, i el teorema del canvi de
+variable a la integral doble absorbeix exactament el factor $\abs{\det J}$. La
+primera forma fonamental és, doncs, el fonament de la geometria \emph{intrínseca}:
+un habitant de la superfície, que només pugui mesurar amb $\Iff$, ja disposa de
+tota la mètrica, tant si la superfície viu a $\R^3$ com a qualsevol $\R^n$.
+\end{observacio}
+
+\section{Exemples: gràfics, superfícies de revolució i reglades}
+
+\subsection*{Gràfics}
+
+Per al gràfic $\varphi(x,y)=(x,y,h(x,y))$ tenim $\varphi_x=(1,0,h_x)$,
+$\varphi_y=(0,1,h_y)$, d'on
+\[
+  E=1+h_x^2,\qquad F=h_x h_y,\qquad G=1+h_y^2,
+\]
+i
+\[
+  \Iff=(1+h_x^2)\,\dd x^2+2h_x h_y\,\dd x\,\dd y+(1+h_y^2)\,\dd y^2.
+\]
+El vector normal unitari és
+$N=\dfrac{(-h_x,-h_y,1)}{\sqrt{1+h_x^2+h_y^2}}$ i
+$EG-F^2=1+h_x^2+h_y^2$, de manera que l'àrea és
+$\iint\sqrt{1+\norm{\grad h}^2}\,\dd x\,\dd y$, la fórmula clàssica de l'àrea
+d'un gràfic.
+
+\subsection*{Superfícies de revolució}
+
+\begin{definicio}[Superfície de revolució]
+Sigui $\gamma(u)=(f(u),0,g(u))$ una corba plana regular amb $f(u)>0$, la
+\emph{generatriu}. La superfície obtinguda fent-la girar al voltant de l'eix $z$ és
+\[
+  \varphi(u,v)=\bigl(f(u)\cos v,\ f(u)\sin v,\ g(u)\bigr),\qquad 0\le v<2\pi.
+\]
+Les corbes $v=\text{const}$ són els \emph{meridians} (còpies girades de la
+generatriu) i les corbes $u=\text{const}$ són els \emph{paral·lels}
+(circumferències perpendiculars a l'eix).
+\end{definicio}
+
+Calculem les derivades:
+\[
+  \varphi_u=(f'\cos v,\ f'\sin v,\ g'),\qquad
+  \varphi_v=(-f\sin v,\ f\cos v,\ 0).
+\]
+El producte vectorial és
+\[
+  \varphi_u\wedge\varphi_v=f\,(-g'\cos v,\ -g'\sin v,\ f'),
+\]
+amb norma $\norm{\varphi_u\wedge\varphi_v}=f\sqrt{f'^2+g'^2}$; per tant la carta
+és regular allà on $f>0$ i $f'^2+g'^2\neq 0$, i el normal unitari és
+\[
+  N=\frac{1}{\sqrt{f'^2+g'^2}}\,(-g'\cos v,\ -g'\sin v,\ f').
+\]
+Els coeficients de la primera forma són
+\[
+  E=f'^2+g'^2,\qquad F=0,\qquad G=f^2,
+\]
+de manera que $F=0$ confirma el que era geomètricament clar: meridians i
+paral·lels es tallen perpendicularment. Així
+\[
+  \Iff=(f'^2+g'^2)\,\dd u^2+f^2\,\dd v^2,
+\]
+i si la generatriu està parametritzada per l'arc ($f'^2+g'^2=1$) se simplifica a
+\[
+  \Iff=\dd u^2+f^2\,\dd v^2.
+\]
+
+\begin{exemple}\label{ex:revolucio}
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{Esfera de radi $a$}. Amb generatriu
+  $\gamma(u)=(a\sin u,0,a\cos u)$ (un meridià) obtenim $f=a\sin u$, $g=a\cos u$,
+  d'on $E=a^2$, $F=0$, $G=a^2\sin^2 u$ i
+  $\Iff=a^2\,\dd u^2+a^2\sin^2 u\,\dd v^2$.
+  \item \textbf{Cilindre de radi $a$}. Amb $f\equiv a$, $g(u)=u$ resulta
+  $\Iff=\dd u^2+a^2\,\dd v^2$; reescalant l'angle, $\Iff=\dd u^2+\dd\tilde v^2$,
+  la mateixa forma que el pla. El cilindre i el pla són doncs \emph{localment
+  isomètrics}, tot i que no són difeomorfs globalment.
+  \item \textbf{Catenoide}. La generatriu és la catenària $f(u)=a\cosh(u/a)$,
+  $g(u)=u$; és la superfície de revolució que apareixerà com a superfície mínima
+  no trivial.
+\end{enumerate}
+\end{exemple}
+
+\subsection*{Superfícies reglades}
+
+\begin{definicio}[Superfície reglada]
+Una \emph{superfície reglada} és de la forma
+\[
+  \varphi(u,v)=\gamma(u)+v\,w(u),
+\]
+on $\gamma$ és una corba, la \emph{directriu}, i $w(u)\neq 0$ dóna la direcció de
+les rectes $v\mapsto\gamma(u)+v\,w(u)$, anomenades \emph{generatrius}. Tenim
+$\varphi_u=\gamma'+v\,w'$ i $\varphi_v=w$, i la carta és regular allà on aquests
+dos vectors són linealment independents.
+\end{definicio}
+
+\begin{exemple}
+Un \emph{cilindre generalitzat} s'obté amb $w$ constant (generatrius
+paral·leles), i un \emph{con generalitzat} amb totes les generatrius passant per
+un mateix vèrtex. El \emph{paraboloide hiperbòlic} $z=xy$ és reglat: escrivint
+$\varphi(u,v)=(u,v,uv)$ veiem que, fixada $u$, l'aplicació $v\mapsto(u,v,uv)$ és
+una recta.
+\end{exemple}
+
+\begin{exemple}[Dues cares d'una mateixa superfície]
+L'hiperboloide d'un full $x^2+y^2-z^2=1$ admet dues descripcions ben diferents,
+il·lustració neta del significat del coeficient $F$.
+
+Com a \emph{superfície de revolució}, amb generatriu
+$\gamma(u)=(\cosh u,0,\sinh u)$,
+\[
+  \varphi(u,v)=(\cosh u\cos v,\ \cosh u\sin v,\ \sinh u),
+\]
+d'on $E=\sinh^2 u+\cosh^2 u$, $F=0$, $G=\cosh^2 u$. El fet que $F=0$ reflecteix
+que meridians i paral·lels són ortogonals.
+
+Com a \emph{superfície reglada} (l'hiperboloide conté dues famílies de rectes),
+una parametrització adequada dóna $E=1+v^2$, $F=1$, $G=2$. Ara $F\neq 0$ perquè
+les generatrius rectilínies tallen els paral·lels amb un angle diferent de
+$\pi/2$. La mateixa superfície, doncs, té coeficients de $\Iff$ molt diferents
+segons la carta; l'anul·lació de $F$ no és una propietat de la superfície sinó de
+l'ortogonalitat de les corbes coordenades escollides.
+\end{exemple}
+
+Aquestes famílies d'exemples reapareixeran constantment: les superfícies de
+revolució seran el banc de proves per a la curvatura i les geodèsiques, i les
+reglades donaran els primers exemples de superfícies amb curvatura de Gauss
+negativa o nul·la.

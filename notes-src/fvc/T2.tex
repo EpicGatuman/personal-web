@@ -1,0 +1,844 @@
+\chapter{Funcions de variable complexa}
+
+L'objecte central del curs són les funcions
+\[
+  f : U \subseteq \C \longrightarrow \C, \qquad z \longmapsto f(z),
+\]
+on $U$ és un subconjunt \emph{obert} del pla complex. Bona part de les nocions
+bàsiques, ben especialment els límits i la continuïtat, s'hereten sense
+canvis del cas de les funcions $f : U \subseteq \R^2 \to \R^2$, ja que $\C$ i
+$\R^2$ coincideixen com a espais mètrics. El que fa interessant la teoria és que
+$\C$ té, a més, una estructura de cos: podem multiplicar i dividir. En aquest
+capítol repassem les funcions elementals (polinomis, funcions racionals,
+exponencial, logaritme, funcions trigonomètriques i hiperbòliques) i introduïm
+una eina que resultarà decisiva, les sèries de potències, fins a arribar a la
+noció de funció analítica.
+
+\section{Límits i continuïtat}
+
+\subsection{Funcions component}
+
+Tota funció complexa es pot llegir com un parell de funcions reals de dues
+variables. Si escrivim $z = x + iy$ amb $x, y \in \R$, aleshores
+\[
+  f(z) = u(x,y) + i\, v(x,y),
+\]
+on $u = \Re(f)$ i $v = \Im(f)$ són les \emph{funcions component}, amb
+$u, v : U \subseteq \R^2 \to \R$. Aquesta descomposició permet reduir moltes
+preguntes sobre $f$ a preguntes sobre $u$ i $v$. La clau són les desigualtats
+elementals següents, que relacionen la mida de $f$ amb la de les seves
+components:
+\begin{equation}\label{eq:desig-components}
+  \abs{u(x,y)},\ \abs{v(x,y)} \ \le\ \abs{f(z)} \ \le\ \abs{u(x,y)} + \abs{v(x,y)}.
+\end{equation}
+La primera desigualtat diu que cap component pot superar el mòdul total; la
+segona és la desigualtat triangular. Totes dues es comproven directament a
+partir de $\abs{f(z)}^2 = u^2 + v^2$.
+
+\subsection{Àlgebra de funcions}
+
+Donades $f : U \to \C$, $g : U' \to \C$ i un escalar $\lambda \in \C$, definim
+punt a punt
+\begin{gather*}
+  (f+g)(z) = f(z) + g(z)\ \ (z \in U \cap U'), \qquad
+  (\lambda f)(z) = \lambda f(z)\ \ (z \in U), \\
+  (f\cdot g)(z) = f(z)\,g(z)\ \ (z \in U \cap U').
+\end{gather*}
+Amb aquestes operacions, el conjunt $\mathcal{F}(U)$ de les funcions complexes
+definides sobre un obert $U$ té estructura d'\emph{espai vectorial} sobre $\C$
+i, gràcies al producte, d'\emph{àlgebra}.
+
+\subsection{Límit i continuïtat}
+
+\begin{definicio}[Límit i continuïtat]
+Sigui $f : U \to \C$ i $z_0 \in \C$ tal que $f$ està definida en un disc obert
+centrat a $z_0$, llevat potser del mateix $z_0$. Diem que \emph{el límit de $f$
+a $z_0$ existeix i val} $w_0$, i escrivim $w_0 = \lim_{z \to z_0} f(z)$, si
+\[
+  \forall \varepsilon > 0,\ \exists\, \delta > 0 :\quad
+  0 < \abs{z - z_0} < \delta \ \Longrightarrow\ \abs{f(z) - w_0} < \varepsilon.
+\]
+Diem que $f$ és \emph{contínua a} $z_0 \in U$ si $\lim_{z\to z_0} f(z) = f(z_0)$,
+i que $f$ és \emph{contínua sobre} $S \subseteq U$ si ho és a cada punt de $S$.
+\end{definicio}
+
+\begin{observacio}
+La definició és formalment idèntica a la de límit d'una funció de $\R^2$ en
+$\R^2$: només hem substituït normes euclidianes per mòduls complexos. Per això
+tots els resultats topològics del cas real segueixen valent.
+\end{observacio}
+
+La descomposició en components tradueix el límit complex en dos límits reals.
+
+\begin{proposicio}\label{prop:limit-components}
+Sigui $f = u + iv : U \to \C$. Aleshores $f$ té límit $w_0 = u_0 + i v_0$ a
+$z_0$ si i només si $\lim_{z\to z_0} u = u_0$ i $\lim_{z\to z_0} v = v_0$. En
+conseqüència, $f$ és contínua a $z_0$ si i només si $u$ i $v$ ho són.
+\end{proposicio}
+
+\begin{observacio}
+La demostració és immediata a partir de~\eqref{eq:desig-components}: la
+desigualtat de l'esquerra dona que la convergència de $f$ força la de $u$ i
+$v$, i la de la dreta dona la implicació recíproca.
+\end{observacio}
+
+Les operacions algebraiques es comporten bé respecte del límit, exactament com
+en el cas real.
+
+\begin{proposicio}[Àlgebra de límits]\label{prop:algebra-limits}
+Siguin $f : U \to \C$ i $g : U' \to \C$ amb $\lim_{z\to z_0} f(z) = a$ i
+$\lim_{z\to z_0} g(z) = b$. Aleshores
+\[
+  \lim_{z\to z_0}(f \pm g)(z) = a \pm b, \qquad
+  \lim_{z\to z_0}(f\,g)(z) = a\,b,
+\]
+i, si $b \neq 0$, $\lim_{z\to z_0}(f/g)(z) = a/b$. A més, la composició de
+funcions amb límit (i contínua a la variable intermèdia) té per límit el valor
+esperat.
+\end{proposicio}
+
+\begin{observacio}
+Com a conseqüència directa, sumes, diferències, productes i composicions de
+funcions contínues són contínues, i el quocient també ho és allà on el
+denominador no s'anul·la.
+\end{observacio}
+
+Finalment recollim les propietats de tipus topològic, que es dedueixen del fet
+que $\C$ i $\R^2$ són el mateix espai mètric.
+
+\begin{proposicio}[Propietats topològiques]\label{prop:topologiques}
+Sigui $f : U \to \C$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $f$ té límit $w_0$ a $z_0$ si i només si per a tota successió de punts
+        que convergeix a $z_0$ les imatges convergeixen a $w_0$ (caracterització
+        seqüencial del límit).
+  \item $f$ és contínua si i només si la preimatge de tot obert és un obert.
+  \item Si $f$ és contínua i $V$ és connex (respectivament compacte), aleshores
+        $f(V)$ és connex (respectivament compacte).
+  \item Si $f$ és contínua sobre un compacte $K$, aleshores $\abs{f}$ assoleix
+        un màxim i un mínim sobre $K$.
+\end{enumerate}
+\end{proposicio}
+
+\section{Polinomis}
+
+Un \emph{polinomi de grau $n$} en $\C[z]$ és una expressió
+\[
+  P(z) = a_0 + a_1 z + \cdots + a_n z^n, \qquad a_i \in \C,\ a_n \neq 0.
+\]
+Com que és una suma finita de productes de la funció contínua $z \mapsto z$,
+tot polinomi és continu sobre tot $\C$.
+
+Escrivint $z = x + iy$ i separant part real i imaginària dels coeficients,
+podem posar
+\[
+  P(z) = u(x,y) + i\, v(x,y),
+\]
+amb $u, v \in \R[x,y]$ polinomis reals de dues variables. Ara bé, el recíproc no
+és cert: no tot parell $u, v \in \R[x,y]$ prové d'un polinomi complex.
+
+\begin{observacio}[Quan un parell de components és un polinomi complex]
+Una condició necessària i suficient perquè $f(z) = u(x,y) + i v(x,y)$, amb
+$u, v \in \R[x,y]$, sigui un polinomi $P(z) \in \C[z]$ és que, en substituir
+\[
+  x = \frac{z + \bar z}{2}, \qquad y = \frac{z - \bar z}{2i},
+\]
+l'expressió resultant depengui només de $z$ i no de $\bar z$. La idea és que un
+polinomi complex genuí és una funció de $z$ sola; la dependència de $\bar z$
+delata que la funció no és "holomorfa", un fenomen que precisarem més endavant.
+\end{observacio}
+
+\begin{teorema}[Teorema fonamental de l'àlgebra]\label{thm:tfa}
+Tot polinomi $P(z) \in \C[z]$ de grau $n \ge 1$ té exactament $n$ arrels a $\C$,
+comptades amb multiplicitat.
+\end{teorema}
+
+\begin{observacio}
+Equivalentment, $P$ factoritza com a producte de polinomis de grau $1$ (factors
+lineals), és a dir,
+$\C$ és un cos \emph{algebraicament tancat}. N'hi ha diverses demostracions; la
+més curta sortirà de manera gairebé immediata de les propietats de les funcions
+complexes derivables, que veurem en un capítol posterior.
+\end{observacio}
+
+\begin{observacio}[El cas real]
+El cos $\R$ \emph{no} és algebraicament tancat. Si $P \in \R[x]$ té coeficients
+reals, en veure'l dins $\C[z]$ es compleix $\overline{P(z)} = P(\bar z)$, perquè
+la conjugació respecta sumes i productes i fixa els coeficients reals. Per tant,
+si $z_0$ és arrel de $P$, també ho és $\bar z_0$, i aparellant arrels conjugades
+\[
+  P(z) = (z - z_0)(z - \bar z_0)\,Q(z)
+       = \bigl(z^2 - 2\Re(z_0)\,z + \abs{z_0}^2\bigr) Q(z).
+\]
+Així $P$ factoritza dins $\R[x]$ en producte de polinomis reals de grau $1$ i
+de grau $2$.
+\end{observacio}
+
+\section{Funcions racionals i transformacions de Möbius}
+
+Les \emph{funcions racionals} són quocients de polinomis
+\[
+  f(z) = \frac{P(z)}{Q(z)}, \qquad P, Q \in \C[z],\ Q \neq 0,
+\]
+que sempre suposarem en forma \emph{reduïda}, és a dir, sense arrels comunes al
+numerador i al denominador. Una funció racional és contínua sobre tot $\C$
+llevat de les arrels de $Q$, on el límit del mòdul és infinit.
+
+Igual que amb els polinomis, les components d'una funció racional són quocients
+de polinomis reals de dues variables, però un quocient qualsevol de polinomis de
+$\R[x,y]$ no correspon en general a una funció racional complexa. La condició
+necessària i suficient torna a ser que, en expressar $x, y$ en termes de $z, \bar z$,
+el resultat no depengui de $\bar z$.
+
+\begin{proposicio}[Descomposició en fraccions simples]\label{prop:fraccions-simples}
+Sigui $Q(z) = c\,(z-\alpha_1)^{\beta_1}\cdots(z-\alpha_k)^{\beta_k}$ la
+factorització de $Q \in \C[z]$, amb $c \in \C^{*}$ el coeficient director. Per a
+tot polinomi $P \in \C[z]$ de grau
+estrictament menor que $\deg Q$, existeixen coeficients $a_{ij} \in \C$ tals que
+\[
+  \frac{P(z)}{Q(z)} = \sum_{i=1}^{k}\, \sum_{j=1}^{\beta_i} \frac{a_{ij}}{(z-\alpha_i)^j}.
+\]
+\end{proposicio}
+
+\begin{observacio}
+Aquest resultat es pot demostrar amb mètodes purament algebraics. La variable
+complexa en donarà, més endavant, una demostració alternativa molt neta a partir
+del càlcul de residus.
+\end{observacio}
+
+\subsection{Transformacions de Möbius}
+
+Un cas particular especialment ric és el dels quocients de polinomis de grau $1$.
+
+\begin{definicio}[Transformació de Möbius]
+Una \emph{funció de Möbius} és una funció de la forma
+\[
+  f(z) = \frac{az + b}{cz + d}, \qquad a, b, c, d \in \C,\ ad - bc \neq 0.
+\]
+La condició $ad - bc \neq 0$ evita el cas degenerat en què $f$ seria constant.
+\end{definicio}
+
+La composició de dues funcions de Möbius torna a ser una funció de Möbius (els
+coeficients es combinen com el producte de les matrius $\left(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\right)$),
+de manera que el conjunt de les transformacions de Möbius forma un \emph{grup}
+sota la composició, amb element neutre la identitat $f(z) = z$.
+
+Per fer-les bijectives convé veure-les com aplicacions del pla estès (o esfera
+de Riemann) $\bar\C = \C \cup \{\infty\}$ en si mateix, amb les convencions
+\[
+  f(\infty) = \begin{cases} \dfrac{a}{c}, & c \neq 0, \\[6pt] \infty, & c = 0, \end{cases}
+  \qquad
+  f\!\left(-\frac{d}{c}\right) = \infty \quad (c \neq 0).
+\]
+Amb aquestes convencions, tota transformació de Möbius és una bijecció contínua
+de $\bar\C$ en $\bar\C$.
+
+\begin{proposicio}\label{prop:mobius-cercles}
+Les transformacions de Möbius envien rectes o circumferències de $\C$ en rectes
+o circumferències.
+\end{proposicio}
+
+\begin{observacio}
+Les transformacions de Möbius tenen un paper destacat en la demostració d'un
+dels resultats clau de la teoria, el teorema de l'aplicació conforme (teorema de
+Riemann), que veurem més endavant.
+\end{observacio}
+
+\section{Successions i sèries de funcions}
+
+\subsection{Convergència puntual i uniforme}
+
+Sigui $(f_n)_{n\ge 0}$ una successió de funcions complexes sobre un obert
+$U \subseteq \C$. Diem que la successió \emph{convergeix a} $z \in U$ si la
+successió de nombres complexos $f_n(z)$ convergeix. Si $(f_n)$ convergeix a tots
+els punts de $U$, la funció \emph{límit} és $f : U \to \C$ definida per
+$f(z) = \lim_{n\to\infty} f_n(z)$.
+
+Aquesta convergència, dita \emph{puntual}, és massa feble per preservar
+propietats com la continuïtat. La noció rellevant és més forta.
+
+\begin{definicio}[Convergència uniforme]
+La successió $(f_n)_{n\ge 0}$ \emph{convergeix uniformement} a $f$ sobre
+$S \subseteq U$ si
+\[
+  \forall \varepsilon > 0,\ \exists\, n_\varepsilon :\quad
+  \forall n \ge n_\varepsilon,\ \forall z \in S,\quad \abs{f_n(z) - f(z)} < \varepsilon.
+\]
+La clau és que $n_\varepsilon$ depèn només de $\varepsilon$ i no del punt $z$.
+Diem que $(f_n)$ convergeix \emph{uniformement sobre compactes de $U$} si ho fa
+sobre tot compacte $K \subseteq U$.
+\end{definicio}
+
+\begin{proposicio}\label{prop:limit-uniforme-continu}
+Sigui $(f_n)_{n\ge 0}$ una successió de funcions sobre $U$ que convergeix
+uniformement sobre els compactes de $U$. Si cada $f_n$ és contínua sobre $U$,
+aleshores la funció límit $f = \lim_{n\to\infty} f_n$ és contínua sobre $U$.
+\end{proposicio}
+
+\begin{proof}
+Fixem $z_0 \in U$ i prenem $r > 0$ amb $\overline{D}(z_0; r) \subseteq U$. Donat
+$\varepsilon > 0$, la convergència uniforme sobre el disc compacte
+$\overline{D}(z_0; r)$ ens dona $n_0$ tal que
+$\abs{f_{n_0}(z) - f(z)} < \varepsilon/3$ per a tot $z \in \overline{D}(z_0; r)$.
+Com que $f_{n_0}$ és contínua a $z_0$, existeix $\delta \in (0, r)$ tal que
+$\abs{f_{n_0}(z) - f_{n_0}(z_0)} < \varepsilon/3$ sempre que
+$\abs{z - z_0} < \delta$. Aleshores, per a aquests $z$,
+\[
+  \abs{f(z) - f(z_0)}
+    \le \abs{f(z) - f_{n_0}(z)} + \abs{f_{n_0}(z) - f_{n_0}(z_0)}
+        + \abs{f_{n_0}(z_0) - f(z_0)}
+    < \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon.
+\]
+Com que $z_0$ era arbitrari, $f$ és contínua sobre $U$.
+\end{proof}
+
+\subsection{Sèries de funcions}
+
+Donada $(f_n)_{n\ge 0}$ sobre un obert $U$, la \emph{sèrie de funcions}
+$\sum_{n\ge 0} f_n$ és el límit de la successió de \emph{sumes parcials}
+$s_n = \sum_{k=0}^{n} f_k$. La sèrie és \emph{puntualment} o \emph{uniformement}
+convergent segons ho siguin les sumes parcials, i és \emph{absolutament
+convergent} si convergeix $\sum_{n\ge 0} \abs{f_n(z)}$.
+
+El criteri pràctic per garantir convergència uniforme és el de Weierstrass:
+consisteix a acotar cada terme per una constant i reduir el problema a una sèrie
+numèrica.
+
+\begin{proposicio}[Criteri $M$ de Weierstrass]\label{prop:weierstrass-M}
+Sigui $(M_n)_{n\ge 0}$ una successió de nombres reals amb
+$\sup_{z\in S} \abs{f_n(z)} \le M_n$ per a $S \subseteq U$. Si $\sum_{n\ge 0} M_n$
+convergeix, aleshores $\sum_{n\ge 0} f_n$ convergeix uniformement i absolutament
+sobre $S$.
+\end{proposicio}
+
+\begin{proof}
+Per a $n \le m$ i qualsevol $z \in S$, les sumes parcials
+$s_n(z) = \sum_{k=0}^{n} f_k(z)$ compleixen
+\[
+  \abs{s_m(z) - s_n(z)} = \Bigl|\sum_{k=n+1}^{m} f_k(z)\Bigr|
+    \le \sum_{k=n+1}^{m} \abs{f_k(z)} \le \sum_{k=n+1}^{m} M_k.
+\]
+Com que $\sum_{n\ge 0} M_n$ convergeix, les seves sumes parcials són de Cauchy,
+i per tant el membre de la dreta és arbitràriament petit per a $n, m$ prou
+grans. Així $(s_n(z))$ és de Cauchy, i per completesa de $\C$ convergeix. La
+fita és independent de $z \in S$, de manera que la convergència és uniforme. El
+mateix argument aplicat a $\sum_{k} \abs{f_k(z)}$ dona la convergència absoluta.
+\end{proof}
+
+\begin{corollari}
+La suma d'una sèrie uniformement convergent de funcions contínues sobre els
+compactes de $U$ és una funció contínua sobre $U$.
+\end{corollari}
+
+\section{Sèries de potències}
+
+Una \emph{sèrie de potències} centrada a $z_0 \in \C$ és una sèrie de la forma
+\[
+  \sum_{n\ge 0} a_n (z - z_0)^n, \qquad a_n \in \C.
+\]
+La seva importància és difícil d'exagerar: un dels resultats centrals del curs
+serà que les funcions derivables es poden escriure localment com a sèries de
+potències. El fet bàsic és que una sèrie així convergeix dins un disc obert i
+divergeix fora seu.
+
+\begin{teorema}[Cauchy--Hadamard]\label{thm:cauchy-hadamard}
+La sèrie de potències $\sum_{n\ge 0} a_n (z - z_0)^n$ és absolutament convergent
+sobre el disc obert $D(z_0, R)$, on el \emph{radi de convergència} és
+\[
+  R = \frac{1}{\limsup_{n\to\infty} \sqrt[n]{\abs{a_n}}} \in [0, \infty],
+\]
+i divergeix per a $\abs{z - z_0} > R$. A més, la convergència és uniforme sobre
+els compactes de $D(z_0, R)$.
+\end{teorema}
+
+\begin{proof}
+Fixat $z$, apliquem el criteri de l'arrel a la sèrie numèrica
+$\sum_{n\ge 0} a_n (z - z_0)^n$:
+\[
+  \limsup_{n\to\infty} \sqrt[n]{\abs{a_n (z-z_0)^n}}
+    = \abs{z - z_0}\,\limsup_{n\to\infty} \sqrt[n]{\abs{a_n}}
+    = \frac{\abs{z - z_0}}{R}.
+\]
+Aquest límit superior és $< 1$ si i només si $\abs{z - z_0} < R$, i aleshores el
+criteri de l'arrel garanteix convergència absoluta; si $\abs{z - z_0} > R$ el
+límit és $> 1$ i la sèrie divergeix. Per a la convergència uniforme, fixem
+$r < R$ i acotem sobre el disc tancat $\overline{D}(z_0, r)$:
+$\abs{a_n (z - z_0)^n} \le \abs{a_n}\, r^n =: M_n$. La sèrie numèrica
+$\sum \abs{a_n} r^n$ convergeix (per l'arrel, ja que $r < R$), i el criteri $M$
+de Weierstrass dona convergència uniforme sobre $\overline{D}(z_0, r)$. Com que
+tot compacte de $D(z_0, R)$ està contingut en algun d'aquests discs tancats,
+tenim convergència uniforme sobre compactes.
+\end{proof}
+
+\begin{corollari}
+La funció $f(z) = \sum_{n\ge 0} a_n (z - z_0)^n$ definida per la sèrie sobre el
+seu disc de convergència és contínua.
+\end{corollari}
+
+\begin{exemple}[Sèrie geomètrica]
+La sèrie de potències centrada a l'origen amb tots els coeficients $a_n = 1$ és
+la sèrie geomètrica $\sum_{n\ge 0} z^n$. Com que $\sqrt[n]{1} = 1$, el radi de
+convergència és $R = 1$, i dins $D(0,1)$ la suma val la funció racional
+\[
+  \sum_{n\ge 0} z^n = \frac{1}{1 - z}.
+\]
+Podem recentrar la sèrie a qualsevol $z_0 \neq 1$:
+\[
+  \frac{1}{1 - z}
+    = \frac{1}{1 - z_0}\cdot \frac{1}{\,1 - \frac{z - z_0}{1 - z_0}\,}
+    = \sum_{n\ge 0} \frac{(z - z_0)^n}{(1 - z_0)^{n+1}},
+\]
+amb radi de convergència $\abs{1 - z_0}$. En canvi, mai no podrem expressar
+$1/(1-z)$ com a sèrie de potències sobre un disc que contingui el punt $z = 1$,
+perquè allà la funció ni tan sols és contínua.
+
+Anàlogament, per a $f(z) = \dfrac{1}{1 + z^2}$,
+\[
+  \frac{1}{1 + z^2} = \frac{1}{1 - (-z^2)} = \sum_{n\ge 0} (-1)^n z^{2n},
+  \qquad \text{de radi } 1.
+\]
+\end{exemple}
+
+\begin{observacio}
+La restricció de $1/(1+z^2)$ a $\R$ és una funció suau sense cap
+discontinuïtat, i tanmateix la seva sèrie de Taylor només convergeix per a
+$\abs{x} < 1$. Des del punt de vista real aquest fet és misteriós; la variable
+complexa el fa transparent: la funció té pols a $z = \pm i$, exactament sobre la
+circumferència $\abs{z} = 1$, i cap sèrie de potències centrada a l'origen pot
+travessar-los.
+\end{observacio}
+
+\begin{observacio}[Comportament sobre la circumferència]
+El teorema de Cauchy--Hadamard només decideix la convergència a l'interior del
+disc i la divergència a l'exterior de $\overline{D}(z_0, R)$. Sobre la
+circumferència $\{z : \abs{z - z_0} = R\}$ el comportament depèn de cada sèrie.
+Per exemple, sobre $\abs{z} = 1$:
+\begin{itemize}[nosep]
+  \item $\sum_{n\ge 0} z^n$ no convergeix en cap punt;
+  \item $\sum_{n\ge 1} \dfrac{z^n}{n}$ convergeix a tots els punts excepte a $z = 1$;
+  \item $\sum_{n\ge 1} \dfrac{z^n}{n^2}$ convergeix sobre tot el disc tancat $\overline{D}(0,1)$.
+\end{itemize}
+\end{observacio}
+
+El teorema d'Abel controla el pas al límit fins a un punt de la circumferència,
+sempre que ens hi acostem dins una regió angular adequada.
+
+\begin{teorema}[Abel]\label{thm:abel}
+Sigui $f(z) = \sum_{n\ge 0} a_n (z - z_0)^n$ de radi $0 < R < \infty$ i
+$z_1$ un punt de la circumferència $\{z : \abs{z - z_0} = R\}$. Per a $K > 1$,
+definim la \emph{regió de Stolz}
+\[
+  S_K = \bigl\{ z \in D(z_0, R) : \abs{z - z_1} < K\,(R - \abs{z - z_0}) \bigr\}.
+\]
+Si la sèrie numèrica $\sum_{n\ge 0} a_n (z_1 - z_0)^n$ convergeix, aleshores
+\[
+  \lim_{\substack{z \to z_1 \\ z \in S_K}} f(z) = f(z_1).
+\]
+\end{teorema}
+
+\begin{proof}
+Mitjançant una translació, una homotècia i una rotació podem suposar sense
+pèrdua de generalitat que $z_0 = 0$, $R = 1$ i $z_1 = 1$. També podem suposar
+$\sum_{n\ge 0} a_n = 0$: ajustant $a_0$ es modifica $f$ per una constant, cosa
+que no altera ni la hipòtesi ni la tesi. Sigui $s_m = \sum_{n=0}^{m} a_n$ i
+$s_m(z) = \sum_{n=0}^{m} a_n z^n$. La suma per parts d'Abel dona
+\[
+  s_m(z) = (1 - z)\sum_{n=0}^{m-1} s_n\, z^n + s_m z^m.
+\]
+Com que $s_m \to 0$, per a tot $\abs{z} < 1$ el terme $s_m z^m \to 0$, i per tant
+\[
+  f(z) = (1 - z)\sum_{n\ge 0} s_n z^n.
+\]
+Fixem $\varepsilon > 0$ i prenem $N$ tal que $\abs{s_n} < \varepsilon$ per a
+$n \ge N$. Separem la cua:
+\[
+  \Bigl|\sum_{n\ge N} s_n z^n\Bigr| \le \varepsilon \sum_{n\ge N} \abs{z}^n
+    = \varepsilon\,\frac{\abs{z}^N}{1 - \abs{z}} < \frac{\varepsilon}{1 - \abs{z}}.
+\]
+Sobre la regió de Stolz es compleix $\abs{1 - z} \le K(1 - \abs{z})$, de manera
+que
+\[
+  \abs{f(z)}
+    \le \abs{1 - z}\,\Bigl|\sum_{n=0}^{N-1} s_n z^n\Bigr|
+        + \abs{1 - z}\,\Bigl|\sum_{n\ge N} s_n z^n\Bigr|
+    \le \abs{1 - z}\,\Bigl|\sum_{n=0}^{N-1} s_n z^n\Bigr| + K\varepsilon.
+\]
+El primer sumand és $\abs{1-z}$ multiplicat per un polinomi fix, i tendeix a $0$
+quan $z \to 1$; per tant es pot fer $< \varepsilon$. Com que $\varepsilon$ és
+arbitrari, $\lim_{z\to 1,\, z\in S_K} f(z) = 0 = f(1)$.
+\end{proof}
+
+\begin{observacio}
+La regió $S_K$ és un sector angular amb vèrtex a $z_1$, i per a tot $K > 1$
+conté el segment que uneix $z_0$ amb $z_1$. El teorema diu, doncs, que la funció
+recupera el seu valor a la vora sempre que ens hi apropem sense ser tangents a
+la circumferència.
+\end{observacio}
+
+\section{L'exponencial complexa}
+
+Definim l'exponencial complexa prolongant la seva sèrie de Taylor real a tot el
+pla:
+\[
+  e^{z} = \sum_{n\ge 0} \frac{z^n}{n!}.
+\]
+Com que $\sqrt[n]{1/n!} \to 0$, el radi de convergència és $R = \infty$ i la
+sèrie defineix una funció sobre tot $\C$.
+
+\begin{proposicio}\label{prop:exp-suma}
+Per a tots $z, w \in \C$ es compleix $e^{z + w} = e^z\, e^w$.
+\end{proposicio}
+
+\begin{proof}
+Desenvolupem, usant el binomi de Newton, i reordenem:
+\[
+  e^{z+w} = \sum_{n\ge 0} \frac{(z+w)^n}{n!}
+          = \sum_{n\ge 0} \frac{1}{n!}\sum_{k=0}^{n} \binom{n}{k} z^k w^{n-k}
+          = \sum_{n\ge 0} \sum_{k=0}^{n} \frac{z^k}{k!}\,\frac{w^{n-k}}{(n-k)!}.
+\]
+Aquesta darrera suma és exactament el producte de Cauchy de les sèries de $e^z$
+i $e^w$. Com que totes dues són absolutament convergents, el producte de Cauchy
+convergeix al producte dels límits, i per tant
+\[
+  e^{z+w} = \Bigl(\sum_{n\ge 0} \frac{z^n}{n!}\Bigr)\Bigl(\sum_{n\ge 0} \frac{w^n}{n!}\Bigr) = e^z\, e^w. \qedhere
+\]
+\end{proof}
+
+Substituint $z = i\theta$ amb $\theta \in \R$ i separant els termes de la sèrie
+segons la paritat de l'exponent, obtenim la identitat d'Euler:
+\[
+  e^{i\theta} = \sum_{n\ge 0} \frac{(i\theta)^n}{n!}
+    = \sum_{k\ge 0} (-1)^k \frac{\theta^{2k}}{(2k)!}
+      + i\sum_{k\ge 0} (-1)^k \frac{\theta^{2k+1}}{(2k+1)!}
+    = \cos\theta + i\,\sin\theta.
+\]
+Combinant-ho amb $e^z = e^x e^{iy}$ per a $z = x + iy$, trobem les components de
+l'exponencial:
+\[
+  \Re(e^z) = u(x,y) = e^{x}\cos y, \qquad \Im(e^z) = v(x,y) = e^{x}\sin y.
+\]
+
+\begin{proposicio}[Propietats de l'exponencial]\label{prop:exp-propietats}
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item La imatge de l'exponencial és $\C^{*} = \C \setminus \{0\}$: es compleix
+        $e^z \neq 0$ per a tot $z$, i per a tot $w \neq 0$ existeix $z$ amb
+        $e^z = w$ (exhaustivitat sobre $\C^{*}$).
+  \item L'exponencial és periòdica de període $2\pi i$. Per a $z \neq z'$ es té
+        $e^{z} = e^{z'}$ si i només si $z - z' = 2k\pi i$ per a algun $k \in \Z$.
+        En particular, $e^{z} = 1$ si i només si $z = 2k\pi i$.
+\end{enumerate}
+\end{proposicio}
+
+\begin{observacio}
+El punt (i) es veu bé amb les components: $\abs{e^z} = e^x > 0$ mai s'anul·la, i
+donat $w = \rho e^{i\varphi} \neq 0$, el nombre $z = \ln\rho + i\varphi$
+compleix $e^z = w$. La periodicitat de (ii) és la del factor $e^{iy}$, ja que
+$e^{2\pi i} = 1$.
+\end{observacio}
+
+\section{Funcions trigonomètriques}
+
+Definim el sinus i el cosinus complexos, de nou, prolongant les seves sèries de
+Taylor reals:
+\[
+  \sin z = \sum_{n\ge 0} (-1)^n \frac{z^{2n+1}}{(2n+1)!}, \qquad
+  \cos z = \sum_{n\ge 0} (-1)^n \frac{z^{2n}}{(2n)!}.
+\]
+Comparant aquestes sèries amb la de l'exponencial (concretament amb $e^{iz}$ i
+$e^{-iz}$) obtenim les fórmules d'Euler, que en són una definició equivalent:
+\[
+  \sin z = \frac{e^{iz} - e^{-iz}}{2i}, \qquad
+  \cos z = \frac{e^{iz} + e^{-iz}}{2}.
+\]
+Aquesta connexió entre exponencial i trigonometria no és visible en el terreny
+real. Per a $z = x \in \R$ es recuperen les funcions trigonomètriques usuals.
+
+Les identitats trigonomètriques habituals s'estenen a tot $\C$; es poden
+comprovar directament a partir de les fórmules d'Euler i de
+$e^{z+w} = e^z e^w$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $\sin^2 z + \cos^2 z = 1$ per a tot $z \in \C$;
+  \item $\sin(z + z') = \sin z\, \cos z' + \cos z\, \sin z'$;
+  \item $\sin(-z) = -\sin z$ (senar) i $\cos(-z) = \cos z$ (parell);
+  \item $\sin z = \sin(z + 2\pi) = \cos\!\bigl(\tfrac{\pi}{2} - z\bigr)$.
+\end{enumerate}
+
+\begin{observacio}[No fitació]
+A diferència del cas real, $\sin z$ i $\cos z$ \emph{no} són funcions fitades.
+En efecte, sobre l'eix imaginari $z = iy$,
+\[
+  \cos(iy) = \frac{e^{-y} + e^{y}}{2} = \cosh y, \qquad
+  \sin(iy) = \frac{e^{-y} - e^{y}}{2i} = i\,\sinh y,
+\]
+de manera que $\lim_{y\to\infty} \abs{\sin(iy)} = \lim_{y\to\infty} \abs{\cos(iy)} = \infty$.
+Això lliga sinus i cosinus complexos amb les funcions hiperbòliques.
+\end{observacio}
+
+\section{Logaritme complex}
+
+El logaritme complex es defineix com a invers de l'exponencial: busquem $w$ tal
+que $e^{w} = z$. Escrivint $z = \abs{z}\, e^{i\arg z}$ i $w = a + ib$, la igualtat
+$e^{a} e^{ib} = \abs{z} e^{i \arg z}$ dona $a = \log\abs{z}$ i $b = \arg z$, és a
+dir,
+\[
+  \log z = \log\abs{z} + i\,\arg(z).
+\]
+Ara bé, com que l'exponencial té període $2\pi i$, l'argument està definit
+llevat de múltiples de $2\pi$, de manera que el logaritme és una funció
+\emph{multivaluada}.
+
+\begin{definicio}[Determinació principal]
+Una \emph{determinació} del logaritme és una tria de l'argument de
+$z = r e^{i\theta}$. La \emph{determinació principal} és
+\[
+  \Log(z) = \log r + i\,\theta, \qquad \theta \in (-\pi, \pi].
+\]
+$\Log$ està ben definida sobre $\C^{*}$ i és contínua a tot el seu domini
+\emph{excepte} sobre la semirecta $\{y = 0,\ x \le 0\}$ (l'eix real negatiu). En
+travessar aquesta semirecta l'argument fa un salt de $2\pi$. Tota determinació
+de l'argument produeix una discontinuïtat sobre alguna semirecta que surt de
+l'origen, anomenada \emph{tall de branca}.
+\end{definicio}
+
+\begin{observacio}[Propietats i cauteles]
+Les identitats
+\[
+  \log(z z') = \log z + \log z', \qquad
+  \log(z^{-1}) = -\log z
+\]
+són certes com a igualtats entre conjunts de valors, però poden \emph{fallar} si
+es fixa una determinació concreta a banda i banda de la igualtat. Per exemple,
+amb la determinació principal, $\Log(z z')$ i $\Log z + \Log z'$ poden diferir
+en $2\pi i$.
+
+En canvi, per a la potència cal anar amb compte: en general només es té la
+inclusió
+\[
+  n \log z \subseteq \log(z^n),
+\]
+que és estricta per a $\abs{n} \ge 2$. La raó és que $\log(z^n)$ té arguments
+$n\arg z + 2\pi\Z$, mentre que $n\log z$ només en té els de la forma
+$n\arg z + 2\pi n\Z$; com que $2\pi n\Z \subsetneq 2\pi\Z$, el conjunt $n\log z$
+és estrictament més petit. Dit d'una altra manera, la igualtat només val
+\emph{mòdul} $2\pi i$.
+\end{observacio}
+
+\subsection{Exponenciació complexa}
+
+A partir del logaritme definim, per a $w \in \C$,
+\[
+  z^{w} = e^{w \log z},
+\]
+que en general és multivaluada. Val la pena distingir els casos:
+\begin{itemize}[nosep]
+  \item Per a $n \in \N$,
+    \[
+      z^{n} = e^{n \log z}
+            = e^{\,n\log r + i n(\theta + 2k\pi)}
+            = e^{\,n\log r + i n\theta}\, e^{\,i\, 2\pi (kn)},
+    \]
+    i com que $kn \in \Z$ el darrer factor val $1$: el resultat és
+    \emph{univaluat} i coincideix amb el producte usual $z^n = z \cdots z$. El
+    mateix passa amb els enters negatius.
+  \item En canvi, $z^{1/n}$ pren $n$ valors diferents, les $n$ arrels
+    $n$-èsimes de $z$, perquè les determinacions de l'argument que difereixen en
+    $2\pi$ donen ara factors $e^{i 2\pi k/n}$ diferents.
+  \item Per a $w \in \C \setminus \mathbb{Q}$, la funció $z^{w}$ pren infinits valors
+    diferents.
+\end{itemize}
+
+\begin{exemple}[Arccosinus via logaritme]
+El logaritme permet expressar les funcions trigonomètriques inverses. Escrivim
+$\arccos z = w$, és a dir, $z = \cos w = \tfrac{1}{2}(e^{iw} + e^{-iw})$. Posant
+$u = e^{iw}$, la igualtat $2z = u + u^{-1}$ es converteix en l'equació de segon
+grau
+\[
+  u^2 - 2z\,u + 1 = 0, \qquad
+  u = \frac{2z \pm \sqrt{4z^2 - 4}}{2} = z \pm \sqrt{z^2 - 1}.
+\]
+D'aquí $iw = \log\bigl(z \pm \sqrt{z^2 - 1}\bigr)$, i com que $1/i = -i$,
+\[
+  \arccos z = w = \frac{1}{i}\log\!\bigl(z \pm \sqrt{z^2 - 1}\bigr)
+            = \pm\, i\,\log\!\bigl(z + \sqrt{z^2 - 1}\bigr),
+\]
+on a l'última igualtat hem usat que
+$z - \sqrt{z^2 - 1} = \bigl(z + \sqrt{z^2 - 1}\bigr)^{-1}$, la qual cosa absorbeix
+el signe dins el logaritme. El caràcter multivaluat del $\arccos$ queda així
+lligat al del logaritme.
+\end{exemple}
+
+\section{Funcions analítiques}
+
+Arribem a la noció que estructura tota la teoria: una funció és analítica si es
+comporta localment com una sèrie de potències.
+
+\begin{definicio}[Funció analítica]
+Una funció $f : U \subseteq \C \to \C$ és \emph{analítica} si per a cada
+$z_0 \in U$ existeix un disc obert $D(z_0, r)$ amb $r > 0$ sobre el qual $f$ es
+pot escriure com a sèrie de potències:
+\[
+  f(z) = \sum_{n\ge 0} a_n (z - z_0)^n \qquad \forall z \in D(z_0, r).
+\]
+\end{definicio}
+
+\begin{exemple}\label{ex:1sobre1-z-analitica}
+La funció $f(z) = \dfrac{1}{1 - z}$ és analítica sobre $\C \setminus \{1\}$. En
+efecte, per a cada $z_0 \neq 1$,
+\[
+  \frac{1}{1 - z}
+    = \frac{1}{(1 - z_0) - (z - z_0)}
+    = \frac{1}{1 - z_0}\cdot \frac{1}{\,1 - \frac{z - z_0}{1 - z_0}\,}
+    = \sum_{n\ge 0} \frac{(z - z_0)^n}{(1 - z_0)^{n+1}},
+\]
+sèrie de radi $\abs{1 - z_0}$. No hi ha, però, cap desenvolupament únic vàlid a
+tot $\C \setminus \{1\}$: l'analiticitat és una propietat \emph{local}.
+\end{exemple}
+
+Tota sèrie de potències convergent és, de fet, analítica no només al centre sinó
+a tot el seu disc.
+
+\begin{proposicio}\label{prop:serie-analitica}
+Sigui $f(z) = \sum_{n\ge 0} a_n (z - z_0)^n$ de radi $R > 0$. Aleshores $f$ és
+analítica sobre $D(z_0, R)$.
+\end{proposicio}
+
+\begin{proof}
+Prenem $z_1 \in D(z_0, R)$ i reescrivim $z - z_0 = (z - z_1) + (z_1 - z_0)$.
+Desenvolupant amb el binomi i reordenant,
+\[
+  \sum_{n\ge 0} a_n (z - z_0)^n
+    = \sum_{n\ge 0} a_n \sum_{k=0}^{n} \binom{n}{k} (z - z_1)^k (z_1 - z_0)^{n-k}
+    = \sum_{k\ge 0} \Bigl(\underbrace{\sum_{n\ge k} a_n \binom{n}{k} (z_1 - z_0)^{n-k}}_{=:\, c_k}\Bigr) (z - z_1)^k.
+\]
+La reordenació és lícita perquè cada sèrie numèrica que defineix $c_k$ és
+absolutament convergent: usant $\binom{n}{k}^{1/n} \to 1$,
+\[
+  \limsup_{n\to\infty} \Bigl(\abs{a_n} \tbinom{n}{k}\Bigr)^{1/n} \abs{z_1 - z_0}^{(n-k)/n}
+    = \abs{z_1 - z_0}\,\limsup_{n\to\infty} \sqrt[n]{\abs{a_n}}
+    = \frac{\abs{z_1 - z_0}}{R} < 1.
+\]
+Així $f(z) = \sum_{k\ge 0} c_k (z - z_1)^k$ és una sèrie de potències centrada a
+$z_1$ amb radi $R_1 \ge R - \abs{z_1 - z_0} > 0$: si $\abs{z - z_1} < R - \abs{z_1 - z_0}$,
+aleshores $\abs{z - z_0} \le \abs{z - z_1} + \abs{z_1 - z_0} < R$, i les dues
+sèries coincideixen amb el mateix valor $f(z)$. Per tant $f$ admet
+desenvolupament en sèrie al voltant de qualsevol punt de $D(z_0, R)$.
+\end{proof}
+
+\begin{proposicio}[Àlgebra de funcions analítiques]\label{prop:algebra-analitiques}
+Siguin $f, g$ analítiques sobre $D(z_0, R)$. Aleshores:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $f \pm g$ són analítiques sobre $D(z_0, R)$;
+  \item $f\, g$ és analítica sobre $D(z_0, R)$;
+  \item si $f(z) \neq 0$ a tot arreu, $1/f$ és analítica sobre $D(z_0, R)$.
+\end{enumerate}
+\end{proposicio}
+
+\begin{proof}
+Se segueix de les propietats de les sèries de potències: sumes, productes (via
+producte de Cauchy) i quocients (quan el denominador no s'anul·la) de sèries
+absolutament convergents tornen a ser sèries absolutament convergents amb radi
+positiu.
+\end{proof}
+
+\begin{observacio}
+Com que localment són sèries de potències, les funcions analítiques són
+contínues al seu domini. Les funcions elementals (polinomis, funcions racionals,
+exponencial, logaritme, funcions trigonomètriques i hiperbòliques) són
+analítiques als seus dominis. Un resultat central que veurem més endavant afirma
+que la classe de les funcions analítiques coincideix amb la de les funcions
+derivables (holomorfes), un fet sense analogia en variable real.
+\end{observacio}
+
+\subsection{Zeros de funcions analítiques}
+
+Els zeros de les funcions analítiques es comporten com els dels polinomis: es
+poden factoritzar amb una potència que en mesura la multiplicitat.
+
+\begin{proposicio}[Factorització en un zero]\label{prop:factoritzacio-zero}
+Sigui $f : U \subseteq \C \to \C$ analítica, no idènticament nul·la, i
+$z_0 \in U$ amb $f(z_0) = 0$. Aleshores existeixen un enter $m > 0$, un disc
+$D(z_0, r)$ i una funció $f_1$ analítica sobre $D(z_0, r)$ amb $f_1(z_0) \neq 0$
+tals que
+\[
+  f(z) = (z - z_0)^m f_1(z) \qquad \forall z \in D(z_0, r).
+\]
+\end{proposicio}
+
+\begin{proof}
+Sigui $f(z) = \sum_{n\ge 0} a_n (z - z_0)^n$ el desenvolupament sobre un disc
+$D(z_0, r)$. Com que $f(z_0) = 0$, tenim $a_0 = 0$. Sigui $m$ el menor índex amb
+$a_m \neq 0$; existeix perquè $f$ no és idènticament nul·la, i $m > 0$. Aleshores
+\[
+  f(z) = \sum_{n\ge m} a_n (z - z_0)^n
+       = (z - z_0)^m \sum_{n\ge m} a_n (z - z_0)^{n-m}
+       = (z - z_0)^m f_1(z),
+\]
+on $f_1(z) = \sum_{n\ge 0} a_{n+m} (z - z_0)^n$ és una sèrie de potències del
+mateix radi, per tant analítica, i $f_1(z_0) = a_m \neq 0$.
+\end{proof}
+
+\begin{definicio}[Ordre d'un zero]
+L'enter $m$ de la proposició anterior és l'\emph{ordre} de $z_0$ com a zero de
+$f$, que denotem $m = \operatorname{ord}_{z_0}(f)$. Si $f$ és nul·la en un entorn
+de $z_0$, posem $\operatorname{ord}_{z_0}(f) = \infty$.
+\end{definicio}
+
+\subsection{Prolongació analítica}
+
+Una conseqüència immediata de la factorització anterior és que, en un zero
+d'ordre finit, la funció no s'anul·la en cap altre punt d'un petit disc voltant:
+els zeros d'una funció analítica no idènticament nul·la són \emph{aïllats}.
+D'aquí en surt un principi molt més fort, que diu que una funció analítica queda
+completament determinada pels seus valors sobre qualsevol conjunt amb un punt
+d'acumulació dins el domini.
+
+\begin{teorema}[Prolongació analítica / principi d'identitat]\label{thm:identitat}
+Siguin $f, g : \Omega \subseteq \C \to \C$ analítiques, amb $\Omega$ obert i
+\emph{connex}. Sigui $C = \{z \in \Omega : f(z) = g(z)\}$. Si $C$ té un punt
+d'acumulació dins $\Omega$, aleshores $f(z) = g(z)$ per a tot $z \in \Omega$.
+\end{teorema}
+
+\begin{proof}
+La funció $h = f - g$ és analítica sobre $\Omega$ i s'anul·la sobre $C$. Sigui
+$z_0$ un punt d'acumulació de $C$ dins $\Omega$. Per continuïtat $h(z_0) = 0$,
+és a dir, $z_0 \in C$. Suposem, per contradicció, que $h$ no és idènticament
+nul·la en cap entorn de $z_0$. Per la
+Proposició~\ref{prop:factoritzacio-zero} existeixen $m > 0$ i $h_1$ analítica
+sobre $D(z_0, r)$ amb $h(z) = (z - z_0)^m h_1(z)$ i $h_1(z_0) \neq 0$. Per
+continuïtat $h_1 \neq 0$ sobre un disc més petit $D(z_0, r') \subseteq D(z_0, r)$,
+i com que $(z - z_0)^m$ només s'anul·la a $z_0$, resulta que $h \neq 0$ sobre
+$D(z_0, r') \setminus \{z_0\}$. Això contradiu que $z_0$ sigui punt d'acumulació
+de $C$ (on $h = 0$). Per tant $h$ és idènticament nul·la en un entorn de $z_0$.
+
+Queda veure que $h \equiv 0$ a tot $\Omega$. Considerem el conjunt dels punts on
+$h$ s'anul·la en tot un entorn, és a dir, l'interior $\mathring{C}$ del conjunt
+de zeros. Acabem de veure que és no buit i, per definició, és obert. També és
+tancat dins $\Omega$: si $w$ és un punt d'acumulació de $\mathring{C}$, el
+mateix argument aplicat a $w$ mostra que $h$ s'anul·la en un entorn de $w$, de
+manera que $w \in \mathring{C}$. Com que $\Omega$ és connex i $\mathring{C}$ és
+alhora obert i tancat i no buit, ha de ser tot $\Omega$. Així $h \equiv 0$, és a
+dir, $f = g$ sobre $\Omega$.
+\end{proof}
+
+\begin{corollari}[Unicitat de la prolongació analítica]\label{cor:unicitat}
+Sigui $f : U \subseteq \C \to \C$ analítica i $\Omega \supseteq U$ un conjunt
+connex. Si existeix una funció analítica $\tilde f : \Omega \to \C$ que coincideix
+amb $f$ sobre $U$, aleshores $\tilde f$ és única.
+\end{corollari}
+
+\begin{exemple}
+La sèrie geomètrica $\sum_{n\ge 0} z^n$ defineix la funció analítica
+$f(z) = \dfrac{1}{1 - z}$ sobre $D(0, 1)$. L'única funció analítica sobre
+$\C \setminus \{1\}$ que coincideix amb aquesta sèrie a $D(0,1)$ és, precisament,
+$f(z) = \dfrac{1}{1 - z}$: és la seva prolongació analítica.
+\end{exemple}
+
+\begin{exemple}[Extensió d'identitats reals]
+El principi de prolongació analítica és una eina còmoda per estendre a $\C$
+identitats que ja sabem certes sobre $\R$. Per exemple, la funció
+$h(z) = \sin^2 z + \cos^2 z - 1$ és analítica sobre tot $\C$ i s'anul·la sobre
+$\R$. Com que $\R$ té punts d'acumulació dins $\C$ (de fet, tots els seus punts
+ho són), el
+Teorema~\ref{thm:identitat} garanteix que $h \equiv 0$ a tot $\C$, és a dir,
+$\sin^2 z + \cos^2 z = 1$ per a tot nombre complex.
+\end{exemple}
