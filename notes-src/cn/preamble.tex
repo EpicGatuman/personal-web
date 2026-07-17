@@ -1,0 +1,42 @@
+% Estil compartit dels apunts de Càlcul Numèric (CN)
+% Apunts originals de Matías Mora Molina · CFIS-UPC
+\usepackage[catalan]{babel}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{enumitem}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.6cm}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{B24A2E}
+\usepackage[colorlinks=true, linkcolor=accent, urlcolor=accent, citecolor=accent]{hyperref}
+
+% ---- Entorns de teorema ----
+\theoremstyle{definition}
+\newtheorem{definicio}{Definició}[section]
+\newtheorem{exemple}[definicio]{Exemple}
+\newtheorem{observacio}[definicio]{Observació}
+\newtheorem{algorisme}[definicio]{Algorisme}
+
+\theoremstyle{plain}
+\newtheorem{teorema}[definicio]{Teorema}
+\newtheorem{proposicio}[definicio]{Proposició}
+\newtheorem{lema}[definicio]{Lema}
+\newtheorem{corollari}[definicio]{Corol·lari}
+
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+% ---- Notació de càlcul numèric ----
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\grad}{\nabla}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\Oh}{\mathcal{O}}
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\cond}{cond}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator*{\argmin}{arg\,min}

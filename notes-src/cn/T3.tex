@@ -1,0 +1,566 @@
+\chapter{Aproximació de funcions}
+
+Aproximar una funció vol dir substituir-la per una altra, més senzilla o més
+manejable, que se li assembli prou. Aquesta idea travessa tot el càlcul numèric:
+apareix quan volem integrar o derivar dades tabulades, quan volem reconstruir una
+corba a partir de mesures experimentals, o quan volem representar una funció
+complicada amb una família de funcions que sabem manipular amb comoditat. En aquest
+capítol posem ordre a aquest problema i n'estudiem les dues grans estratègies:
+la interpolació, que exigeix coincidència exacta en uns punts, i l'aproximació per
+mínims quadrats, que només demana proximitat global.
+
+\section{Plantejament del problema}
+
+Suposem que disposem d'informació sobre una funció $f(x)$. Aquesta informació pot
+arribar-nos de maneres molt diverses: potser coneixem $f$ analíticament; potser la
+sabem avaluar en qualsevol punt $x\in[a,b]$; potser només en coneixem els valors
+$f_k=f(x_k)$ en un conjunt finit de punts $x_k$, $k=0,\dots,n$; o potser, a més dels
+valors, en coneixem també les derivades $f_k'=f'(x_k)$. Sigui com sigui, l'objectiu
+és sempre el mateix: trobar una funció $p$ dins d'un cert espai $V$ de manera que
+$p(x)\approx f(x)$.
+
+Per fer precisa aquesta idea cal fixar dues coses, que convé no confondre.
+
+\begin{itemize}
+  \item El \emph{tipus} d'aproximació el determina l'espai $V$ on cerquem $p$.
+  Els casos més habituals són:
+  \begin{itemize}
+    \item aproximació \textbf{polinòmica}, amb $V=\mathbb{P}^m$, l'espai dels
+    polinomis de grau $\le m$ amb $m$ fixat (recordem que, pel teorema
+    d'aproximació de Weierstrass, tota funció contínua en un interval tancat
+    s'aproxima uniformement tan bé com es vulgui per polinomis);
+    \item aproximació \textbf{trigonomètrica}, amb
+    $V=\operatorname{span}\{1,\sin(kx/L),\cos(kx/L):k=1,\dots,m\}$, adequada per a
+    funcions periòdiques de període $2\pi L$ i emparentada amb una sèrie de Fourier
+    truncada;
+    \item \textbf{polinomis a trossos} o \emph{splines};
+    \item models no lineals, com el \textbf{model exponencial}
+    $p(x)=a\,e^{bx}$ amb $a,b\in\R$;
+    \item etcètera.
+  \end{itemize}
+
+  \item El \emph{criteri} d'aproximació precisa en quin sentit demanem que $p$
+  s'assembli a $f$. Els criteris que ens ocuparan són:
+  \begin{itemize}
+    \item \textbf{interpolació}: exigim coincidència exacta en els punts,
+    $p(x_k)=f(x_k)$ per a $k=0,\dots,n$;
+    \item \textbf{mínims quadrats}: demanem que $p$ minimitzi una distància
+    quadràtica,
+    \[
+      p=\argmin_{q\in V}\norm{f-q}^2,
+      \qquad\text{per exemple}\qquad
+      \norm{f-q}^2=\sum_{k=0}^{n}\bigl(f_k-q(x_k)\bigr)^2 .
+    \]
+  \end{itemize}
+\end{itemize}
+
+Existeix també el criteri \emph{min-max}, que minimitza $\norm{f-q}_\infty$, però
+és poc emprat i no el tractarem. El punt important és que tipus i criteri són
+independents: qualsevol espai $V$ es pot combinar amb qualsevol criteri. Així, amb
+cinc punts $(x_k,f_k)$, $k=0,\dots,4$, podem buscar el polinomi de grau $4$ que hi
+passa per tots (interpolació amb $m=n=4$), o bé la recta $p(x)=a+bx$ que millor
+s'hi ajusta en conjunt (mínims quadrats amb $m=1$).
+
+\section{Interpolació polinòmica}
+
+Comencem pel cas polinòmic amb criteri d'interpolació. La primera pregunta és de
+principi: donades les dades, existeix un polinomi que hi passa exactament? És únic?
+
+\begin{teorema}[Existència i unicitat del polinomi interpolador]\label{th:vandermonde}
+Donats $n+1$ punts \textbf{diferents} $x_0,\dots,x_n$ i $n+1$ valors
+$f_0,\dots,f_n$, existeix un únic polinomi $p_n\in\mathbb{P}^n$ (grau $\le n$) tal que
+\[
+  p_n(x_k)=f_k,\qquad k=0,\dots,n .
+\]
+\end{teorema}
+
+\begin{proof}
+Escrivim el polinomi en la base natural,
+\[
+  p_n(x)=a_0+a_1x+\cdots+a_nx^n ,
+\]
+i imposem les $n+1$ condicions d'interpolació $p_n(x_k)=f_k$. Obtenim el sistema
+lineal
+\[
+  \begin{cases}
+    a_0+a_1x_0+\cdots+a_nx_0^{\,n}=f_0,\\
+    \quad\vdots\\
+    a_0+a_1x_n+\cdots+a_nx_n^{\,n}=f_n,
+  \end{cases}
+\]
+en les incògnites $a_0,\dots,a_n$. La matriu del sistema és la matriu de
+Vandermonde
+\[
+  A=\begin{bmatrix}
+    1 & x_0 & \cdots & x_0^{\,n}\\
+    1 & x_1 & \cdots & x_1^{\,n}\\
+    \vdots & \vdots & & \vdots\\
+    1 & x_n & \cdots & x_n^{\,n}
+  \end{bmatrix},
+\]
+el determinant de la qual és
+\[
+  \det(A)=\prod_{0\le i<j\le n}(x_j-x_i).
+\]
+Com que els punts són diferents, cap factor no s'anul·la i $\det(A)\neq 0$; per tant
+el sistema té solució única, i amb ella el polinomi interpolador queda
+determinat de manera unívoca.
+\end{proof}
+
+\begin{observacio}
+El teorema garanteix que \emph{es pot} calcular el polinomi resolent el sistema de
+Vandermonde, però a la pràctica gairebé mai no es fa així. Les matrius de
+Vandermonde són famoses pel seu mal condicionament: amplifiquen enormement els
+errors de les dades, fins i tot en absència d'errors d'arrodoniment. Convé, doncs,
+disposar d'una representació més estable, i és el que ens dóna la base de Lagrange.
+\end{observacio}
+
+\subsection{La forma de Lagrange}
+
+La idea és escollir una base $\{L_i\}_{i=0}^{n}$ de $\mathbb{P}^n$ tan afortunada
+que els coeficients del polinomi interpolador siguin directament les dades. És a
+dir, volem
+\[
+  p_n(x)=\sum_{i=0}^{n} f_i\,L_i(x).
+\]
+Perquè això valgui \emph{per a qualsevol} joc de dades $f_0,\dots,f_n$, imposem la
+condició d'interpolació:
+\[
+  f_k=p_n(x_k)=\sum_{i=0}^{n} f_i\,L_i(x_k)\qquad\text{per a tot }\{f_i\},
+\]
+la qual cosa força que cada $L_i$ valgui $1$ al seu propi node i $0$ als altres:
+\[
+  L_i(x_k)=\delta_{ik}=
+  \begin{cases}1 & i=k,\\ 0 & i\neq k.\end{cases}
+\]
+
+\begin{definicio}[Base de Lagrange]
+Els \emph{polinomis de Lagrange} associats als nodes $x_0,\dots,x_n$ són els
+$L_i\in\mathbb{P}^n$ caracteritzats per $L_i(x_k)=\delta_{ik}$, $k=0,\dots,n$. Per
+al Teorema~\ref{th:vandermonde}, cadascun existeix i és únic.
+\end{definicio}
+
+L'expressió explícita és immediata: $L_i$ s'anul·la en tots els nodes tret de
+$x_i$, de manera que ha de ser proporcional al producte $\prod_{k\neq i}(x-x_k)$; la
+constant es fixa imposant $L_i(x_i)=1$. Resulta
+\[
+  L_i(x)=\prod_{k\neq i}\frac{x-x_k}{x_i-x_k},
+  \qquad\text{i per tant}\qquad
+  p_n(x)=\sum_{i=0}^{n} f_i\,L_i(x).
+\]
+
+\begin{exemple}
+Prenem tres nodes $x_0=0$, $x_1=0.5$, $x_2=1$ i busquem
+$p_2\in\mathbb{P}^2$. Els polinomis de Lagrange són
+\[
+  L_0(x)=\frac{(x-0.5)(x-1)}{(0-0.5)(0-1)}=2(x-0.5)(x-1),
+\]
+\[
+  L_1(x)=\frac{(x-0)(x-1)}{(0.5-0)(0.5-1)}=-4x(x-1),
+\]
+\[
+  L_2(x)=\frac{(x-0)(x-0.5)}{(1-0)(1-0.5)}=2x(x-0.5).
+\]
+Aleshores, per a qualsevol tria de valors $f_0,f_1,f_2$,
+\[
+  p_2(x)=f_0\,L_0(x)+f_1\,L_1(x)+f_2\,L_2(x).
+\]
+Observem que un cop calculats els $L_i$ no cal resoldre cap sistema: canviar les
+dades només canvia els coeficients.
+\end{exemple}
+
+\begin{observacio}
+Existeix un altre mètode molt popular per organitzar aquest mateix càlcul, les
+\emph{diferències dividides} o \emph{forma de Newton}, especialment còmode quan
+s'afegeixen nodes de manera incremental. No el desenvoluparem aquí; en deixem
+constància només perquè el lector el sàpiga reconèixer.
+\end{observacio}
+
+\subsection{L'error d'interpolació}
+
+Un cop tenim el polinomi que passa pels punts, la pregunta natural és quant s'allunya
+de $f$ entre els nodes. La resposta és una fórmula tancada de gran elegància.
+
+\begin{teorema}[Residu de Lagrange]\label{th:error}
+Sigui $f\in\mathcal{C}^{n+1}$ en un interval que conté els $n+1$ nodes diferents
+$x_0,\dots,x_n$, i sigui $p_n\in\mathbb{P}^n$ el polinomi que els interpola. Aleshores,
+per a cada $x$ existeix un punt $\mu=\mu(x)$ situat en l'interval més petit $I(x)$
+que conté $x$ i tots els nodes, tal que
+\[
+  R_n(x):=f(x)-p_n(x)=\frac{f^{(n+1)}(\mu)}{(n+1)!}\,L(x),
+  \qquad L(x)=\prod_{k=0}^{n}(x-x_k).
+\]
+\end{teorema}
+
+L'expressió $R_n(x)$ s'anomena \emph{residu de Lagrange}. Notem que no depèn ni de
+la base ni del mètode amb què s'ha calculat $p_n$: com que el polinomi interpolador
+és únic, l'error només depèn de $f$ i dels nodes.
+
+\begin{proof}
+Si $x=x_k$ és un dels nodes, la igualtat és trivial: el membre esquerre val $0$
+perquè $f(x_k)=p_n(x_k)$, i el dret també perquè $L(x_k)=0$.
+
+Fixem, doncs, un punt $\hat{x}$ que no sigui cap node i introduïm la funció
+auxiliar
+\[
+  g(x):=f(x)-p_n(x)-k(\hat{x})\,L(x),
+\]
+on la constant $k(\hat{x})$ s'escull perquè $g(\hat{x})=0$, és a dir,
+\[
+  k(\hat{x})=\frac{f(\hat{x})-p_n(\hat{x})}{L(\hat{x})}. \tag{$*$}
+\]
+Aquesta funció $g$ té almenys $n+2$ zeros diferents dins de $I(\hat{x})$: el punt
+$\hat{x}$ per construcció, i cadascun dels $n+1$ nodes $x_k$, ja que en ells
+$f(x_k)-p_n(x_k)=0$ i $L(x_k)=0$.
+
+Apliquem ara el teorema de Rolle de manera reiterada. Entre dos zeros consecutius de
+$g$ hi ha un zero de $g'$; com que $g$ té $n+2$ zeros, $g'$ en té almenys $n+1$.
+Repetint l'argument, $g''$ en té $n$, i així successivament, fins que $g^{(n+1)}$
+té almenys un zero a $I(\hat{x})$. Anomenem $\mu$ aquest zero. Derivant $g$ un total
+de $n+1$ vegades i tenint en compte que $p_n^{(n+1)}\equiv 0$ (té grau $\le n$) i que
+$L^{(n+1)}=(n+1)!$ (és mònic de grau $n+1$), obtenim
+\[
+  0=g^{(n+1)}(\mu)=f^{(n+1)}(\mu)-k(\hat{x})\,(n+1)!.
+\]
+Substituint aquí el valor $(*)$ de $k(\hat{x})$ i aïllant,
+\[
+  f(\hat{x})-p_n(\hat{x})=\frac{f^{(n+1)}(\mu)}{(n+1)!}\,L(\hat{x}).
+\]
+Com que $\hat{x}$ era un punt arbitrari diferent dels nodes, i el cas dels nodes ja
+s'ha comprovat, la fórmula val per a tot $x$.
+\end{proof}
+
+\subsection{El fenomen de Runge}
+
+La fórmula de l'error posa de manifest una tensió que a primera vista sorprèn.
+Podríem pensar que augmentar el grau $n$, afegint més nodes, sempre millora
+l'aproximació. No és així. Per a $n$ gran, el polinomi de $L(x)=\prod_k(x-x_k)$ pot
+prendre valors enormes prop dels extrems de l'interval, i alhora la derivada
+$f^{(n+1)}$ pot créixer sense control. El resultat és que $p_n$ tendeix a oscil·lar
+violentament a prop de les vores, allunyant-se molt de $f$ tot i coincidir-hi als
+nodes. Aquest comportament es coneix com a \emph{fenomen de Runge}, i és
+particularment acusat quan els nodes són equiespaiats.
+
+Això no contradiu el teorema de Weierstrass: aquest garanteix que \emph{algun}
+polinomi aproxima bé $f$, però no que sigui precisament el polinomi interpolador
+sobre nodes equiespaiats. Davant d'aquesta limitació tenim dues sortides naturals,
+que podem combinar:
+\begin{itemize}
+  \item canviar de criteri, passant de la interpolació als mínims quadrats;
+  \item canviar de tipus d'espai, substituint els polinomis de grau alt per
+  polinomis a trossos, els splines.
+\end{itemize}
+Explorem ara aquestes dues vies.
+
+\section{Splines}
+
+La idea dels splines és renunciar a un únic polinomi de grau alt i utilitzar, en
+canvi, polinomis de grau baix definits tros a tros, enganxats amb una certa
+suavitat als nodes. Així s'evita el fenomen de Runge sense perdre la coincidència
+amb les dades. Suposem que tenim $n+1$ dades $f_i=f(x_i)$, $i=0,\dots,n$, amb
+$x_0<x_1<\cdots<x_n$.
+
+Segons el grau dels trossos i la suavitat que exigim als enllaços, es distingeixen
+diversos tipus:
+\begin{itemize}
+  \item spline \textbf{lineal}, continu ($\mathcal{C}^0$);
+  \item spline \textbf{parabòlic}, de classe $\mathcal{C}^1$;
+  \item spline \textbf{cúbic} de classe $\mathcal{C}^1$, que correspon a la
+  interpolació d'Hermite quan es fixen també les derivades;
+  \item spline \textbf{cúbic} de classe $\mathcal{C}^2$, del qual el cas particular
+  més important és l'\emph{spline natural}.
+\end{itemize}
+La construcció detallada de cada tipus és un exercici de plantejar i resoldre els
+sistemes que imposen la continuïtat de la funció i de les seves derivades als nodes.
+Aquí ens centrem en la propietat que fa especialment desitjable l'spline cúbic
+natural: entre totes les funcions suaus que passen pels punts, és la menys corbada.
+
+\begin{teorema}[Minimalitat de la rugositat de l'spline natural]\label{th:spline}
+Donades les dades $(x_i,f_i)$, $i=0,\dots,n$, l'spline cúbic natural $S$ és la
+funció que minimitza la \emph{rugositat}
+\[
+  I(g):=\int_{x_0}^{x_n}\bigl[g''(x)\bigr]^2\dd x
+\]
+entre totes les funcions $g\in\mathcal{C}^2([x_0,x_n])$ que interpolen les dades,
+$g(x_i)=f_i$.
+\end{teorema}
+
+La rugositat mesura quant es corba la funció: una recta té $g''\equiv 0$ i per tant
+$I=0$, mentre que qualsevol corba amb curvatura dóna $I>0$. El teorema diu que
+l'spline natural és, en aquest sentit precís, la interpolant més "estirada"
+possible.
+
+\begin{proof}
+Sigui $S$ l'spline cúbic natural que interpola les dades i sigui $g\in\mathcal{C}^2$
+qualsevol altra interpolant. Escrivim $g''=S''+(g''-S'')$ i desenvolupem el quadrat
+mitjançant la identitat $a^2-b^2=(a-b)^2+2b(a-b)$ amb $a=g''$, $b=S''$:
+\[
+  I(g)-I(S)=\int_{x_0}^{x_n}\bigl[(g'')^2-(S'')^2\bigr]\dd x
+  =\int_{x_0}^{x_n}(g''-S'')^2\dd x + 2A,
+\]
+on
+\[
+  A:=\int_{x_0}^{x_n} S''\,(g''-S'')\dd x .
+\]
+La primera integral és $\ge 0$, i estrictament positiva si $g\neq S$. Per tant, si
+demostrem que $A=0$, quedarà $I(g)\ge I(S)$, amb igualtat només quan $g=S$.
+
+Calculem $A$ integrant per parts en cada subinterval $[x_i,x_{i+1}]$, on $S$ és un
+polinomi cúbic i per tant $S'''$ és una constant:
+\[
+  A=\sum_{i=0}^{n-1}\int_{x_i}^{x_{i+1}} S''\,(g''-S'')\dd x
+  =\sum_{i=0}^{n-1}\Bigl[S''\,(g'-S')\Bigr]_{x_i}^{x_{i+1}}
+   -\sum_{i=0}^{n-1}\int_{x_i}^{x_{i+1}} S'''\,(g'-S')\dd x .
+\]
+Com que $S\in\mathcal{C}^2$, la funció $S''$ és contínua als nodes interiors, de
+manera que la primera suma telescopia i només en sobreviuen els extrems:
+$\bigl[S''(g'-S')\bigr]_{x_0}^{x_n}$. Per a la segona suma, en cada tros $S'''$ és
+constant i surt de la integral, i la integral restant és
+\[
+  \int_{x_i}^{x_{i+1}}(g'-S')\dd x=\bigl[g-S\bigr]_{x_i}^{x_{i+1}}=0,
+\]
+perquè $g$ i $S$ coincideixen en tots els nodes. Així doncs,
+\[
+  A=\Bigl[S''\,(g'-S')\Bigr]_{x_0}^{x_n}
+  =S''(x_n)\bigl(g'(x_n)-S'(x_n)\bigr)-S''(x_0)\bigl(g'(x_0)-S'(x_0)\bigr).
+\]
+L'spline \emph{natural} es defineix precisament per les condicions de contorn
+$S''(x_0)=S''(x_n)=0$. Per tant $A=0$, com volíem.
+\end{proof}
+
+\begin{observacio}
+El mateix argument s'adapta a l'spline cúbic $\mathcal{C}^2$ amb derivades fixades
+als extrems (spline \emph{subjectat} o \emph{clamped}), amb $S'(x_0)=s_0'$ i
+$S'(x_n)=s_n'$ prescrits. En aquest cas el terme de contorn $A$ també s'anul·la, ara
+perquè $g'(x_0)-S'(x_0)=0$ i $g'(x_n)-S'(x_n)=0$, atès que qualsevol competidora $g$
+admissible ha de complir les mateixes condicions als extrems. Per tant, aquest
+spline minimitza la rugositat dins de la classe
+\[
+  \{\,g\in\mathcal{C}^2 : g(x_i)=f_i,\ i=0,\dots,n,\ \ g'(x_0)=s_0',\ g'(x_n)=s_n'\,\}.
+\]
+Cal notar, però, que aquesta classe és més petita que la de l'spline natural, de
+manera que comparar directament la suavitat dels dos splines requereix precisar
+sobre quin conjunt es mesura.
+\end{observacio}
+
+\section{Aproximació per mínims quadrats}
+
+Passem ara al segon gran criteri. En comptes d'exigir coincidència exacta,
+busquem la funció $p\in V$ que minimitza una distància quadràtica a $f$:
+\[
+  p=\argmin_{q\in V}\norm{q-f}^2 .
+\]
+Aquest plantejament és el natural en dues situacions freqüents.
+
+\begin{itemize}
+  \item Quan disposem de \textbf{moltes dades} $(x_i,f_i)$, $i=0,\dots,n$,
+  possiblement sorolloses (mesures, experiments), i no volem que $p$ passi
+  exactament per elles sinó que en capti la tendència. La norma i el producte
+  escalar naturals són discrets:
+  \[
+    \norm{f-p}^2=\sum_{i=0}^{n}\omega_i\bigl(f_i-p(x_i)\bigr)^2,
+    \qquad
+    \langle u,v\rangle=\sum_{i=0}^{n}\omega_i\,u(x_i)\,v(x_i),
+  \]
+  amb pesos opcionals $\omega_i\ge 0$.
+  \item Quan podem \textbf{avaluar $f$} en tot l'interval $(a,b)$ i volem
+  aproximar-la globalment. Aleshores la norma i el producte escalar són continus:
+  \[
+    \norm{f-p}^2=\int_a^b (f-p)^2\dd x,
+    \qquad
+    \langle u,v\rangle=\int_a^b u(x)\,v(x)\dd x .
+  \]
+\end{itemize}
+
+En tots dos casos, si $p$ depèn d'uns coeficients $c_0,\dots,c_m$ (per exemple
+$p(x)=c_0+c_1x+\cdots+c_mx^m$, o $p(x)=c_0e^{c_1x}$, o en general
+$p(x)=\sum_i c_i\Phi_i(x)$), definim la funció d'error
+\[
+  E(c_0,\dots,c_m):=\norm{f-p}^2
+\]
+i en busquem un mínim resolent
+\[
+  \frac{\partial E}{\partial c_i}=0,\qquad i=0,\dots,m,
+\]
+condició que, desenvolupant la derivada del producte escalar, equival a
+l'ortogonalitat del residu respecte de cada direcció de variació:
+\[
+  \Bigl\langle f-p,\ \frac{\partial p}{\partial c_i}\Bigr\rangle=0,\qquad i=0,\dots,m.
+\]
+
+\subsection{Les equacions normals}
+
+El cas realment tractable és aquell en què $p$ depèn \emph{linealment} dels
+coeficients, és a dir, quan $V$ és un espai vectorial. Sigui
+$V=\langle\psi_0,\dots,\psi_m\rangle$ i
+\[
+  p(x)=c_0\psi_0(x)+\cdots+c_m\psi_m(x).
+\]
+Llavors $\partial p/\partial c_i=\psi_i$, i la condició d'ortogonalitat esdevé
+\[
+  0=\Bigl\langle f-\sum_{j=0}^{m}c_j\psi_j,\ \psi_i\Bigr\rangle,
+\]
+d'on surten les \emph{equacions normals}:
+\[
+  \sum_{j=0}^{m}\langle\psi_i,\psi_j\rangle\,c_j=\langle\psi_i,f\rangle,
+  \qquad i=0,\dots,m,
+\]
+o en forma matricial,
+\[
+  \begin{bmatrix}
+    \langle\psi_0,\psi_0\rangle & \cdots & \langle\psi_0,\psi_m\rangle\\
+    \vdots & \ddots & \vdots\\
+    \langle\psi_m,\psi_0\rangle & \cdots & \langle\psi_m,\psi_m\rangle
+  \end{bmatrix}
+  \begin{bmatrix}c_0\\\vdots\\c_m\end{bmatrix}
+  =
+  \begin{bmatrix}\langle\psi_0,f\rangle\\\vdots\\\langle\psi_m,f\rangle\end{bmatrix}.
+\]
+
+La matriu del sistema és la matriu de Gram de la base $\{\psi_i\}$ respecte del
+producte escalar. Per construcció és \textbf{simètrica}, i és \textbf{definida
+positiva} sempre que $\langle\cdot,\cdot\rangle$ sigui un producte escalar genuí
+sobre $V$; en efecte, per a $c=(c_0,\dots,c_m)\neq 0$,
+\[
+  c^{\top}Gc=\Bigl\langle\sum_i c_i\psi_i,\sum_j c_j\psi_j\Bigr\rangle
+  =\norm[\Big]{\sum_i c_i\psi_i}^2>0
+\]
+perquè els $\psi_i$ són linealment independents. En particular el sistema té
+solució única.
+
+\begin{observacio}[Elecció de la base]
+En el cas polinòmic, $V=\mathbb{P}^m$, si prenem la base natural $\psi_i=x^i$ la
+matriu de Gram pot resultar molt mal condicionada (per al producte escalar continu
+en $[0,1]$ és la matriu de Hilbert, l'exemple clàssic de mal condicionament).
+Convé, per tant, treballar amb una base \textbf{ortogonal} respecte del producte
+escalar: aleshores $\langle\psi_i,\psi_j\rangle=0$ per a $i\neq j$, la matriu és
+\textbf{diagonal} i els coeficients es calculen un a un,
+$c_i=\langle\psi_i,f\rangle/\langle\psi_i,\psi_i\rangle$, sense resoldre cap sistema.
+\end{observacio}
+
+\begin{observacio}[Producte escalar discret]
+Amb el producte escalar discret
+$\langle u,v\rangle=\sum_{i=0}^{n}u(x_i)\,v(x_i)$ sobre $V=\mathbb{P}^m$, cal
+vigilar la relació entre el nombre de dades i el grau:
+\begin{itemize}
+  \item si $n=m$, el mínim val $E=0$ i $p$ coincideix amb el polinomi
+  interpolador;
+  \item si $n<m$, hi ha més coeficients que condicions i $p$ \emph{no és únic}: la
+  matriu és singular. La raó de fons és que $\langle\cdot,\cdot\rangle$ deixa de ser
+  un producte escalar sobre $\mathbb{P}^m$. En efecte, el polinomi
+  $q(x)=(x-x_0)\cdots(x-x_n)\in\mathbb{P}^{n+1}\subseteq\mathbb{P}^m$ compleix
+  $\langle q,q\rangle=\sum_i q(x_i)^2=0$ tot i ser no nul, de manera que falla la
+  positivitat definida.
+\end{itemize}
+\end{observacio}
+
+\subsection{Polinomis ortogonals}
+
+L'observació anterior motiva construir, per a cada producte escalar, una família de
+polinomis ortogonals.
+
+\begin{definicio}
+Una família $\{P_i\}_{i=0}^{\infty}$ amb $P_i\in\mathbb{P}^i$ és \emph{ortogonal}
+respecte de $\langle\cdot,\cdot\rangle$ si cada $P_i$ és ortogonal a tots els
+polinomis de grau inferior, és a dir $P_i\perp\mathbb{P}^{i-1}=\langle
+P_0,\dots,P_{i-1}\rangle$.
+\end{definicio}
+
+Segons el producte escalar (o el pes que hi apareix) s'obtenen les famílies
+clàssiques:
+\begin{itemize}
+  \item \textbf{Jacobi}, amb
+  $\langle u,v\rangle=\int_{-1}^{1}(1-x)^\alpha(1+x)^\beta\,u(x)v(x)\dd x$;
+  el cas $\alpha=\beta=0$ dóna els polinomis de \textbf{Legendre}, amb
+  $\langle u,v\rangle=\int_{-1}^{1}u(x)v(x)\dd x$;
+  \item \textbf{Hermite}, amb
+  $\langle u,v\rangle=\int_{-\infty}^{\infty}e^{-x^2}u(x)v(x)\dd x$;
+  \item \textbf{Laguerre}, amb
+  $\langle u,v\rangle=\int_{0}^{\infty}e^{-x}u(x)v(x)\dd x$;
+  \item \textbf{Gram}, amb el producte escalar discret
+  $\langle u,v\rangle=\sum_{i=0}^{n}u(x_i)v(x_i)$ sobre nodes equiespaiats
+  $x_i=-1+i\,\tfrac{2}{n}$ a $[-1,1]$.
+\end{itemize}
+A partir d'aquestes se'n dedueixen d'altres per a intervals o pesos diferents.
+
+Els zeros dels polinomis ortogonals tenen una propietat notable, cabdal per a les
+fórmules de quadratura gaussiana.
+
+\begin{teorema}[Zeros dels polinomis ortogonals]\label{th:zeros}
+Sigui $\{P_i\}$ ortogonal respecte de
+$\langle u,v\rangle=\int_a^b\omega(x)\,u(x)\,v(x)\dd x$ amb pes $\omega(x)>0$ a
+$(a,b)$. Aleshores els zeros de cada $P_i$ (amb $i\ge 1$) són \textbf{reals,
+simples i pertanyen a $(a,b)$}.
+\end{teorema}
+
+\begin{proof}
+\emph{Reals i dins de $(a,b)$.} Siguin $x_1,\dots,x_r$ els punts de $(a,b)$ on $P_i$
+canvia de signe (és a dir, les arrels reals a $(a,b)$ de multiplicitat senar), i sigui
+$q(x)=\prod_{k=1}^{r}(x-x_k)$, amb el conveni $q\equiv 1$ si no n'hi ha cap. El
+producte $P_i\,q$ no canvia de signe a $(a,b)$: per construcció, $q$ té exactament els
+mateixos canvis de signe que $P_i$, de manera que $P_i\,q\ge 0$ (o $\le 0$) a tot
+$(a,b)$. Per tant
+\[
+  \langle P_i,q\rangle=\int_a^b \omega(x)\,P_i(x)\,q(x)\dd x\neq 0 .
+\]
+Ara bé, si fos $r<i$, tindríem $q\in\mathbb{P}^{i-1}$, i com que $P_i\perp
+\mathbb{P}^{i-1}$ això obligaria $\langle P_i,q\rangle=0$, contradicció. Per tant
+$r=i$: hi ha exactament $i$ canvis de signe a $(a,b)$, i com que $P_i$ té grau $i$,
+totes les seves arrels són reals, simples i estan a $(a,b)$.
+
+\emph{Simples.} La conclusió anterior ja ho dóna, però vegem-ho també per la via
+directa. Suposem que $P_i$ tingués una arrel doble $\alpha$, de manera que
+$P_i(x)=(x-\alpha)^2\tau(x)$ amb $\tau\in\mathbb{P}^{i-2}$. Com que
+$\tau\in\mathbb{P}^{i-1}\perp P_i$, seria $\langle P_i,\tau\rangle=0$; però
+\[
+  \langle P_i,\tau\rangle=\int_a^b\omega(x)\,(x-\alpha)^2\,\tau(x)^2\dd x>0,
+\]
+ja que l'integrand és no negatiu i no idènticament nul. Contradicció.
+\end{proof}
+
+\subsection{La recurrència a tres termes}
+
+Un dels grans avantatges dels polinomis ortogonals és que no cal aplicar
+Gram-Schmidt a cada grau: es generen amb una recurrència senzilla que només lliga
+tres termes consecutius.
+
+\begin{teorema}[Recurrència a tres termes]\label{th:recurrencia}
+Els polinomis ortogonals satisfan una relació de la forma
+\[
+  P_{i+1}(x)=(a_i x+b_i)\,P_i(x)+c_i\,P_{i-1}(x),
+  \qquad a_i,b_i,c_i\in\R.
+\]
+\end{teorema}
+
+\begin{proof}
+Escollim $a_i$ de manera que el terme de grau $i+1$ s'anul·li, és a dir
+$a_i=\kappa_{i+1}/\kappa_i$, on $\kappa_j$ és el coeficient dominant de $P_j$;
+aleshores $q(x):=P_{i+1}(x)-a_i x\,P_i(x)$ és un polinomi de grau $\le i$. Vegem que $q\perp\mathbb{P}^{i-2}$. Per a qualsevol
+$\tau\in\mathbb{P}^{i-2}$,
+\[
+  \langle q,\tau\rangle
+  =\langle P_{i+1},\tau\rangle-a_i\langle x P_i,\tau\rangle
+  =0-a_i\langle P_i,\,x\tau\rangle=0,
+\]
+on hem fet servir que $\tau\in\mathbb{P}^{i-2}\perp P_{i+1}$ i que
+$x\tau\in\mathbb{P}^{i-1}\perp P_i$. Per tant $q\in\mathbb{P}^i$ és ortogonal a tot
+$\mathbb{P}^{i-2}$, la qual cosa vol dir que només pot tenir components en les
+direccions de $P_i$ i $P_{i-1}$:
+\[
+  q(x)=b_i P_i(x)+c_i P_{i-1}(x).
+\]
+Substituint la definició de $q$ obtenim la recurrència anunciada.
+\end{proof}
+
+Un cop fixat $a_i$ (habitualment per normalitzar el coeficient dominant), els altres
+dos coeficients es determinen imposant l'ortogonalitat de $P_{i+1}$ amb $P_i$ i amb
+$P_{i-1}$. Fent el producte escalar de la recurrència per $P_i$ i per $P_{i-1}$ i
+usant l'ortogonalitat, resulta
+\begin{align*}
+  b_i&=-a_i\,\frac{\langle x P_i,P_i\rangle}{\langle P_i,P_i\rangle},
+  &
+  c_i&=-a_i\,\frac{\langle x P_i,P_{i-1}\rangle}{\langle P_{i-1},P_{i-1}\rangle} .
+\end{align*}
+
+Amb aquestes fórmules, i partint de $P_0\equiv 1$ i $P_{-1}\equiv 0$, es genera tota
+la família de manera recursiva i estable.

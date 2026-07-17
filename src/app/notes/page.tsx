@@ -81,6 +81,21 @@ const courses: Course[] = [
       "El teorema de Gauss-Bonnet i el pla hiperbòlic",
     ],
   },
+  {
+    id: "cn",
+    title: "Càlcul Numèric",
+    subtitle: "Anàlisi numèrica · CFIS-UPC",
+    meta: "62 pàgines · català · PDF",
+    pdf: "/notes/cn-apunts.pdf",
+    topics: [
+      "Zeros de funcions",
+      "Sistemes d'equacions no lineals",
+      "Aproximació de funcions",
+      "Derivació i integració numèriques",
+      "Equacions diferencials ordinàries",
+      "Equacions en derivades parcials: diferències finites",
+    ],
+  },
 ];
 
 export default function Notes() {

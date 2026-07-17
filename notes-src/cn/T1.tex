@@ -1,0 +1,652 @@
+\chapter{Zeros de funcions}
+
+Molts problemes de la ciència i de l'enginyeria es redueixen, en algun moment,
+a trobar els valors on una determinada quantitat s'anul·la: l'equilibri d'un
+sistema, el punt on una funció de cost és estacionària, la solució d'una
+equació no lineal que no admet fórmula tancada. Formalment, donada una funció
+$f\colon\R\to\R$, volem determinar un o diversos punts $\alpha$ tals que
+\[
+  f(\alpha)=0.
+\]
+Un tal $\alpha$ s'anomena \emph{zero} o \emph{arrel} de $f$. Fora dels casos
+elementals (polinomis de grau baix, algunes equacions transcendents senzilles)
+no disposem d'una expressió explícita per a $\alpha$, i sovint ni tan sols
+tenim una fórmula analítica per a $f$, sinó només la possibilitat d'avaluar-la
+en punts concrets. Per això renunciem a resoldre l'equació de manera exacta i
+construïm, en canvi, una successió $\{x^k\}_{k\ge0}$ que s'aproxima a l'arrel
+tant com vulguem:
+\[
+  x^0,\;x^1,\;x^2,\;\dots\;\longrightarrow\;\alpha .
+\]
+
+Aquest capítol presenta els mètodes iteratius clàssics per a aquest problema
+(bisecció, Newton--Raphson i secant), el llenguatge comú que permet
+comparar-los (l'ordre de convergència i els criteris d'aturada) i el marc
+unificador de la \emph{iteració funcional}, del qual el mètode de Newton
+resulta ser un cas particular. Al llarg del text, $\alpha$ denota l'arrel
+buscada, $x^k$ la $k$-\`esima iterada i
+\[
+  E^k := x^k-\alpha
+\]
+l'error comès en el pas $k$; $\abs{E^k}$ n'és el valor absolut.
+
+\section{Convergència: ordre i criteris d'aturada}
+\label{sec:convergencia}
+
+Abans de descriure cap mètode concret convé fixar el vocabulari amb què en
+mesurarem la qualitat. La primera exigència a una successió $\{x^k\}$ és,
+naturalment, que convergeixi cap a l'arrel.
+
+\begin{definicio}[Convergència]
+Diem que el mètode iteratiu \emph{convergeix} cap a $\alpha$ si
+\[
+  \lim_{k\to\infty}x^k=\alpha,
+  \qquad\text{equivalentment}\qquad
+  \lim_{k\to\infty}\abs{E^k}=0 .
+\]
+\end{definicio}
+
+Ara bé, saber que un mètode convergeix no basta: dos mètodes convergents poden
+fer-ho a velocitats abismalment diferents. El concepte que quantifica aquesta
+velocitat és l'\emph{ordre de convergència}, que compara la magnitud de dos
+errors consecutius.
+
+\begin{definicio}[Ordre de convergència]
+\label{def:ordre}
+Sigui $\{x^k\}$ una successió convergent cap a $\alpha$ amb $E^k\neq0$ per a
+tot $k$.
+\begin{enumerate}[label=(\alph*)]
+  \item La convergència és \emph{lineal} si existeix $\lambda\in(0,1)$ tal que
+  \[
+    \lim_{k\to\infty}\frac{\abs{E^{k+1}}}{\abs{E^k}}=\lambda .
+  \]
+  La constant $\lambda$ s'anomena \emph{factor asimptòtic de convergència}
+  (FAC). Cal $\lambda<1$ perquè els errors decreixin.
+  \item La convergència té \emph{ordre $p$}, amb $p\ge2$ enter, si existeix
+  $\lambda>0$ tal que
+  \[
+    \lim_{k\to\infty}\frac{\abs{E^{k+1}}}{\abs{E^k}^{\,p}}=\lambda .
+  \]
+  Aquí no cal imposar $\lambda<1$: com que $\abs{E^k}\to0$, el factor
+  $\abs{E^k}^{p}$ ja garanteix per si sol el decreixement quan $k$ és gran.
+  El cas $p=2$ es diu \emph{convergència quadràtica}.
+  \item La convergència és \emph{superlineal} d'ordre $\gamma$ si existeix
+  $\lambda>0$ i $\gamma\in(1,2)$ tals que
+  \[
+    \lim_{k\to\infty}\frac{\abs{E^{k+1}}}{\abs{E^k}^{\,\gamma}}=\lambda .
+  \]
+  És un règim intermedi entre el lineal i el quadràtic.
+\end{enumerate}
+\end{definicio}
+
+\begin{observacio}[Lectura gràfica de l'error]
+\label{obs:grafiques}
+La manera habitual de visualitzar la convergència és representar
+$\log_{10}\abs{E^k}$ en funció de $k$. La forma de la corba delata l'ordre.
+
+\emph{Cas lineal.} Si $\abs{E^{k+1}}\approx\lambda\abs{E^k}$ per a $k$ prou
+gran, iterant enrere obtenim $\abs{E^k}\approx\lambda^{k}\abs{E^0}$, d'on
+\[
+  \log_{10}\abs{E^k}\approx k\,\log_{10}\lambda+\log_{10}\abs{E^0}.
+\]
+En escala semilogarítmica això és una \emph{recta} de pendent
+$\log_{10}\lambda<0$: com més petit sigui $\lambda$, més pronunciat el
+pendent i més ràpida la convergència. El mateix argument val per a l'error
+relatiu $r^k=E^k/\alpha$, la magnitud del qual indica aproximadament el nombre
+de xifres significatives correctes de $x^k$.
+
+\emph{Cas d'ordre $p>1$.} Partint de $\abs{E^{k+1}}\approx\lambda\abs{E^k}^p$
+i substituint recurrentment,
+\[
+  \abs{E^k}
+  \approx\lambda\abs{E^{k-1}}^p
+  \approx\lambda\bigl(\lambda\abs{E^{k-2}}^p\bigr)^p
+  =\lambda^{1+p}\abs{E^{k-2}}^{p^2}
+  \approx\cdots
+  \approx\lambda^{\,1+p+\cdots+p^{k-1}}\abs{E^0}^{p^k}.
+\]
+Sumant la progressió geomètrica de l'exponent,
+$1+p+\cdots+p^{k-1}=\frac{p^k-1}{p-1}$, resulta
+\[
+  \abs{E^k}\approx\lambda^{\frac{p^k-1}{p-1}}\abs{E^0}^{p^k}
+  =A\,B^{\,p^k},
+  \qquad
+  A=\lambda^{-1/(p-1)},\quad B=\lambda^{1/(p-1)}\abs{E^0},
+\]
+i per tant
+\[
+  \log_{10}\abs{E^k}\approx\log_{10}A+p^k\log_{10}B .
+\]
+Ara el terme dominant creix (en valor absolut) com $p^k$: la corba és
+\emph{còncava} i cau de manera superexponencial, tant més de pressa com més
+gran sigui $p$.
+\end{observacio}
+
+\begin{exemple}[Comparació d'ordres]
+\label{ex:ordres}
+Prenguem un error inicial $\abs{E^0}=0{,}1=10^{-1}$.
+\begin{itemize}
+  \item \emph{Lineal amb $\lambda=\tfrac12$.} Els errors successius són
+  $\abs{E^1}\approx0{,}5\cdot10^{-1}$,
+  $\abs{E^2}\approx0{,}25\cdot10^{-1}$,
+  $\abs{E^3}\approx0{,}125\cdot10^{-1}$: es guanya, aproximadament, un factor
+  $2$ per iteració.
+  \item \emph{Ordre $2$ amb $\lambda=1$.} Ara
+  $\abs{E^{k+1}}\approx\abs{E^k}^2$, de manera que
+  $\abs{E^1}\approx10^{-2}$, $\abs{E^2}\approx10^{-4}$,
+  $\abs{E^3}\approx10^{-8}$: el nombre de xifres correctes es \emph{duplica}
+  a cada pas.
+\end{itemize}
+La diferència és dramàtica i explica per què, quan es pot, es prefereix un
+mètode d'ordre alt.
+\end{exemple}
+
+Un cop escollit el mètode cal decidir quan aturar-lo, atès que mai
+disposarem de $\alpha$ per comparar. Els criteris pràctics es basen en
+quantitats calculables.
+
+\begin{observacio}[Criteris d'aturada]
+\label{obs:aturada}
+Sigui $\varepsilon_x,\varepsilon_f>0$ toleràncies prefixades.
+\begin{itemize}
+  \item \emph{Criteri sobre l'increment de $x$.} Com que no coneixem $\alpha$,
+  l'aproximem per la darrera iterada, $\alpha\approx x^{k+1}$, i estimem
+  l'error relatiu com
+  \[
+    \abs{r^k}=\frac{\abs{x^k-\alpha}}{\abs{\alpha}}
+    \approx\frac{\abs{x^k-x^{k+1}}}{\abs{x^{k+1}}}<\varepsilon_x .
+  \]
+  \item \emph{Criteri combinat.} Sovint s'exigeixen alhora la petitesa de
+  l'increment i la del residu, aquest darrer normalitzat per un valor de
+  referència com $\abs{f(x^0)}$:
+  \[
+    \begin{cases}
+      \abs{x^k-x^{k+1}}<\abs{x^{k+1}}\,\varepsilon_x,\\[4pt]
+      \abs{f(x^k)}<\varepsilon_f\,\abs{f(x^0)} .
+    \end{cases}
+  \]
+  El primer controla que les iterades s'estabilitzin; el segon, que
+  efectivament ens acostem a un zero i no a un altre punt on l'increment
+  simplement es fa petit.
+\end{itemize}
+\end{observacio}
+
+\section{Mètode de la bisecció}
+\label{sec:biseccio}
+
+El mètode més elemental explota únicament la continuïtat de $f$ i el teorema
+de Bolzano: si $f$ és contínua en $[a,b]$ i pren signes oposats als extrems,
+aleshores s'anul·la en algun punt interior.
+
+\begin{algorisme}[Bisecció]
+\label{alg:biseccio}
+Partim d'un interval $[a^0,b^0]$ que tanqui un canvi de signe,
+\[
+  f(a^0)\,f(b^0)<0 .
+\]
+Per a $k=0,1,2,\dots$ calculem el punt mig $m^k=\tfrac12(a^k+b^k)$, prenem
+$m^k$ com a aproximació de l'arrel i seleccionem la meitat de l'interval que
+conserva el canvi de signe:
+\[
+  [a^{k+1},b^{k+1}]=
+  \begin{cases}
+    [a^k,m^k] & \text{si } f(a^k)\,f(m^k)<0,\\[2pt]
+    [m^k,b^k] & \text{altrament.}
+  \end{cases}
+\]
+Per construcció, $f(a^{k+1})\,f(b^{k+1})<0$ a cada pas, de manera que
+l'interval sempre conté un zero de $f$.
+\end{algorisme}
+
+\begin{teorema}[Convergència de la bisecció]
+\label{teo:biseccio}
+Sigui $E^k:=\abs{b^k-a^k}$ la longitud de l'interval en el pas $k$. Aleshores
+\[
+  E^{k+1}=\tfrac12\,E^k,
+  \qquad\text{i per tant}\qquad
+  E^k=\frac{E^0}{2^{k}}\xrightarrow[k\to\infty]{}0 .
+\]
+En conseqüència $a^k$ i $b^k$ convergeixen a un mateix punt $\alpha$, que és un
+zero de $f$, i l'error de l'aproximació $m^k$ satisfà
+$\abs{m^k-\alpha}\le\tfrac12 E^k$.
+\end{teorema}
+
+\begin{proof}
+A cada iteració ens quedem exactament amb la meitat de l'interval, d'on
+$E^{k+1}=\tfrac12 E^k$; aplicant-ho repetidament, $E^k=2^{-k}E^0$, que tendeix
+a $0$. Com que $a^k$ és creixent i $b^k$ decreixent i totes dues successions
+són fitades, convergeixen; i com que $b^k-a^k\to0$, tenen el mateix límit
+$\alpha$. Finalment, per la continuïtat de $f$ i el fet que
+$f(a^k)\,f(b^k)<0$ per a tot $k$, passant al límit s'obté
+$f(\alpha)^2\le0$, és a dir $f(\alpha)=0$. El punt mig dista de $\alpha$, com a
+molt, mitja longitud de l'interval.
+\end{proof}
+
+\begin{observacio}
+La bisecció és \emph{robusta}: només demana un canvi de signe inicial i sempre
+convergeix. En canvi és \emph{lenta}: la relació $E^{k+1}=\tfrac12 E^k$ és
+exactament el patró de la convergència lineal de la
+Definició~\ref{def:ordre} amb FAC $\lambda=\tfrac12$. Guanyar una xifra
+decimal ($E^k$ dividit per $10$) requereix una mica més de tres iteracions
+($2^{-4}<10^{-1}$), i cada iteració consumeix una avaluació de $f$.
+\end{observacio}
+
+\section{Iteració funcional}
+\label{sec:iteracio}
+
+Molts mètodes, inclòs el de Newton, tenen la forma
+\[
+  x^{k+1}=\phi(x^k)
+\]
+per a una certa \emph{funció d'iteració} $\phi$. Estudiar $\phi$ en abstracte
+ens permet entendre d'un sol cop quan convergeixen aquests esquemes i a quina
+velocitat.
+
+\begin{definicio}[Consistència]
+\label{def:consistencia}
+L'esquema $x^{k+1}=\phi(x^k)$ és \emph{consistent} amb el problema
+$f(x)=0$ si
+\[
+  f(\alpha)=0 \iff \phi(\alpha)=\alpha .
+\]
+\end{definicio}
+
+La consistència és un requisit mínim i té una lectura molt natural: els
+\emph{punts fixos} de $\phi$ han de ser precisament les arrels de $f$. Per una
+banda, si $x^k$ ja és una arrel, aleshores $x^{k+1}=\phi(x^k)=x^k$ i el mètode
+s'hi queda; per l'altra, el mètode no es pot estancar en cap punt que no sigui
+solució, perquè només els zeros de $f$ són punts fixos.
+
+Suposem d'ara endavant que $\phi$ és prou regular i que l'esquema és
+consistent, $\phi(\alpha)=\alpha$. La clau de tota l'anàlisi és relacionar dos
+errors consecutius mitjançant el desenvolupament de Taylor de $\phi$ al
+voltant de $\alpha$.
+
+\begin{lema}[Relació entre errors consecutius]
+\label{lema:taylor}
+Si $\phi\in C^{p}$ en un entorn de $\alpha$ i $\phi(\alpha)=\alpha$, aleshores
+per a cada $k$ existeix $\xi^k$ entre $x^k$ i $\alpha$ tal que
+\[
+  E^{k+1}
+  =\phi'(\alpha)\,E^k
+   +\frac{\phi''(\alpha)}{2!}\,(E^k)^2
+   +\cdots
+   +\frac{\phi^{(p-1)}(\alpha)}{(p-1)!}\,(E^k)^{p-1}
+   +\frac{\phi^{(p)}(\xi^k)}{p!}\,(E^k)^{p}.
+\]
+\end{lema}
+
+\begin{proof}
+Com que $x^{k+1}=\phi(x^k)$ i $\alpha=\phi(\alpha)$, tenim
+$E^{k+1}=x^{k+1}-\alpha=\phi(x^k)-\phi(\alpha)$. Desenvolupem $\phi(x^k)$ per
+Taylor al voltant de $\alpha$ amb terme de residu de Lagrange d'ordre $p$,
+tenint present que $x^k-\alpha=E^k$:
+\[
+  \phi(x^k)=\phi(\alpha)
+    +\sum_{j=1}^{p-1}\frac{\phi^{(j)}(\alpha)}{j!}\,(E^k)^{j}
+    +\frac{\phi^{(p)}(\xi^k)}{p!}\,(E^k)^{p},
+\]
+amb $\xi^k$ entre $x^k$ i $\alpha$. En restar $\phi(\alpha)$ s'obté
+l'expressió de l'enunciat.
+\end{proof}
+
+El comportament del mètode queda determinat pel primer terme no nul d'aquest
+desenvolupament, és a dir, per la primera derivada de $\phi$ que no s'anul·la
+a $\alpha$.
+
+\subsection{Cas \texorpdfstring{$\phi'(\alpha)\neq0$}{phi'(alpha) diferent de 0}: convergència lineal}
+\label{ssec:lineal}
+
+\begin{teorema}[Convergència local lineal]
+\label{teo:lineal}
+Sigui $\phi\in C^1$ en un entorn de $\alpha$ amb $\phi(\alpha)=\alpha$.
+\begin{enumerate}[label=(\roman*)]
+  \item Si $0<\abs{\phi'(\alpha)}<1$, aleshores existeix $\varepsilon>0$ tal que,
+  per a qualsevol $x^0$ amb $\abs{x^0-\alpha}<\varepsilon$, el mètode
+  convergeix cap a $\alpha$, i ho fa linealment amb factor asimptòtic
+  \[
+    \lim_{k\to\infty}\frac{\abs{E^{k+1}}}{\abs{E^k}}=\abs{\phi'(\alpha)} .
+  \]
+  \item Si $\abs{\phi'(\alpha)}>1$, cap iterada iniciada prou a prop de
+  $\alpha$ (i diferent de $\alpha$) no pot convergir-hi.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+\emph{(i)} Amb $p=1$ el Lema~\ref{lema:taylor} dona
+$E^{k+1}=\phi'(\xi^k)\,E^k$, és a dir
+$\abs{E^{k+1}}=\abs{\phi'(\xi^k)}\,\abs{E^k}$. Com que
+$\abs{\phi'(\alpha)}<1$ i $\phi'$ és contínua, podem triar un
+$\mu\in(\abs{\phi'(\alpha)},1)$ i un $\varepsilon>0$ tals que
+$\abs{\phi'(x)}<\mu$ per a tot $x$ amb $\abs{x-\alpha}<\varepsilon$.
+
+Vegem per inducció que si $\abs{E^n}<\varepsilon$ aleshores totes les iterades
+posteriors resten dins l'entorn i els errors decreixen. En efecte, si
+$\abs{E^k}<\varepsilon$, com que $\xi^k$ és entre $x^k$ i $\alpha$ també
+compleix $\abs{\xi^k-\alpha}<\varepsilon$, d'on $\abs{\phi'(\xi^k)}<\mu$ i
+\[
+  \abs{E^{k+1}}=\abs{\phi'(\xi^k)}\,\abs{E^k}<\mu\abs{E^k}<\abs{E^k}<\varepsilon .
+\]
+Per tant $\abs{E^{k+1}}<\varepsilon$ i la hipòtesi es propaga. Iterant la
+desigualtat $\abs{E^{k+1}}<\mu\abs{E^k}$ des de $n$,
+\[
+  \abs{E^{k}}<\mu^{\,k-n}\abs{E^n}\xrightarrow[k\to\infty]{}0,
+\]
+ja que $0<\mu<1$. Així el mètode convergeix. Finalment, com que $x^k\to\alpha$
+i $\xi^k$ queda atrapat entre $x^k$ i $\alpha$, també $\xi^k\to\alpha$, i per
+continuïtat
+\[
+  \lim_{k\to\infty}\frac{\abs{E^{k+1}}}{\abs{E^k}}
+  =\lim_{k\to\infty}\abs{\phi'(\xi^k)}=\abs{\phi'(\alpha)},
+\]
+que és el FAC anunciat i pertany a $(0,1)$.
+
+\emph{(ii)} Si $\abs{\phi'(\alpha)}>1$, per continuïtat existeix un entorn on
+$\abs{\phi'(x)}>1$. Per a $x^k$ en aquest entorn (i $x^k\neq\alpha$) tindríem
+$\abs{E^{k+1}}=\abs{\phi'(\xi^k)}\,\abs{E^k}>\abs{E^k}$: l'error creix
+estrictament i la successió s'allunya de $\alpha$, de manera que no hi pot
+convergir.
+\end{proof}
+
+\subsection{Cas de derivades nul·les: ordre superior}
+\label{ssec:ordrep}
+
+\begin{teorema}[Convergència local d'ordre $p$]
+\label{teo:ordrep}
+Sigui $\phi\in C^{p}$ en un entorn de $\alpha$, amb $\phi(\alpha)=\alpha$ i
+\[
+  \phi'(\alpha)=\phi''(\alpha)=\cdots=\phi^{(p-1)}(\alpha)=0,
+  \qquad \phi^{(p)}(\alpha)\neq0
+\]
+per a un cert $p\ge2$. Aleshores, per a $x^0$ prou a prop de $\alpha$, el
+mètode convergeix amb ordre $p$ i
+\[
+  \lim_{k\to\infty}\frac{\abs{E^{k+1}}}{\abs{E^k}^{\,p}}
+  =\frac{\abs{\phi^{(p)}(\alpha)}}{p!} .
+\]
+\end{teorema}
+
+\begin{proof}
+Sota les hipòtesis, tots els termes del Lema~\ref{lema:taylor} fins a l'ordre
+$p-1$ s'anul·len, de manera que
+\[
+  E^{k+1}=\frac{\phi^{(p)}(\xi^k)}{p!}\,(E^k)^{p},
+  \qquad\text{és a dir}\qquad
+  \abs{E^{k+1}}=\frac{\abs{\phi^{(p)}(\xi^k)}}{p!}\,\abs{E^k}^{p}.
+\]
+Fixem $\mu>\dfrac{\abs{\phi^{(p)}(\alpha)}}{p!}>0$. Per continuïtat de
+$\phi^{(p)}$ existeix $\varepsilon>0$ tal que
+$\dfrac{\abs{\phi^{(p)}(x)}}{p!}<\mu$ sempre que $\abs{x-\alpha}<\varepsilon$;
+reduint $\varepsilon$ si cal, podem suposar a més que
+$\tau:=\mu\,\varepsilon^{\,p-1}<1$.
+
+Suposem $\abs{E^n}<\varepsilon$. Aleshores $\abs{\xi^n-\alpha}<\varepsilon$ i
+\[
+  \abs{E^{n+1}}
+  =\frac{\abs{\phi^{(p)}(\xi^n)}}{p!}\,\abs{E^n}^{p}
+  <\mu\,\abs{E^n}^{\,p-1}\,\abs{E^n}
+  \le\mu\,\varepsilon^{\,p-1}\,\abs{E^n}
+  =\tau\,\abs{E^n}<\abs{E^n}<\varepsilon .
+\]
+La hipòtesi $\abs{\cdot}<\varepsilon$ es propaga, i com que a més
+$\abs{E^{n+1}}<\tau\abs{E^n}$, iterant obtenim
+\[
+  \abs{E^{n+k}}<\tau^{\,k}\abs{E^n}\xrightarrow[k\to\infty]{}0,
+\]
+perquè $0<\tau<1$. El mètode convergeix. Com abans, $x^k\to\alpha$ arrossega
+$\xi^k\to\alpha$, i per continuïtat
+\[
+  \lim_{k\to\infty}\frac{\abs{E^{k+1}}}{\abs{E^k}^{\,p}}
+  =\lim_{k\to\infty}\frac{\abs{\phi^{(p)}(\xi^k)}}{p!}
+  =\frac{\abs{\phi^{(p)}(\alpha)}}{p!},
+\]
+que és una constant positiva; segons la Definició~\ref{def:ordre} la
+convergència és d'ordre $p$.
+\end{proof}
+
+\begin{observacio}
+El tipus de convergència no depèn només del mètode (de $\phi$), sinó també de
+l'arrel concreta a través de les derivades de $f$ en aquell punt. Recordem la
+classificació segons la multiplicitat:
+\[
+  f(\alpha)=0,\;f'(\alpha)\neq0 \;\Rightarrow\; \text{arrel \emph{simple}};
+  \qquad
+  f(\alpha)=f'(\alpha)=0,\;f''(\alpha)\neq0 \;\Rightarrow\; \text{arrel \emph{doble}},
+\]
+i anàlogament per a multiplicitats superiors. Veurem tot seguit que aquesta
+distinció canvia radicalment el comportament del mètode de Newton.
+\end{observacio}
+
+\section{Mètode de Newton--Raphson}
+\label{sec:newton}
+
+\subsection{Deducció i fórmula}
+
+La idea és substituir $f$ per la seva millor aproximació lineal a la iterada
+actual i prendre com a nova iterada el zero d'aquesta recta. La recta tangent
+a la gràfica de $f$ en $x^k$ és
+\[
+  y=f(x^k)+f'(x^k)\,(x-x^k),
+\]
+i el seu zero $x^{k+1}$ compleix
+$f(x^k)+f'(x^k)\,(x^{k+1}-x^k)=0$. Aïllant, sempre que $f'(x^k)\neq0$,
+
+\begin{definicio}[Iteració de Newton]
+\label{def:newton}
+\[
+  \boxed{\;x^{k+1}=x^k-\frac{f(x^k)}{f'(x^k)}\;}
+\]
+\end{definicio}
+
+Es tracta, doncs, d'una iteració funcional $x^{k+1}=\phi(x^k)$ amb
+\[
+  \phi(x)=x-\frac{f(x)}{f'(x)} .
+\]
+Per estudiar-ne la convergència aplicarem els teoremes de la
+Secció~\ref{sec:iteracio}; necessitarem les dues primeres derivades de $\phi$.
+Derivant el quocient,
+\[
+  \phi'(x)=1-\frac{f'(x)^2-f(x)f''(x)}{f'(x)^2}
+          =\frac{f(x)\,f''(x)}{f'(x)^2},
+\]
+i tornant a derivar,
+\[
+  \phi''(x)
+  =\frac{\bigl(f'f''+f\,f'''\bigr)}{f'^2}
+   -\frac{2\,f\,(f'')^2}{f'^3}.
+\]
+
+\subsection{Arrel simple: convergència quadràtica}
+
+\begin{teorema}[Newton per a arrel simple]
+\label{teo:newton-simple}
+Si $f\in C^{2}$ en un entorn de $\alpha$, amb $f(\alpha)=0$ i
+$f'(\alpha)\neq0$, aleshores el mètode de Newton és consistent i convergeix
+\emph{quadràticament} (ordre $2$) cap a $\alpha$ per a $x^0$ prou a prop, amb
+\[
+  \lim_{k\to\infty}\frac{\abs{E^{k+1}}}{\abs{E^k}^{2}}
+  =\frac{\abs{f''(\alpha)}}{2\,\abs{f'(\alpha)}} .
+\]
+\end{teorema}
+
+\begin{proof}
+\emph{Consistència.} Si $f(\alpha)=0$, aleshores
+$\phi(\alpha)=\alpha-\frac{f(\alpha)}{f'(\alpha)}=\alpha-0=\alpha$.
+Recíprocament, si $\phi(\alpha)=\alpha$ tenim
+$\alpha=\alpha-\frac{f(\alpha)}{f'(\alpha)}$, d'on $\frac{f(\alpha)}{f'(\alpha)}=0$
+i, com que $f'(\alpha)\neq0$, necessàriament $f(\alpha)=0$. L'esquema és, per
+tant, consistent.
+
+\emph{Ordre.} Avaluem $\phi'$ a l'arrel. Com que $f(\alpha)=0$,
+\[
+  \phi'(\alpha)=\frac{f(\alpha)\,f''(\alpha)}{f'(\alpha)^2}
+              =\frac{0}{f'(\alpha)^2}=0 .
+\]
+La primera derivada de $\phi$ s'anul·la, de manera que l'ordre és almenys $2$.
+Calculem $\phi''(\alpha)$: en l'expressió de $\phi''$ tots els termes que
+contenen el factor $f(\alpha)=0$ desapareixen, i queda
+\[
+  \phi''(\alpha)=\frac{f'(\alpha)\,f''(\alpha)}{f'(\alpha)^2}
+               =\frac{f''(\alpha)}{f'(\alpha)},
+\]
+que en general és diferent de zero. Estem doncs en les hipòtesis del
+Teorema~\ref{teo:ordrep} amb $p=2$: la convergència és quadràtica i
+\[
+  \lim_{k\to\infty}\frac{\abs{E^{k+1}}}{\abs{E^k}^{2}}
+  =\frac{\abs{\phi''(\alpha)}}{2!}
+  =\frac{\abs{f''(\alpha)}}{2\,\abs{f'(\alpha)}} .
+\]
+\end{proof}
+
+\begin{observacio}[Virtuts i límits]
+La convergència quadràtica fa de Newton un mètode molt ràpid: a prop de l'arrel
+duplica el nombre de xifres correctes a cada pas (com al segon apartat de
+l'Exemple~\ref{ex:ordres}). El preu és doble. Primer, cal disposar de la
+derivada $f'$ i avaluar-la a cada iteració, cosa no sempre possible o barata.
+Segon, la convergència és només \emph{local}: si $x^0$ està lluny de $\alpha$
+el mètode pot oscil·lar o divergir, i el resultat del
+Teorema~\ref{teo:newton-simple} no diu res en aquest règim.
+\end{observacio}
+
+\begin{exemple}[Newton en la pràctica]
+Per resoldre $f(x)=\sin x-x+1=0$ tenim $f'(x)=\cos x-1$ i la iteració
+$x^{k+1}=x^k-\dfrac{\sin x^k-x^k+1}{\cos x^k-1}$. Partint de $x^0=2$ i
+repetint fins que l'increment relatiu sigui menor que la tolerància, les
+iterades es dupliquen ràpidament en xifres correctes cap a l'arrel.
+\end{exemple}
+
+\subsection{Arrel múltiple: degradació a convergència lineal}
+
+Quan l'arrel té multiplicitat $p\ge2$, la hipòtesi $f'(\alpha)\neq0$ falla i
+el comportament canvia.
+
+\begin{teorema}[Newton per a arrel múltiple]
+\label{teo:newton-multiple}
+Sigui $\alpha$ una arrel de multiplicitat $p\ge2$ de $f$, és a dir
+\[
+  f(\alpha)=f'(\alpha)=\cdots=f^{(p-1)}(\alpha)=0,
+  \qquad f^{(p)}(\alpha)\neq0 .
+\]
+Aleshores el mètode de Newton convergeix només \emph{linealment} cap a
+$\alpha$, amb factor asimptòtic
+\[
+  \boxed{\;\lambda=1-\frac{1}{p}\;}
+\]
+\end{teorema}
+
+\begin{proof}
+Que $\alpha$ tingui multiplicitat $p$ equival a poder escriure
+$f(x)=(x-\alpha)^p\,g(x)$ amb $g$ regular i $g(\alpha)\neq0$. Derivant,
+\[
+  f'(x)=p\,(x-\alpha)^{p-1}g(x)+(x-\alpha)^p g'(x)
+       =(x-\alpha)^{p-1}\bigl[p\,g(x)+(x-\alpha)g'(x)\bigr].
+\]
+Substituint a la funció d'iteració de Newton i simplificant el factor comú
+$(x-\alpha)^{p-1}$,
+\[
+  \phi(x)=x-\frac{f(x)}{f'(x)}
+         =x-\frac{(x-\alpha)^p g(x)}{(x-\alpha)^{p-1}\bigl[p\,g+(x-\alpha)g'\bigr]}
+         =x-\frac{(x-\alpha)\,g(x)}{p\,g(x)+(x-\alpha)\,g'(x)} .
+\]
+
+\emph{Consistència.} A $x=\alpha$ el numerador del quocient s'anul·la i el
+denominador val $p\,g(\alpha)\neq0$, de manera que $\phi(\alpha)=\alpha$;
+recíprocament, $\phi(\alpha)=\alpha$ obliga $f(\alpha)=0$ igual que en el cas
+simple.
+
+\emph{Ordre.} Escrivim
+$\phi(x)=x-\dfrac{N(x)}{D(x)}$ amb $N(x)=(x-\alpha)g(x)$ i
+$D(x)=p\,g(x)+(x-\alpha)g'(x)$. Aleshores
+\[
+  \phi'(x)=1-\frac{N'(x)D(x)-N(x)D'(x)}{D(x)^2},
+\]
+amb $N'(x)=g(x)+(x-\alpha)g'(x)$. Avaluem a $x=\alpha$: com que
+$N(\alpha)=0$, el terme $N(\alpha)D'(\alpha)$ desapareix, i queda
+\[
+  \phi'(\alpha)=1-\frac{N'(\alpha)\,D(\alpha)}{D(\alpha)^2}
+              =1-\frac{N'(\alpha)}{D(\alpha)}
+              =1-\frac{g(\alpha)}{p\,g(\alpha)}
+              =1-\frac{1}{p} .
+\]
+Com que $p\ge2$, aquest valor és estrictament comprès entre $0$ i $1$ i, en
+particular, $\phi'(\alpha)\neq0$. Pel Teorema~\ref{teo:lineal} la convergència
+és lineal amb factor asimptòtic
+$\abs{\phi'(\alpha)}=1-\tfrac{1}{p}$.
+\end{proof}
+
+\begin{observacio}
+Per a arrels múltiples Newton perd la seva característica principal, la
+velocitat quadràtica, i esdevé un mètode lineal. A més, com més gran és la
+multiplicitat $p$, més s'acosta el factor $1-\tfrac1p$ a $1$ i més lenta és la
+convergència: una arrel doble dona $\lambda=\tfrac12$ (com la bisecció), una
+de triple $\lambda=\tfrac23$, i així successivament.
+\end{observacio}
+
+\section{Mètode de la secant}
+\label{sec:secant}
+
+El principal inconvenient pràctic de Newton és la necessitat de la derivada
+$f'$. Quan aquesta no és accessible (per exemple, en un problema invers on
+$f$ prové d'una simulació) o és costosa d'avaluar, podem aproximar-la per un
+quocient de diferències amb els dos darrers valors coneguts de $f$:
+\[
+  f'(x^k)\approx\frac{f(x^k)-f(x^{k-1})}{x^k-x^{k-1}} .
+\]
+Substituint aquesta aproximació a la fórmula de Newton s'obté el mètode de la
+secant.
+
+\begin{definicio}[Iteració de la secant]
+\label{def:secant}
+A partir de dos punts inicials $x^0,x^1$, per a $k\ge1$,
+\[
+  \boxed{\;x^{k+1}=x^k-f(x^k)\,\frac{x^k-x^{k-1}}{f(x^k)-f(x^{k-1})}\;}
+\]
+\end{definicio}
+
+Geomètricament, $x^{k+1}$ és el zero de la recta \emph{secant} que passa pels
+punts $(x^{k-1},f(x^{k-1}))$ i $(x^k,f(x^k))$: substituïm la tangent de Newton,
+que exigeix la derivada, per una secant que només usa valors de $f$.
+
+\begin{observacio}[Cost i ordre]
+\label{obs:secant}
+La diferència de cost per iteració respecte de Newton és notable. Newton
+requereix dues avaluacions per pas, la de $f$ i la de $f'$; la secant només en
+requereix \emph{una de nova}, la de $f(x^k)$, ja que $f(x^{k-1})$ ja s'ha
+calculat en el pas anterior i es pot reaprofitar. A canvi d'aquest estalvi, la
+convergència és lleugerament més lenta que la quadràtica: es pot demostrar que
+la secant té ordre \emph{superlineal}
+\[
+  \gamma=\frac{1+\sqrt5}{2}\approx1{,}618,
+\]
+el nombre auri. És, doncs, un compromís entre la robustesa en cost (una sola
+avaluació, sense derivada) i la rapidesa (ordre entre $1$ i $2$, més a prop de
+Newton que de la bisecció).
+\end{observacio}
+
+\section{Resum}
+\label{sec:resum}
+
+La taula següent recull els mètodes tractats, la seva iteració i el seu
+comportament asimptòtic.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}p{2.6cm} p{6.3cm} p{5.4cm}@{}}
+\hline
+\textbf{Mètode} & \textbf{Iteració} & \textbf{Ordre i observacions}\\
+\hline
+Bisecció &
+Retenir la meitat amb canvi de signe; $x\approx$ punt mig &
+Lineal, $\lambda=\tfrac12$; robust però lent; $E^k=E^0/2^k$.\\
+Newton &
+$x^{k+1}=x^k-\dfrac{f(x^k)}{f'(x^k)}$ &
+Quadràtic si $f'(\alpha)\neq0$; lineal amb $\lambda=1-\tfrac1p$ per arrel de multiplicitat $p$; cal $x^0$ a prop i cal $f'$.\\
+Secant &
+$x^{k+1}=x^k-f(x^k)\dfrac{x^k-x^{k-1}}{f(x^k)-f(x^{k-1})}$ &
+Superlineal, $\gamma=\tfrac{1+\sqrt5}{2}\approx1{,}618$; una avaluació de $f$ per pas; no cal $f'$; dos punts inicials.\\
+Iteració funcional &
+$x^{k+1}=\phi(x^k)$ &
+Lineal amb FAC $\abs{\phi'(\alpha)}$ si $0<\abs{\phi'(\alpha)}<1$; ordre $p$ si $\phi'(\alpha)=\cdots=\phi^{(p-1)}(\alpha)=0$; diverge si $\abs{\phi'(\alpha)}>1$.\\
+\hline
+\end{tabular}
+\end{center}

@@ -1,0 +1,707 @@
+\chapter{Derivació i integració numèriques}
+
+En molts problemes pràctics coneixem una funció $f$ només a través dels seus
+valors en un conjunt finit de punts, o bé disposem d'una expressió analítica que
+no es deixa derivar ni integrar de forma tancada. Aquest capítol desenvolupa les
+eines bàsiques per aproximar derivades i integrals a partir d'avaluacions de la
+funció. La primera secció construeix fórmules de diferències finites a partir del
+desenvolupament de Taylor; la segona estudia les fórmules de quadratura, des de
+la seva deducció per interpolació fins a les famílies de Newton--Cotes i de Gauss
+i les seves versions compostes.
+
+\section{Derivació numèrica}
+
+\subsection{Plantejament}
+
+Suposem que coneixem els valors de $f$ en punts \emph{equiespaiats}
+$x_i = x_0 + i h$, separats per una distància constant $h>0$. Escriurem
+$f_i := f(x_i)$ i, en general, $f_{i\pm 1} = f(x_i \pm h)$. L'objectiu és
+aproximar $f'(x_i)$, $f''(x_i)$, etc., combinant aquests valors.
+
+L'eina de partida és el desenvolupament de Taylor de $f$ al voltant de $x_i$,
+suposant $f$ prou regular:
+\[
+f(x) = f_i + f_i'\,(x-x_i) + \tfrac{1}{2}f_i''\,(x-x_i)^2
+       + \tfrac{1}{6}f_i'''\,(x-x_i)^3 + \cdots
+\]
+Avaluant en els veïns immediats $x_{i+1}=x_i+h$ i $x_{i-1}=x_i-h$ obtenim les dues
+identitats que fem servir sistemàticament al llarg de la secció.
+
+\begin{proposicio}[Identitats mestres de Taylor]\label{prop:taylor}
+Si $f\in\mathcal{C}^{5}$ en un entorn de $x_i$, aleshores
+\begin{align}
+f_{i+1} &= f_i + h f_i' + \tfrac{h^2}{2}f_i'' + \tfrac{h^3}{6}f_i'''
+          + \tfrac{h^4}{24}f_i^{(4)} + \Oh(h^5), \label{eq:taylor-plus}\\[0.3em]
+f_{i-1} &= f_i - h f_i' + \tfrac{h^2}{2}f_i'' - \tfrac{h^3}{6}f_i'''
+          + \tfrac{h^4}{24}f_i^{(4)} + \Oh(h^5). \label{eq:taylor-minus}
+\end{align}
+\end{proposicio}
+
+\begin{proof}
+N'hi ha prou amb substituir $x-x_i = +h$ i $x-x_i = -h$ al desenvolupament de
+Taylor amb residu, agrupant en el terme $\Oh(h^5)$ tots els termes de grau cinc
+o superior. Els signes alternen a \eqref{eq:taylor-minus} perquè les potències
+senars de $-h$ són negatives.
+\end{proof}
+
+Totes les fórmules de diferències finites que segueixen s'obtenen aïllant la
+derivada desitjada d'una combinació lineal adequada de \eqref{eq:taylor-plus}
+i \eqref{eq:taylor-minus}. El terme dominant que resta és l'\emph{error de
+truncament}, i la seva potència de $h$ fixa l'\emph{ordre} del mètode.
+
+\subsection{Aproximacions de la primera derivada}
+
+\subsubsection{Diferència endavant}
+
+Aïllant $f_i'$ directament de \eqref{eq:taylor-plus}:
+\[
+f_i' = \frac{f_{i+1}-f_i}{h} - \frac{h}{2}f_i'' - \frac{h^2}{6}f_i''' - \cdots,
+\]
+és a dir
+\[
+\boxed{\,f_i' = \frac{f_{i+1}-f_i}{h} - \frac{h}{2}f_i'' + \Oh(h^2)\,.}
+\]
+L'aproximació $f_i' \approx \dfrac{f_{i+1}-f_i}{h}$ té un error de truncament amb
+terme principal $-\tfrac{h}{2}f_i''$, de manera que és de \textbf{primer ordre},
+$\Oh(h)$. Geomètricament, aproximem el pendent de la tangent en $x_i$ pel de la
+secant que uneix $(x_i,f_i)$ amb el punt següent.
+
+\subsubsection{Diferència enrere}
+
+Anàlogament, aïllant de \eqref{eq:taylor-minus}:
+\[
+\boxed{\,f_i' = \frac{f_i-f_{i-1}}{h} + \frac{h}{2}f_i'' + \Oh(h^2)\,.}
+\]
+De nou l'error és $\Oh(h)$, ara amb terme principal $+\tfrac{h}{2}f_i''$. La
+secant es recolza en el punt anterior en comptes del següent.
+
+\subsubsection{Diferència centrada}
+
+La cancel·lació dels termes parells millora l'ordre. Restant
+\eqref{eq:taylor-minus} de \eqref{eq:taylor-plus}, els termes en $f_i''$ i
+$f_i^{(4)}$ desapareixen:
+\[
+f_{i+1}-f_{i-1} = 2h f_i' + \tfrac{h^3}{3}f_i''' + \Oh(h^5).
+\]
+Dividint per $2h$ i aïllant,
+\[
+\boxed{\,f_i' = \frac{f_{i+1}-f_{i-1}}{2h} - \frac{h^2}{6}f_i''' + \Oh(h^4)\,.}
+\]
+Ara el terme principal de l'error és $-\tfrac{h^2}{6}f_i'''$: la fórmula centrada
+és de \textbf{segon ordre}, $\Oh(h^2)$.
+
+\begin{observacio}
+Les tres aproximacions tendeixen a $f_i'$ quan $h\to 0$, però la centrada ho fa
+més ràpidament: reduir $h$ a la meitat divideix l'error aproximadament per $4$,
+mentre que en les fórmules endavant i enrere el guany és només un factor $2$. El
+preu que paguem és necessitar els dos veïns $x_{i-1}$ i $x_{i+1}$, cosa que la fa
+inaplicable directament als extrems de la graella.
+\end{observacio}
+
+\subsection{Aproximació de la segona derivada}
+
+Ara sumem les dues identitats mestres. Els termes senars s'anul·len i queda
+\[
+f_{i+1}+f_{i-1} = 2f_i + h^2 f_i'' + \tfrac{h^4}{12}f_i^{(4)} + \Oh(h^6),
+\]
+d'on s'obté la fórmula centrada de la segona derivada.
+
+\begin{proposicio}[Diferència centrada de segon ordre]
+Si $f\in\mathcal{C}^{6}$ en un entorn de $x_i$,
+\[
+\boxed{\,f_i'' = \frac{f_{i+1}-2f_i+f_{i-1}}{h^2} - \frac{h^2}{12}f_i^{(4)}
+        + \Oh(h^4)\,.}
+\]
+En particular l'aproximació $f_i''\approx \dfrac{f_{i+1}-2f_i+f_{i-1}}{h^2}$ és de
+segon ordre, amb terme principal d'error $-\tfrac{h^2}{12}f_i^{(4)}$.
+\end{proposicio}
+
+\begin{proof}
+De la suma anterior,
+$f_{i+1}-2f_i+f_{i-1} = h^2 f_i'' + \tfrac{h^4}{12}f_i^{(4)}+\Oh(h^6)$. Dividint
+per $h^2$ i aïllant $f_i''$ apareix el terme $-\tfrac{h^2}{12}f_i^{(4)}$ i un
+residu $\Oh(h^4)$.
+\end{proof}
+
+\begin{observacio}[Generalitzacions]
+Fórmules per a derivades d'ordre superior, o aproximacions de la primera i segona
+derivada amb un ordre de precisió més alt, s'obtenen amb la mateixa tècnica però
+involucrant més punts de la graella ($x_{i\pm 2}$, $x_{i\pm 3}$, \dots): es
+plantegen tantes identitats de Taylor com calgui i es busca la combinació lineal
+que cancel·la el màxim nombre de termes. La mateixa idea permet deduir fórmules
+per a punts \emph{no} equiespaiats, tot i que aleshores els coeficients depenen de
+les distàncies concretes entre nodes.
+\end{observacio}
+
+\section{Integració numèrica}
+
+\subsection{Motivació i plantejament general}
+
+Volem aproximar
+\[
+I = \int_a^b f(x)\dd x.
+\]
+El càlcul analític falla en dos escenaris típics: quan $f$ no té expressió
+tancada (per exemple, prové de mesures experimentals i només se'n coneixen valors
+puntuals) i quan, tot i tenir-ne expressió, la primitiva és desconeguda o
+impracticable. Un exemple clàssic del segon cas és
+\[
+\int_0^{\pi/2}\frac{x}{\sin x}\dd x
+   = 2\Big(\tfrac{1}{1^2}-\tfrac{1}{3^2}+\tfrac{1}{5^2}-\cdots\Big),
+\]
+que no s'expressa amb funcions elementals.
+
+Segons les dades disponibles distingirem dos casos: que puguem avaluar $f(x)$ per
+a qualsevol $x$, o bé que només disposem d'un conjunt fix de valors
+$f(x_i)$, $i=0,\dots,n$.
+
+\begin{definicio}[Fórmula de quadratura]
+Una \emph{fórmula de quadratura} amb $n+1$ nodes és una expressió de la forma
+\[
+\boxed{\,\int_a^b f(x)\dd x = \sum_{i=0}^{n} w_i\, f(x_i) + E_n\,,}
+\]
+determinada per uns \emph{punts d'integració} $\{x_i\}_{i=0}^n$, uns \emph{pesos}
+$\{w_i\}_{i=0}^n$ i un terme d'\emph{error} $E_n$.
+\end{definicio}
+
+Hi ha dues estratègies segons quins paràmetres considerem lliures. En tots dos
+casos el criteri de disseny és el mateix: integrar exactament els polinomis del
+grau més alt possible.
+\begin{itemize}
+\item \textbf{Newton--Cotes:} els punts $\{x_i\}$ vénen \emph{fixats} (típicament
+      equiespaiats). Només cal determinar els pesos i l'error.
+\item \textbf{Gauss:} escollim \emph{també} els punts, cosa que només té sentit
+      quan podem avaluar $f$ allà on vulguem. Amb el doble de graus de llibertat
+      s'aconsegueix el doble d'exactitud.
+\end{itemize}
+
+\subsection{Construcció per interpolació}
+
+La manera sistemàtica de fixar els pesos i l'error parteix d'interpolar $f$ i
+integrar l'interpolant.
+
+\begin{proposicio}[Pesos i error via interpolació de Lagrange]\label{prop:interp}
+Sigui $p_n$ el polinomi interpolador de $f$ en els nodes $x_0,\dots,x_n$, escrit
+en base de Lagrange, i sigui $R_n = f - p_n$ el residu. Aleshores
+\[
+\int_a^b f(x)\dd x = \sum_{i=0}^n w_i f(x_i) + E_n,
+\qquad
+\boxed{\,w_i = \int_a^b L_i(x)\dd x,\qquad E_n = \int_a^b R_n(x)\dd x\,,}
+\]
+on $L_i$ són els polinomis base de Lagrange associats als nodes.
+\end{proposicio}
+
+\begin{proof}
+Escrivim $f(x) = p_n(x)+R_n(x) = \sum_{i=0}^n f(x_i) L_i(x) + R_n(x)$ i integrem
+sobre $[a,b]$. Per linealitat de la integral,
+\[
+\int_a^b f
+  = \sum_{i=0}^n f(x_i)\underbrace{\int_a^b L_i(x)\dd x}_{=:w_i}
+    + \underbrace{\int_a^b R_n(x)\dd x}_{=:E_n}. \qedhere
+\]
+\end{proof}
+
+\begin{definicio}[Grau d'exactitud]
+Diem que una quadratura té \emph{grau d'exactitud} (o \emph{ordre}) $q$ si
+integra exactament tots els polinomis de grau $\le q$ i no el de grau $q+1$; és a
+dir, $E_n=0$ per a tot $f\in\mathcal{P}^q$.
+\end{definicio}
+
+\begin{observacio}\label{obs:ordre}
+Dues conseqüències immediates de la construcció anterior:
+\begin{enumerate}[label=(\alph*)]
+\item Si els pesos provenen d'integrar l'interpolant en $n+1$ nodes, la
+      quadratura té grau d'exactitud \emph{almenys} $n$: quan $f\in\mathcal{P}^n$
+      la interpolació és exacta ($R_n\equiv 0$) i per tant $E_n=0$.
+\item Si l'error admet la forma $E_n = C\,f^{(q+1)}(\mu)$ per a algun $\mu$ i
+      alguna constant $C\neq 0$, aleshores el grau d'exactitud és exactament $q$,
+      perquè $f^{(q+1)}\equiv 0$ per a tot $f\in\mathcal{P}^q$ i, en canvi, no
+      s'anul·la per a un polinomi genèric de grau $q+1$.
+\end{enumerate}
+\end{observacio}
+
+\subsection{Fórmules de Newton--Cotes tancades}
+
+Prenem nodes equiespaiats $x_i = a + i h$ amb $h = \dfrac{b-a}{n}$, de manera que
+$x_0 = a$ i $x_n = b$. El canvi de variable $x = a + \alpha h$, amb
+$\alpha\in[0,n]$ i $\dd x = h\dd\alpha$, transforma els pesos en integrals
+adimensionals.
+
+\begin{proposicio}[Pesos de Newton--Cotes]
+Amb la parametrització anterior,
+\[
+w_i = \int_a^b L_i(x)\dd x
+    = h \int_0^n \prod_{\substack{j=0\\ j\ne i}}^{n} \frac{\alpha-j}{i-j}
+      \dd\alpha .
+\]
+En particular els pesos depenen de $h$ però no de la posició concreta de
+$[a,b]$.
+\end{proposicio}
+
+\begin{proof}
+Substituïm $x=a+\alpha h$ a $L_i(x)=\prod_{j\ne i}\dfrac{x-x_j}{x_i-x_j}$. Com que
+$x-x_j = (\alpha-j)h$ i $x_i-x_j = (i-j)h$, cada factor $h$ del numerador es
+cancel·la amb el del denominador i queda $\prod_{j\ne i}\dfrac{\alpha-j}{i-j}$. El
+factor $h$ restant prové de $\dd x = h\dd\alpha$.
+\end{proof}
+
+Partint de la Proposició~\ref{prop:interp} i de la forma del residu d'interpolació
+de Lagrange, l'error també admet una expressió integral en la variable $\alpha$:
+\begin{equation}\label{eq:nc-error-integral}
+E_n = \frac{h^{\,n+2}}{(n+1)!}\int_0^n f^{(n+1)}\!\big(\xi(\alpha)\big)
+      \prod_{j=0}^n(\alpha-j)\dd\alpha ,
+\end{equation}
+que és el punt de partida per als casos concrets i per al teorema general de la
+Secció~\ref{sec:nc-error}.
+
+\subsubsection{Regla del trapezi ($n=1$)}
+
+\begin{proposicio}[Regla del trapezi]\label{prop:trapezi}
+Amb dos nodes $x_0=a$, $x_1=b$ i $h=b-a$, i per a $f\in\mathcal{C}^2[a,b]$,
+existeix $\mu\in[a,b]$ tal que
+\[
+\boxed{\,\int_a^b f(x)\dd x = \frac{h}{2}\big(f(x_0)+f(x_1)\big)
+        - \frac{h^3}{12}f''(\mu)\,.}
+\]
+El grau d'exactitud és $1$.
+\end{proposicio}
+
+\begin{proof}
+Els pesos surten de la fórmula general amb $n=1$:
+\[
+w_0 = h\int_0^1 \frac{\alpha-1}{0-1}\dd\alpha = \frac{h}{2},
+\qquad
+w_1 = h\int_0^1 \frac{\alpha-0}{1-0}\dd\alpha = \frac{h}{2}.
+\]
+Per a l'error partim de $E_1 = \int_a^b \tfrac{f''(\xi(x))}{2}(x-a)(x-b)\dd x$. El
+factor $(x-a)(x-b)$ no canvia de signe a $(a,b)$ (és negatiu), de manera que
+podem aplicar el teorema del valor mig integral: existeix $\mu\in[a,b]$ amb
+\[
+E_1 = \frac{f''(\mu)}{2}\int_a^b (x-a)(x-b)\dd x
+    = \frac{f''(\mu)}{2}\Big(-\frac{(b-a)^3}{6}\Big)
+    = -\frac{h^3}{12}f''(\mu).
+\]
+Com que l'error és proporcional a $f''(\mu)$, per l'Observació~\ref{obs:ordre}(b)
+el grau d'exactitud és exactament $1$.
+\end{proof}
+
+\begin{observacio}[Tres lectures de la regla del trapezi]
+La mateixa fórmula es pot obtenir per tres camins que il·luminen la seva
+naturalesa:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Geomètric:} s'aproxima l'àrea sota $f$ per la del trapezi de bases
+      $f(x_0)$, $f(x_1)$ i alçada $h$, la qual cosa dóna directament
+      $\tfrac{h}{2}(f(x_0)+f(x_1))$.
+\item \emph{Imposant exactitud:} exigim que la fórmula sigui exacta per a $f=1$ i
+      $f=x$. Això dóna el sistema $w_0+w_1 = b-a$ i
+      $w_0 a + w_1 b = \tfrac{b^2-a^2}{2}$, la solució del qual és
+      $w_0=w_1=\tfrac{h}{2}$. En comprovar-ho amb $f=x^2$ es veu que la fórmula ja
+      no és exacta, cosa que confirma grau d'exactitud $1$.
+\item \emph{Integrant l'interpolant lineal:} coincideix amb la deducció de la
+      Proposició~\ref{prop:trapezi}.
+\end{enumerate}
+\end{observacio}
+
+\subsubsection{Regla de Simpson ($n=2$)}
+
+\begin{proposicio}[Regla de Simpson]\label{prop:simpson}
+Amb tres nodes equiespaiats i $h=\dfrac{b-a}{2}$, i per a $f\in\mathcal{C}^4[a,b]$,
+existeix $\mu\in[a,b]$ tal que
+\[
+\boxed{\,\int_a^b f(x)\dd x
+   = \frac{h}{3}\big(f(x_0)+4f(x_1)+f(x_2)\big) - \frac{h^5}{90}f^{(4)}(\mu)\,.}
+\]
+El grau d'exactitud és $\boldsymbol{3}$: la fórmula és exacta per a tot polinomi
+de grau $\le 3$.
+\end{proposicio}
+
+\begin{proof}
+Els pesos, amb $n=2$, són
+\[
+w_0 = h\int_0^2 \frac{(\alpha-1)(\alpha-2)}{(-1)(-2)}\dd\alpha = \frac{h}{3},
+\quad
+w_1 = h\int_0^2 \frac{\alpha(\alpha-2)}{(1)(-1)}\dd\alpha = \frac{4h}{3},
+\quad
+w_2 = \frac{h}{3},
+\]
+on $w_2=w_0$ per simetria. Per a l'error no n'hi ha prou amb el residu
+d'interpolació de grau $2$, perquè el polinomi nodal $\prod_j(\alpha-j)$ canvia de
+signe; l'anàlisi acurada (cas $n$ parell del teorema de la
+Secció~\ref{sec:nc-error}) condueix a un terme que involucra $f^{(4)}$:
+\[
+E_2 = \frac{h^5}{4!}\,f^{(4)}(\mu)\int_0^2 \alpha^2(\alpha-1)(\alpha-2)\dd\alpha
+    = -\frac{h^5}{90}f^{(4)}(\mu).
+\]
+(L'integrand $\alpha^2(\alpha-1)(\alpha-2)$ és la forma local de $\int x\,L_3$; difereix
+del $\prod_{j=0}^{3}(\alpha-j)$ del teorema de la Secció~\ref{sec:nc-error} en el múltiple
+$3\prod_{j=0}^{2}(\alpha-j)$, la integral del qual sobre $[0,2]$ és nul·la, de manera que
+totes dues formes valen $-4/15$.)
+Com que l'error és proporcional a $f^{(4)}(\mu)$, s'anul·la per a tot polinomi de
+grau $\le 3$ però no per a $f=x^4$: el grau d'exactitud és exactament $3$.
+\end{proof}
+
+\begin{observacio}
+Convé subratllar aquest fenomen, propi dels casos amb $n$ parell: tot i que la
+fórmula de Simpson es construeix interpolant amb una \emph{paràbola} (grau $2$),
+guanya un ordre \emph{gratuït} i integra exactament també els cúbics. Això sí,
+\textbf{no} és exacta per a polinomis de grau $4$: el seu grau d'exactitud és $3$,
+i l'error local és $\Oh(h^5)$ (que passarà a ser $\Oh(h^4)$ en la versió
+composta).
+\end{observacio}
+
+\subsubsection{Taula de fórmules tancades}
+
+Per a nodes equiespaiats amb $x_0=a$, $x_n=b$ i $h=\tfrac{b-a}{n}$, les primeres
+fórmules tancades són:
+\[
+\begin{aligned}
+n=1\ (\text{trapezi}): &\quad I=\tfrac{h}{2}\big[f_0+f_1\big]
+   - \tfrac{h^3}{12}f''(\mu),\\
+n=2\ (\text{Simpson}): &\quad I=\tfrac{h}{3}\big[f_0+4f_1+f_2\big]
+   - \tfrac{h^5}{90}f^{(4)}(\mu),\\
+n=3\ (\text{Simpson }3/8): &\quad I=\tfrac{3h}{8}\big[f_0+3f_1+3f_2+f_3\big]
+   - \tfrac{3h^5}{80}f^{(4)}(\mu),\\
+n=4: &\quad I=\tfrac{2h}{45}\big[7f_0+32f_1+12f_2+32f_3+7f_4\big]
+   - \tfrac{8h^7}{945}f^{(6)}(\mu),
+\end{aligned}
+\]
+on $f_i := f(x_i)$. S'hi observa el patró de l'Observació~\ref{obs:ordre}: per a
+$n$ senar l'error depèn de $f^{(n+1)}$, i per a $n$ parell de $f^{(n+2)}$, amb el
+guany d'un ordre.
+
+\subsubsection{Fórmules obertes}
+
+Si els extrems $a$ i $b$ no són avaluables (per exemple, per una singularitat de
+$f$ als extrems), es fan servir les fórmules \emph{obertes}, amb nodes interiors
+$x_0=a+h$, \dots, $x_n=b-h$ i extrems exclosos:
+\[
+\begin{aligned}
+n=0\ (\text{punt mig}): &\quad I=2h\,f_0 + \tfrac{h^3}{3}f''(\mu),\\
+n=1: &\quad I=\tfrac{3h}{2}\big[f_0+f_1\big] + \tfrac{3h^3}{4}f''(\mu),\\
+n=2: &\quad I=\tfrac{4h}{3}\big[2f_0-f_1+2f_2\big] + \tfrac{14h^5}{45}f^{(4)}(\mu),\\
+n=3: &\quad I=\tfrac{5h}{24}\big[11f_0+f_1+f_2+11f_3\big]
+   + \tfrac{95h^5}{144}f^{(4)}(\mu).
+\end{aligned}
+\]
+El cas $n=0$ és la coneguda \emph{regla del punt mig}, que aproxima la integral per
+l'àrea del rectangle centrat.
+
+\subsection{Error de les fórmules de Newton--Cotes equiespaiades}
+\label{sec:nc-error}
+
+Volem justificar l'aparició de $f^{(n+1)}$ o $f^{(n+2)}$ als errors anteriors. El
+resultat general es pot enunciar així.
+
+\begin{teorema}[Error de Newton--Cotes tancat]\label{th:nc-error}
+Sigui $L_{n+1}(x) = (x-x_0)\cdots(x-x_n)\in\mathcal{P}^{n+1}$ el polinomi nodal
+associat als nodes equiespaiats $x_i = a+ih$, $h=\tfrac{b-a}{n}$. Aleshores:
+\begin{itemize}
+\item Si $n$ és \emph{senar} i $f\in\mathcal{C}^{n+1}[a,b]$, existeix
+      $\xi\in[a,b]$ amb
+      \[
+      E_n = \Big[\int_a^b L_{n+1}(x)\dd x\Big]\frac{f^{(n+1)}(\xi)}{(n+1)!}.
+      \]
+\item Si $n$ és \emph{parell} i $f\in\mathcal{C}^{n+2}[a,b]$, existeix
+      $\xi\in[a,b]$ amb
+      \[
+      E_n = \Big[\int_a^b x\,L_{n+1}(x)\dd x\Big]\frac{f^{(n+2)}(\xi)}{(n+2)!}.
+      \]
+\end{itemize}
+En la variable $\alpha$ ($x=a+\alpha h$), això equival a
+\begin{align*}
+E_n &= \frac{h^{n+2}}{(n+1)!}f^{(n+1)}(\mu)\int_0^n\prod_{j=0}^n(\alpha-j)\dd\alpha
+   && (n\text{ senar}),\\
+E_n &= \frac{h^{n+3}}{(n+2)!}f^{(n+2)}(\mu)\int_0^n\prod_{j=0}^{n+1}(\alpha-j)\dd\alpha
+   && (n\text{ parell}),
+\end{align*}
+amb $\mu\in[a,b]$. (Referència clàssica: Ralston \& Rabinowitz, \emph{A First
+Course in Numerical Analysis}, McGraw-Hill, 2a ed., 1978.)
+\end{teorema}
+
+\subsubsection{On rau la dificultat}
+
+El punt de partida és sempre l'error d'interpolació integrat,
+\[
+E_n = \int_a^b R_n(x)\dd x
+    = \int_a^b \frac{f^{(n+1)}(\xi(x))}{(n+1)!}\,L_{n+1}(x)\dd x .
+\]
+Per a $n=1$ (trapezi) el polinomi nodal $L_2(x)=(x-a)(x-b)$ no canvia de signe a
+$(a,b)$, així que el teorema del valor mig integral s'aplica directament, tal com
+hem vist a la Proposició~\ref{prop:trapezi}. Per a $n>1$, en canvi, $L_{n+1}$
+\emph{canvia de signe} dins de l'interval i no podem treure $f^{(n+1)}$ de la
+integral sense més arguments. La demostració es recolza en els lemes següents.
+
+\begin{lema}[Antisimetria del polinomi nodal]\label{lema:antisim}
+Si $n$ és parell, $L_{n+1}$ és senar respecte del punt mig $x_m=\tfrac{a+b}{2}$;
+és a dir, $L_{n+1}(x_m - z) = -\,L_{n+1}(x_m + z)$.
+\end{lema}
+
+\begin{proof}
+Els nodes equiespaiats són simètrics respecte de $x_m$: per a cada $i$, el node
+$x_{n-i}$ compleix $x_i + x_{n-i} = 2x_m$. Reindexant el producte amb $j=n-i$,
+\[
+L_{n+1}(x_m + z) = \prod_{i=0}^n\big((x_m+z)-x_i\big)
+   = \prod_{i=0}^n\big(z-(x_i-x_m)\big).
+\]
+Substituint $z\to -z$ i utilitzant $x_{n-i}-x_m = -(x_i-x_m)$, cada factor canvia
+de signe. Com que hi ha $n+1$ factors i $n$ és parell, $n+1$ és senar i el
+producte global canvia de signe, d'on l'antisimetria.
+\end{proof}
+
+\begin{corollari}\label{cor:integral-nula}
+Si $n$ és parell, $\displaystyle\int_a^b L_{n+1}(x)\dd x = 0$ i, més en general,
+$\displaystyle\int_{x_m-\rho}^{x_m+\rho}L_{n+1}(x)\dd x = 0$ per a tot $\rho$.
+\end{corollari}
+
+\begin{proof}
+Amb el canvi $x = x_m + z$ l'integrand esdevé una funció senar de $z$ (Lema
+\ref{lema:antisim}), i la integral sobre un interval simètric d'una funció senar
+és nul·la.
+\end{proof}
+
+\begin{lema}[Primitiva del polinomi nodal]\label{lema:primitiva}
+Sigui $g(x) := \displaystyle\int_a^x L_{n+1}(s)\dd s$ amb $n$ parell. Aleshores:
+(a) $g(a)=g(b)=0$; (b) $g'=L_{n+1}$; (c) $g$ és parella respecte de $x_m$; i
+(d) $g$ no canvia de signe a $(a,b)$.
+\end{lema}
+
+\begin{proof}
+(a) $g(a)=0$ per definició, i $g(b)=\int_a^b L_{n+1}=0$ pel
+Corol·lari~\ref{cor:integral-nula}. (b) és el teorema fonamental del càlcul. (c)
+se segueix de la paritat de la integral d'una funció senar. Per a (d), com que $g$
+és parella respecte de $x_m$ (apartat (c)), n'hi ha prou de veure que $g$ no canvia
+de signe a $(a,x_m]$. Sobre aquesta primera meitat les integrals parcials
+$I_k = \int_{x_{k-1}}^{x_k} L_{n+1}$ tenen signes alternats (perquè $L_{n+1}$ canvia
+de signe en travessar cada node) i mòduls estrictament decreixents cap al centre,
+$|I_k| > |I_{k+1}|$; per tant les sumes parcials $g(x_k)=\sum_{j\le k} I_j$ mantenen
+el signe del primer sumand. Entre nodes $g$ és monòtona, ja que $g'=L_{n+1}$ conserva
+el signe dins de cada subinterval, i per tant no arriba a creuar el zero. Per paritat,
+el mateix val a $[x_m,b)$. (Cal notar que l'antisimetria de $L_{n+1}$ dóna
+$|I_k|=|I_{n+1-k}|$, de manera que els mòduls no decreixen de manera monòtona al llarg
+de tot l'interval, sinó només des dels extrems cap al centre.)
+\end{proof}
+
+\begin{lema}\label{lema:ralston3}
+Existeix $\mu\in(a,b)$ tal que
+$\dfrac{1}{(n+1)!}\dfrac{\mathrm d}{\mathrm dx}f^{(n+1)}(\xi(x))
+   = \dfrac{f^{(n+2)}(\mu)}{(n+2)!}$.
+\end{lema}
+\noindent (Demostració citada a Ralston, \emph{A First Course in Numerical
+Analysis}, 1a ed., 1965; no la reproduïm.)
+
+\begin{lema}\label{lema:comparacio}
+Existeixen $\mu\in(a,b)$ i una constant $c$ tals que
+\[
+\frac{1}{(n+1)!}(x-x_n)\,f^{(n+1)}(\xi)
+   = \frac{1}{n!}f^{(n)}(\mu) + c .
+\]
+\end{lema}
+
+\begin{proof}[Idea]
+Es comparen els interpoladors $p_n$ (nodes $x_0,\dots,x_n$) i $p_{n-1}$ (nodes
+$x_0,\dots,x_{n-1}$), relacionats per $p_n = p_{n-1} + c\,L_n$ amb $L_n$ el
+polinomi nodal de $n$ nodes. Igualant les dues expressions de
+$f = p_n + R_n = p_{n-1} + R_{n-1}$ i utilitzant les formes de Lagrange dels
+residus s'arriba a la identitat enunciada.
+\end{proof}
+
+\begin{proof}[Esquema de la demostració del Teorema~\ref{th:nc-error}]
+\emph{Cas $n$ parell.} Escrivim l'error com
+\[
+E_n = \int_a^b \frac{f^{(n+1)}(\xi(x))}{(n+1)!}\,g'(x)\dd x
+\]
+i integrem per parts.
+El terme de vora s'anul·la perquè $g(a)=g(b)=0$
+(Lema~\ref{lema:primitiva}(a)). En el terme restant, com que $g$ no canvia de
+signe (Lema~\ref{lema:primitiva}(d)), apliquem el Lema~\ref{lema:ralston3} i el
+teorema del valor mig integral, i una segona integració per parts dóna
+$\int_a^b g = -\int_a^b x\,L_{n+1}\dd x$. Combinant-ho s'obté
+\[
+E_n = \Big[\int_a^b x\,L_{n+1}(x)\dd x\Big]\frac{f^{(n+2)}(\mu)}{(n+2)!}.
+\]
+
+\emph{Cas $n$ senar} ($n\ge 3$; el cas $n=1$ ja s'ha vist). Es parteix l'interval
+en $[a,x_{n-1}]\cup[x_{n-1},x_n]$. Sobre $[x_{n-1},x_n]$ el polinomi nodal no
+canvia de signe i s'aplica el teorema del valor mig integral. Sobre $[a,x_{n-1}]$,
+amb $n-1$ parell, s'utilitza el Lema~\ref{lema:comparacio} i el fet que
+$\int_a^{x_{n-1}}L_n = 0$. Ajuntant els dos trossos, i comprovant que els signes
+són compatibles, s'arriba a
+$E_n = \big[\int_a^b L_{n+1}\dd x\big]\tfrac{f^{(n+1)}(\tau)}{(n+1)!}$ per a algun
+$\tau\in[a,b]$.
+\end{proof}
+
+\subsection{Quadratures de Gauss}
+
+En Newton--Cotes els nodes estan fixats. Si en canvi podem triar-los lliurement,
+disposem de $2(n+1)$ paràmetres ($n+1$ nodes i $n+1$ pesos) i és raonable esperar
+el doble d'exactitud. Considerem, a més, integrals amb una funció de pes:
+\[
+I = \int_{z_a}^{z_b}\omega(z)\,f(z)\dd z,
+\qquad \omega(z) > 0 \text{ estrictament a } (z_a,z_b).
+\]
+Imposant exactitud per a $f=1,z,\dots,z^{2n+1}$ obtenim un sistema no lineal de
+$2n+2$ equacions amb $2n+2$ incògnites. Es pot demostrar que té solució única, i
+que la quadratura resultant té grau d'exactitud $2n+1$.
+
+\begin{teorema}[Caracterització dels nodes de Gauss]\label{th:gauss}
+Sigui $\langle u,v\rangle := \displaystyle\int_{z_a}^{z_b}\omega(z)u(z)v(z)\dd z$
+el producte escalar amb pes $\omega$. La quadratura amb nodes $\{z_i\}_{i=0}^n$ i
+pesos $w_i=\int_{z_a}^{z_b}\omega L_i\dd z$ té grau d'exactitud $2n+1$ si i només si
+el polinomi nodal $L(z)=\prod_{i=0}^n (z-z_i)$ és ortogonal a tots els polinomis de
+grau $\le n$, és a dir, $L$ és el polinomi ortogonal de grau $n+1$ de la família
+associada a $\langle\cdot,\cdot\rangle$.
+\end{teorema}
+
+\begin{proof}
+Prenem $f=q\in\mathcal{P}^{2n+1}$ qualsevol. En interpolar-lo amb $n+1$ nodes,
+$q = p_n + R_n$ amb $R_n\in\mathcal{P}^{2n+1}$ que s'anul·la en els nodes $z_i$;
+per tant $R_n$ és divisible pel polinomi nodal, $R_n(z)=L(z)\,r(z)$ amb
+$r\in\mathcal{P}^n$. Com que la quadratura integra exactament $p_n\in\mathcal{P}^n$
+(Observació~\ref{obs:ordre}(a)), l'error és
+\[
+E_n = \int_{z_a}^{z_b}\omega(z)R_n(z)\dd z
+    = \int_{z_a}^{z_b}\omega(z)L(z)r(z)\dd z
+    = \langle L, r\rangle .
+\]
+Aquest error s'anul·la per a \emph{tot} $q\in\mathcal{P}^{2n+1}$, equivalentment per
+a tot $r\in\mathcal{P}^n$, si i només si $L\perp \mathcal{P}^n$, és a dir si $L$ és
+el polinomi ortogonal de grau $n+1$.
+\end{proof}
+
+\begin{algorisme}[Recepta de Gauss]
+Donat el pes $\omega$ i l'interval $(z_a,z_b)$:
+\begin{enumerate}[label=\arabic*.]
+\item Els \emph{nodes} $\{z_0,\dots,z_n\}$ són els zeros del polinomi ortogonal
+      $Q_{n+1}$ (definit per $\langle Q_{n+1}, q\rangle = 0$ per a tot
+      $q\in\mathcal{P}^n$).
+\item Els \emph{pesos} són $w_i = \displaystyle\int_{z_a}^{z_b}\omega(z)L_i(z)\dd z$,
+      amb $L_i$ els polinomis de Lagrange en aquests nodes.
+\end{enumerate}
+\end{algorisme}
+
+\begin{observacio}[Famílies clàssiques]
+Segons l'interval i el pes s'obtenen les famílies de polinomis ortogonals
+habituals:
+\[
+\begin{array}{llll}
+\text{Nom} & \text{Interval }(z_a,z_b) & \text{Pes }\omega(z) & \\[0.2em]
+\hline
+\text{Gauss--Legendre} & (-1,1) & 1 & \\
+\text{Gauss--Laguerre} & (0,\infty) & e^{-z} & \\
+\text{Gauss--Hermite} & (-\infty,\infty) & e^{-z^2} & \\
+\text{Gauss--Chebyshev} & (-1,1) & 1/\sqrt{1-z^2} &
+\end{array}
+\]
+\end{observacio}
+
+\begin{exemple}[Nodes i pesos de Gauss--Legendre]
+Per a $\omega\equiv 1$ a $(-1,1)$, els primers casos de
+$\int_{-1}^1 f(z)\dd z \simeq \sum_{i=0}^n w_i f(z_i)$ són:
+\[
+\begin{aligned}
+n=0\ (\text{ordre }1): &\quad z_0=0,\quad w_0=2;\\
+n=1\ (\text{ordre }3): &\quad z_{0,1}=\mp\tfrac{\sqrt 3}{3},\quad w_0=w_1=1;\\
+n=2\ (\text{ordre }5): &\quad z_{0,2}=\mp\tfrac{\sqrt{15}}{5},\ z_1=0,\quad
+   w_0=w_2=\tfrac{5}{9},\ w_1=\tfrac{8}{9}.
+\end{aligned}
+\]
+Per a $n=1$, per exemple, la simetria imposa $z_0=-z_1$ i $w_0=w_1$; imposant
+exactitud per a $1$ i $z^2$ s'obté $w_0=w_1=1$ i $z_1=1/\sqrt 3$, que són
+precisament els zeros del polinomi de Legendre de grau $2$, $\tfrac{1}{2}(3z^2-1)$.
+\end{exemple}
+
+\begin{observacio}[Canvis de variable]
+Les taules es donen en un interval de referència, i un canvi de variable les porta
+a l'interval que ens interessa.
+\begin{itemize}
+\item \emph{Gauss--Legendre a $(a,b)$:} amb $x=\tfrac{b-a}{2}z+\tfrac{a+b}{2}$,
+      $\dd x = \tfrac{b-a}{2}\dd z$,
+      \[
+      \int_a^b F(x)\dd x
+        = \frac{b-a}{2}\sum_{i=0}^n w_i\,
+          F\!\Big(\tfrac{b-a}{2}z_i+\tfrac{a+b}{2}\Big) + E_n.
+      \]
+\item \emph{Gauss--Laguerre a $(a,\infty)$:} amb $x=z+a$ s'introdueix el pes
+      exponencial,
+      \[
+      \int_a^\infty F(x)\dd x
+        = \int_0^\infty e^{-z}\big[e^{z}F(z+a)\big]\dd z
+        \simeq \sum_{i=0}^n w_i\, e^{z_i} F(z_i+a).
+      \]
+\end{itemize}
+\end{observacio}
+
+\subsection{Quadratures compostes}
+
+Augmentar el grau $n$ d'una única fórmula de Newton--Cotes és perillós: per a
+graus alts els pesos poden tenir signes alternats i magnituds grans, i l'error pot
+fins i tot créixer (fenomen de Runge). L'alternativa robusta és fixar un grau baix
+i \emph{repetir} la fórmula en molts subintervals petits:
+\[
+\int_a^b f(x)\dd x = \sum_{k=1}^m \int_{I_k} f(x)\dd x,
+\]
+on $[a,b]$ es parteix en $m$ subintervals $I_k$.
+
+\begin{proposicio}[Trapezi compost]\label{prop:trap-comp}
+Amb $m$ subintervals iguals de longitud $h=\tfrac{b-a}{m}$ i nodes $x_k=a+kh$, per
+a $f\in\mathcal{C}^2[a,b]$,
+\[
+\boxed{\,\int_a^b f\dd x
+   = \frac{h}{2}\Big(f(x_0) + 2\sum_{k=1}^{m-1} f(x_k) + f(x_m)\Big) + E_m^{T}\,,}
+\qquad
+E_m^{T} = -\frac{(b-a)^3}{12\,m^2}f''(\mu),
+\]
+per a algun $\mu\in[a,b]$. La convergència és $\Oh(m^{-2}) = \Oh(h^2)$.
+\end{proposicio}
+
+\begin{proof}
+Aplicant la regla del trapezi (Proposició~\ref{prop:trapezi}) a cada subinterval i
+sumant, els valors interiors apareixen dos cops (final d'un subinterval i inici
+del següent), d'on el factor $2$. L'error total és
+$E_m^T = -\tfrac{h^3}{12}\sum_{k=1}^m f''(\mu_k)$. Com que $f''$ és contínua,
+la mitjana $\tfrac{1}{m}\sum_k f''(\mu_k)$ és un valor $f''(\mu)$ per al teorema del
+valor intermedi, de manera que
+$E_m^T = -\tfrac{m h^3}{12}f''(\mu) = -\tfrac{(b-a)^3}{12 m^2}f''(\mu)$, que tendeix
+a $0$ quan $m\to\infty$ si $f''$ és acotada.
+\end{proof}
+
+\begin{proposicio}[Simpson compost]\label{prop:simp-comp}
+Amb $2m$ subintervals iguals de longitud $h=\tfrac{b-a}{2m}$ (és a dir $m$
+aplicacions de Simpson), per a $f\in\mathcal{C}^4[a,b]$,
+\[
+\boxed{\,\int_a^b f\dd x
+   = \frac{h}{3}\sum_{k=1}^m\big(f(x_{2k-2}) + 4f(x_{2k-1}) + f(x_{2k})\big)
+     + E_m^{S}\,,}
+\qquad
+E_m^{S} = -\frac{(b-a)^5}{2880\,m^4}f^{(4)}(\mu),
+\]
+per a algun $\mu\in[a,b]$. La convergència és $\Oh(m^{-4}) = \Oh(h^4)$.
+\end{proposicio}
+
+\begin{proof}
+Anàloga a l'anterior, aplicant la regla de Simpson
+(Proposició~\ref{prop:simpson}) a cada parella de subintervals. L'error total és
+$E_m^S = -\tfrac{h^5}{90}\sum_{k=1}^m f^{(4)}(\mu_k)
+       = -\tfrac{m h^5}{90}f^{(4)}(\mu)$; substituint $h=\tfrac{b-a}{2m}$ s'obté
+$-\tfrac{(b-a)^5}{2880 m^4}f^{(4)}(\mu)$.
+\end{proof}
+
+\begin{observacio}[Resum de convergència]
+Recollim els ordres d'error dels mètodes principals:
+\[
+\begin{array}{ll}
+\text{Regla} & \text{Error} \\[0.2em]
+\hline
+\text{Newton--Cotes, } n \text{ senar} & E_n = C_n\, h^{n+2} f^{(n+1)}(\mu)\\
+\text{Newton--Cotes, } n \text{ parell} & E_n = C_n\, h^{n+3} f^{(n+2)}(\mu)\\
+\text{Trapezi compost} & E_m = -\dfrac{(b-a)^3}{12 m^2} f''(\mu)\\[0.6em]
+\text{Simpson compost} & E_m = -\dfrac{(b-a)^5}{2880 m^4} f^{(4)}(\mu)\\[0.6em]
+\text{Gauss--Legendre} & E_n = \Omega_n\, f^{(2n+2)}(\mu)
+\end{array}
+\]
+En els exemples pràctics (com $\int_{-5}^5 \tfrac{1}{1+x^2}\dd x$, de tipus Runge)
+s'observa que les fórmules compostes i les de Gauss convergeixen de manera fiable
+en refinar, mentre que les de Newton--Cotes de grau creixent poden divergir: és el
+motiu pel qual, a la pràctica, no s'utilitzen fórmules de Newton--Cotes d'ordre
+molt alt.
+\end{observacio}

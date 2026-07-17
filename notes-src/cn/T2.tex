@@ -1,0 +1,449 @@
+\chapter{Sistemes d'equacions no lineals}
+
+En aquest tema estudiem la resolució numèrica de sistemes d'equacions no
+lineals. Donada una aplicació $f\colon\R^n\to\R^n$, prou regular, busquem un
+vector $\alpha\in\R^n$ tal que
+\[
+  f(\alpha)=0 .
+\]
+Escrivint $x=(x_1,\dots,x_n)^\top$ i $f=(f_1,\dots,f_n)^\top$, aquesta única
+equació vectorial amaga $n$ equacions escalars acoblades,
+\[
+  f(x)=0
+  \iff
+  \begin{cases}
+    f_1(x_1,\dots,x_n)=0,\\
+    \ \ \vdots\\
+    f_n(x_1,\dots,x_n)=0.
+  \end{cases}
+\]
+En el cas $n=2$ la lectura geomètrica és transparent: cada equació
+$f_i(x_1,x_2)=0$ defineix una corba de nivell zero al pla, i una arrel
+$\alpha$ és un punt on totes dues corbes es tallen. En general poden coexistir
+diverses arrels aïllades, o cap, i localitzar-les no és gens senzill. Per
+això, com en el cas escalar, renunciem a fórmules tancades i construïm
+successions iteratives $x^0,x^1,x^2,\dots$ que, partint d'una estimació
+inicial prou bona, convergeixin a una arrel.
+
+Al llarg del tema $\norm{\cdot}$ denota una norma vectorial de $\R^n$ i, quan
+actua sobre matrius, la norma matricial subordinada corresponent. Recordem
+que aquesta és submultiplicativa, $\norm{AB}\le\norm{A}\,\norm{B}$, i
+compatible amb la vectorial, $\norm{Av}\le\norm{A}\,\norm{v}$.
+
+\section{Iteració funcional (mètode del punt fix)}
+
+L'esquema iteratiu més general té la forma
+\begin{equation}\label{eq:pf}
+  x^{k+1}=\phi(x^k),\qquad k=0,1,2,\dots,
+\end{equation}
+on $\phi\colon\R^n\to\R^n$ és la \emph{funció d'iteració}. Es tracta de
+l'extensió literal del punt fix escalar: canviem valors absoluts per normes i
+derivades per matrius jacobianes, però l'esperit és el mateix.
+
+\begin{definicio}[Consistència]
+Diem que la iteració~\eqref{eq:pf} és \emph{consistent} amb el problema
+$f(x)=0$ si els punts fixos de $\phi$ són exactament les arrels de $f$:
+\[
+  f(\alpha)=0 \iff \phi(\alpha)=\alpha .
+\]
+\end{definicio}
+
+La consistència només garanteix que, si la successió convergeix, ho fa cap a
+una arrel; no diu res sobre \emph{si} convergeix. Per a això cal controlar com
+$\phi$ deforma les distàncies a prop del punt fix. En el cas escalar la
+condició és $\abs{\phi'(\alpha)}<1$. La traducció correcta a diverses
+variables no és tan immediata com podria semblar, perquè el paper de la
+derivada el fa ara la matriu jacobiana
+\[
+  J_\phi(x)=\Big(\tfrac{\partial \phi_i}{\partial x_j}(x)\Big)_{i,j=1}^n ,
+\]
+i el que importa no és una norma qualsevol d'aquesta matriu, sinó el seu
+\emph{radi espectral}
+\[
+  \rho\big(J_\phi(\alpha)\big)=\max\{\,\abs{\lambda} : \lambda \text{ valor propi de } J_\phi(\alpha)\,\}.
+\]
+
+\begin{teorema}[Condició de contracció local]\label{th:contraccio}
+Sigui $\phi\colon\R^n\to\R^n$ de classe $\mathcal{C}^1$ en un entorn d'un punt
+fix $\alpha=\phi(\alpha)$. Si
+\[
+  \rho\big(J_\phi(\alpha)\big)<1 ,
+\]
+aleshores $\alpha$ és un punt fix asimptòticament estable: existeix una bola
+$B(\alpha,\delta)$ tal que, per a tot $x^0\in B(\alpha,\delta)$, la successió
+definida per~\eqref{eq:pf} hi roman i convergeix a $\alpha$, amb convergència
+com a mínim lineal. Si, en canvi, $\rho\big(J_\phi(\alpha)\big)>1$, el punt
+fix és inestable i, per tant, no és atractor: per a un conjunt de punts
+inicials de mesura total la successió no convergeix a $\alpha$. La
+convergència només és possible des d'un conjunt estable excepcional, de mesura
+nul·la (per exemple, si $J_\phi(\alpha)$ té valors propis de mòdul menor i més
+gran que $1$, la corresponent varietat estable).
+\end{teorema}
+
+\begin{proof}[Demostració (esbós)]
+La idea és que localment el comportament de $\phi$ el dicta la seva part
+lineal $J:=J_\phi(\alpha)$. Un resultat clàssic d'àlgebra lineal assegura que,
+per a tota matriu $J$ i tot $\varepsilon>0$, existeix una norma vectorial
+$\norm{\cdot}_\ast$ tal que la norma matricial subordinada compleix
+\[
+  \norm{J}_\ast \le \rho(J)+\varepsilon .
+\]
+Com que $\rho(J)<1$, triem $\varepsilon>0$ prou petit perquè
+$L:=\rho(J)+\varepsilon<1$ i fixem aquesta norma $\norm{\cdot}_\ast$. Per la
+diferenciabilitat de $\phi$ a $\alpha$, escrivim
+\[
+  \phi(x)-\alpha=\phi(x)-\phi(\alpha)=J\,(x-\alpha)+r(x),
+  \qquad \frac{\norm{r(x)}_\ast}{\norm{x-\alpha}_\ast}\xrightarrow[x\to\alpha]{}0 .
+\]
+Per tant existeix $\delta>0$ tal que, si $\norm{x-\alpha}_\ast\le\delta$,
+\[
+  \norm{\phi(x)-\alpha}_\ast
+  \le \norm{J}_\ast\,\norm{x-\alpha}_\ast+\norm{r(x)}_\ast
+  \le \Big(L+\tfrac{1-L}{2}\Big)\norm{x-\alpha}_\ast
+  = \tfrac{1+L}{2}\,\norm{x-\alpha}_\ast .
+\]
+Anomenem $q:=\tfrac{1+L}{2}<1$. La desigualtat anterior mostra alhora que la
+bola $B(\alpha,\delta)$ és invariant per $\phi$ (perquè $q<1$) i que, aplicada
+recursivament,
+\[
+  \norm{x^{k}-\alpha}_\ast\le q^{\,k}\,\norm{x^0-\alpha}_\ast\xrightarrow[k\to\infty]{}0 .
+\]
+Això és convergència (almenys) lineal, amb factor de contracció acotat per
+$q$; el veritable factor asimptòtic és $\rho(J_\phi(\alpha))$ (quan $J\neq0$),
+i $q$ només fita la raó pas a pas prop de $\alpha$. Com que totes
+les normes de $\R^n$ són equivalents, la convergència també val en la norma
+original. El cas $\rho(J)>1$ es tracta de manera simètrica: hi ha una
+direcció pròpia al llarg de la qual la part lineal amplifica l'error, de
+manera que cap veïnat de $\alpha$ és atret.
+\end{proof}
+
+\begin{observacio}
+La condició rellevant és sobre el radi espectral, \emph{no} sobre una norma
+concreta de $J_\phi(\alpha)$. Pot passar que $\rho(J_\phi(\alpha))<1$ però que
+$\norm{J_\phi(\alpha)}>1$ en la norma euclidiana o en la del màxim; en aquest
+cas la convergència existeix igualment, encara que potser no sigui monòtona
+des del primer pas. Una condició suficient còmoda de verificar és
+$\norm{J_\phi(x)}\le L<1$ en tot un entorn convex de l'arrel per a alguna norma
+subordinada, ja que aleshores $\rho(J_\phi(\alpha))\le\norm{J_\phi(\alpha)}<1$
+i, a més, s'obté un teorema de contracció global sobre aquell entorn (la
+convexitat assegura que el segment $[x,y]$ hi roman, cosa que permet aplicar la
+desigualtat del valor mitjà).
+\end{observacio}
+
+Un exemple típic de mètode d'iteració funcional, útil quan $f$ admet una
+escriptura quasilineal $f(x)=A(x)\,x-b(x)$ amb $A(x)$ invertible, és el
+\emph{mètode de Picard}: donat $x^k$ es resol el sistema lineal
+\[
+  A(x^k)\,x^{k+1}=b(x^k),
+  \qquad\text{és a dir}\qquad
+  \phi(x)=A(x)^{-1}b(x).
+\]
+Resulta especialment atractiu quan $A$ té estructura explotable (esparsa, en
+banda), de manera que cada resolució lineal és barata. El mètode de Newton,
+que veurem tot seguit, és també un cas particular d'iteració funcional, i de
+fet el més important del tema.
+
+\section{Mètode de Newton per a sistemes}
+
+La construcció de Newton segueix la mateixa filosofia que en una variable:
+substituïm $f$ per la seva aproximació lineal al voltant del punt actual i
+prenem com a nou iterat l'arrel d'aquesta aproximació. El desenvolupament de
+Taylor de primer ordre de $f$ al voltant de $x^k$ és
+\[
+  f(x)\approx f(x^k)+J(x^k)\,(x-x^k),
+\]
+on $J(x)$ és la \emph{matriu jacobiana} de $f$,
+\[
+  J(x)=
+  \begin{pmatrix}
+    \dfrac{\partial f_1}{\partial x_1} & \cdots & \dfrac{\partial f_1}{\partial x_n}\\[2mm]
+    \vdots & & \vdots\\[1mm]
+    \dfrac{\partial f_n}{\partial x_1} & \cdots & \dfrac{\partial f_n}{\partial x_n}
+  \end{pmatrix}(x).
+\]
+La fila $i$-èsima és el gradient de $f_i$ i la columna $j$-èsima és la
+derivada parcial $\partial f/\partial x_j$. Imposant que la part lineal
+s'anul·li a $x^{k+1}$ obtenim la iteració de Newton: prenem
+$\Delta x^{k+1}:=x^{k+1}-x^k$ com la solució del sistema lineal
+\begin{equation}\label{eq:newton-lin}
+  J(x^k)\,\Delta x^{k+1}=-f(x^k),
+  \qquad x^{k+1}=x^k+\Delta x^{k+1}.
+\end{equation}
+De manera compacta,
+\begin{equation}\label{eq:newton-compact}
+  x^{k+1}=x^k-J(x^k)^{-1}f(x^k),
+\end{equation}
+la qual cosa identifica Newton com una iteració funcional amb
+\[
+  \phi(x)=x-J(x)^{-1}f(x).
+\]
+
+\begin{observacio}
+La forma~\eqref{eq:newton-compact} és útil per a l'anàlisi, però \emph{mai}
+s'implementa invertint $J$. A cada pas es resol el sistema
+lineal~\eqref{eq:newton-lin} (per exemple, amb una factorització $LU$ de
+$J(x^k)$). Invertir explícitament una matriu costa més i és numèricament menys
+estable que resoldre el sistema.
+\end{observacio}
+
+\begin{algorisme}[Newton per a sistemes]\label{alg:newton}
+Donat un punt inicial $x^0\in\R^n$ i una tolerància $\mathrm{tol}>0$:
+\begin{enumerate}[label=\arabic*.]
+  \item Per a $k=0,1,2,\dots$ fins a convergència:
+  \begin{enumerate}[label=\alph*)]
+    \item Avaluar $f(x^k)$ i la jacobiana $J(x^k)$.
+    \item Resoldre el sistema lineal $J(x^k)\,\Delta x^{k+1}=-f(x^k)$.
+    \item Actualitzar $x^{k+1}=x^k+\Delta x^{k+1}$.
+    \item Si $\norm{\Delta x^{k+1}}\le\mathrm{tol}$ (o $\norm{f(x^{k+1})}\le\mathrm{tol}$), aturar.
+  \end{enumerate}
+\end{enumerate}
+\end{algorisme}
+
+El preu que paga Newton és evident a l'algorisme: cada iteració requereix
+disposar de la jacobiana i resoldre un sistema lineal nou. A canvi, la
+recompensa és una convergència molt ràpida, quadràtica, sota hipòtesis
+raonables. El resultat de referència és el següent (teorema 5.2.1 de Dennis i
+Schnabel).
+
+\begin{teorema}[Convergència quadràtica local de Newton]\label{th:newton}
+Sigui $f\colon\R^n\to\R^n$ de classe $\mathcal{C}^1$ en un obert convex
+$D\subseteq\R^n$. Suposem que existeixen $\alpha\in\R^n$ i constants
+$r,\beta,\gamma>0$ tals que:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item la bola $B(\alpha,r)$ està continguda en $D$;
+  \item $f(\alpha)=0$;
+  \item $J(\alpha)$ és invertible i $\norm{J(\alpha)^{-1}}\le\beta$;
+  \item $J$ és Lipschitz de constant $\gamma$ a $B(\alpha,r)$, és a dir,
+        $\norm{J(x)-J(y)}\le\gamma\,\norm{x-y}$ per a tot $x,y\in B(\alpha,r)$.
+\end{enumerate}
+Aleshores existeix $\varepsilon>0$ tal que, per a tot $x^0\in B(\alpha,\varepsilon)$,
+la successió generada per~\eqref{eq:newton-compact} està ben definida (totes
+les $J(x^k)$ són invertibles), roman a $B(\alpha,\varepsilon)$, convergeix a
+$\alpha$ i satisfà la cota
+\begin{equation}\label{eq:newton-quad}
+  \norm{x^{k+1}-\alpha}\le \beta\gamma\,\norm{x^k-\alpha}^2,
+  \qquad k=0,1,2,\dots
+\end{equation}
+\end{teorema}
+
+\begin{proof}[Demostració (esbós)]
+La demostració descansa sobre dos ingredients: un lema de perturbació que
+manté $J(x^k)$ invertible a prop de l'arrel, i el control del residu de Taylor
+via la constant de Lipschitz.
+
+\emph{Pas 1: la jacobiana es manté invertible i acotada.} Per la
+Lipschitz-continuïtat, si $\norm{x-\alpha}\le\rho$ amb $\rho\le r$,
+\[
+  \norm{J(\alpha)^{-1}\big(J(x)-J(\alpha)\big)}
+  \le \norm{J(\alpha)^{-1}}\,\norm{J(x)-J(\alpha)}
+  \le \beta\gamma\,\rho .
+\]
+Si triem $\rho$ prou petit perquè $\beta\gamma\rho\le\tfrac12$, el teorema de
+Banach sobre pertorbacions de la identitat garanteix que $J(x)$ és invertible
+i que
+\[
+  \norm{J(x)^{-1}}\le \frac{\norm{J(\alpha)^{-1}}}{1-\beta\gamma\rho}\le 2\beta .
+\]
+
+\emph{Pas 2: control del residu de Taylor.} Per a $f$ de classe
+$\mathcal{C}^1$ amb jacobiana Lipschitz val la desigualtat integral
+\[
+  \norm{f(y)-f(x)-J(x)(y-x)}
+  =\Big\lVert\!\int_0^1\!\big(J(x+t(y-x))-J(x)\big)(y-x)\,\dd t\Big\rVert
+  \le \frac{\gamma}{2}\,\norm{y-x}^2 .
+\]
+Apliquem-la amb $x=x^k$ i $y=\alpha$, i usem que $f(\alpha)=0$:
+\[
+  \norm{f(x^k)+J(x^k)(\alpha-x^k)}\le \frac{\gamma}{2}\,\norm{\alpha-x^k}^2 .
+\]
+
+\emph{Pas 3: estimació de l'error.} De la
+definició~\eqref{eq:newton-compact}, restant $\alpha$ i inserint el terme
+anterior,
+\[
+  x^{k+1}-\alpha
+  = x^k-\alpha-J(x^k)^{-1}f(x^k)
+  = J(x^k)^{-1}\big(f(x^k)+J(x^k)(\alpha-x^k)\big)\cdot(-1)\,\ ,
+\]
+és a dir $x^{k+1}-\alpha=-J(x^k)^{-1}\big(f(x^k)-J(x^k)(x^k-\alpha)\big)$.
+Prenent normes i combinant els passos 1 i 2,
+\[
+  \norm{x^{k+1}-\alpha}
+  \le \norm{J(x^k)^{-1}}\cdot\frac{\gamma}{2}\,\norm{x^k-\alpha}^2
+  \le 2\beta\cdot\frac{\gamma}{2}\,\norm{x^k-\alpha}^2
+  = \beta\gamma\,\norm{x^k-\alpha}^2 .
+\]
+
+\emph{Pas 4: elecció de l'entorn i convergència.} Finalment escollim
+$\varepsilon\le\rho$ prou petit perquè $\beta\gamma\varepsilon<1$. Aleshores,
+si $\norm{x^k-\alpha}\le\varepsilon$,
+\[
+  \norm{x^{k+1}-\alpha}\le\beta\gamma\varepsilon\,\norm{x^k-\alpha}<\norm{x^k-\alpha}\le\varepsilon,
+\]
+de manera que la successió roman a la bola i l'error decreix geomètricament,
+d'on la convergència a $\alpha$. La cota~\eqref{eq:newton-quad} val a cada
+pas: és exactament la convergència quadràtica anunciada.
+\end{proof}
+
+\begin{observacio}
+La convergència de Newton és \emph{local}: cal que $x^0$ estigui prou a prop
+de l'arrel. Lluny d'ella la successió pot oscil·lar o divergir. La constant
+asimptòtica $\beta\gamma$ combina el mal condicionament de la jacobiana a
+l'arrel ($\beta$) amb la curvatura de $f$ ($\gamma$): com més gran, més petit
+cal que sigui l'error inicial perquè la fase quadràtica arrenqui.
+\end{observacio}
+
+\section{Aproximació numèrica de la jacobiana}
+
+L'inconvenient principal de Newton és que necessita la jacobiana. Quan no
+disposem d'expressions analítiques per a les $\partial f_i/\partial x_j$ (o
+són massa costoses o propenses a errors de deducció), podem aproximar cada
+columna de $J(x^k)$ per diferències finites endavant:
+\begin{equation}\label{eq:jac-num}
+  \frac{\partial f}{\partial x_i}(x^k)
+  \approx \frac{f(x^k+h\,e_i)-f(x^k)}{h},
+  \qquad i=1,\dots,n,
+\end{equation}
+on $e_i$ és el $i$-èsim vector de la base canònica i $h$ un pas petit. Aquesta
+aproximació té un error de truncament $\Oh(h)$, però $h$ no es pot fer
+arbitràriament petit: si és massa petit, la resta $f(x^k+h e_i)-f(x^k)$ pateix
+cancel·lació catastròfica en aritmètica finita. Un compromís habitual és
+$h\approx\sqrt{u}$, amb $u$ l'èpsilon de màquina, escalat segons la magnitud de
+les components de $x^k$.
+
+\begin{observacio}
+Construir tota la jacobiana per~\eqref{eq:jac-num} costa $n$ avaluacions
+addicionals de $f$ per iteració (el terme $f(x^k)$ ja es coneix), és a dir, un
+total de l'ordre de $n$ vegades el cost d'avaluar $f$. És car; sempre que es
+pugui, la derivació analítica és preferible. Aquest cost és precisament la
+motivació dels mètodes quasi-Newton.
+\end{observacio}
+
+\section{Mètodes quasi-Newton: Broyden}
+
+Els mètodes quasi-Newton eviten recalcular (o aproximar per diferències) la
+jacobiana a cada pas. La idea, heretada del mètode de la secant escalar,
+consisteix a substituir $J(x^k)$ per una matriu $S^k$ que s'\emph{actualitza}
+barat a partir de la informació ja disponible. La iteració és
+\begin{equation}\label{eq:qn}
+  x^{k+1}=x^k-\big(S^k\big)^{-1}f(x^k),
+\end{equation}
+i s'exigeix que $S^k$ satisfaci l'\emph{equació de la secant} (o equació
+quasi-Newton)
+\begin{equation}\label{eq:secant}
+  S^k\,\Delta x^k=\Delta f^k,
+  \qquad
+  \Delta x^k:=x^k-x^{k-1},\quad
+  \Delta f^k:=f(x^k)-f(x^{k-1}).
+\end{equation}
+
+\begin{observacio}
+En dimensió $n=1$ l'equació~\eqref{eq:secant} determina $S^k$ de manera única,
+$s^k=\dfrac{f(x^k)-f(x^{k-1})}{x^k-x^{k-1}}$, i~\eqref{eq:qn} és exactament el
+mètode de la secant. En canvi, per a $n\ge2$ la matriu $S^k$ té $n^2$
+incògnites però~\eqref{eq:secant} només imposa $n$ condicions: el problema
+està infradeterminat. Els diversos mètodes quasi-Newton corresponen a
+diferents maneres de completar les condicions que falten.
+\end{observacio}
+
+El mètode de \emph{Broyden} tria la condició addicional més econòmica possible:
+que $S^k$ actuï igual que $S^{k-1}$ sobre tot allò que és ortogonal a la nova
+direcció $\Delta x^k$. Formalment demanem
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $S^k\,\Delta x^k=\Delta f^k$ \quad (equació de la secant);
+  \item $S^k z=S^{k-1}z$ \quad per a tot $z\perp\Delta x^k$ \quad (mínim canvi).
+\end{enumerate}
+
+\begin{proposicio}[Actualització de rang 1 de Broyden]\label{prop:broyden}
+Les condicions \textup{(a)} i \textup{(b)} determinen $S^k$ de manera única a
+partir de $S^{k-1}$, mitjançant l'actualització de rang $1$
+\begin{equation}\label{eq:broyden-update}
+  S^k=S^{k-1}+\frac{\big(\Delta f^k-S^{k-1}\Delta x^k\big)\,(\Delta x^k)^\top}{\norm{\Delta x^k}_2^2}.
+\end{equation}
+\end{proposicio}
+
+\begin{proof}
+La condició (b) diu que $S^k$ i $S^{k-1}$ coincideixen sobre l'hiperplà
+$(\Delta x^k)^\perp$, de manera que la seva diferència $S^k-S^{k-1}$ s'anul·la
+sobre aquell subespai. Una matriu que anul·la tot el complement ortogonal de
+$\Delta x^k$ ha de tenir les seves files proporcionals a $(\Delta x^k)^\top$;
+és a dir, ha de ser de rang $1$ i de la forma
+\[
+  S^k-S^{k-1}=u\,(\Delta x^k)^\top
+\]
+per a cert vector $u\in\R^n$. En efecte, per a qualsevol $z\perp\Delta x^k$,
+$u(\Delta x^k)^\top z=u\,\big((\Delta x^k)^\top z\big)=0$, de manera que (b) es
+compleix automàticament sigui quin sigui $u$. Imposem ara (a). Multiplicant la
+forma anterior per $\Delta x^k$,
+\[
+  S^k\Delta x^k=S^{k-1}\Delta x^k+u\,(\Delta x^k)^\top\Delta x^k
+  =S^{k-1}\Delta x^k+u\,\norm{\Delta x^k}_2^2 .
+\]
+Igualant amb $\Delta f^k$ i aïllant $u$,
+\[
+  u=\frac{\Delta f^k-S^{k-1}\Delta x^k}{\norm{\Delta x^k}_2^2},
+\]
+que substituït a $S^k=S^{k-1}+u(\Delta x^k)^\top$
+dona~\eqref{eq:broyden-update}. La unicitat és immediata: (b) força el rang
+$1$ amb factor $(\Delta x^k)^\top$, i (a) fixa $u$.
+\end{proof}
+
+\begin{observacio}
+Quan els iterats provenen de~\eqref{eq:qn} es té $S^{k-1}\Delta x^k=-f(x^{k-1})$,
+i el numerador de~\eqref{eq:broyden-update} se simplifica: com que
+$\Delta f^k=f(x^k)-f(x^{k-1})$,
+\[
+  \Delta f^k-S^{k-1}\Delta x^k=f(x^k)-f(x^{k-1})+f(x^{k-1})=f(x^k),
+\]
+de manera que l'actualització es pot escriure directament amb el residu nou,
+\[
+  S^k=S^{k-1}+\frac{f(x^k)\,(\Delta x^k)^\top}{\norm{\Delta x^k}_2^2}.
+\]
+\end{observacio}
+
+La matriu inicial $S^0$ es pot escollir de diverses maneres: la jacobiana
+exacta $J(x^0)$, una aproximació seva per diferències finites, o fins i tot la
+identitat $S^0=I$ quan no es disposa de cap altra informació. Com millor
+aproximi $S^0$ la jacobiana, millor serà l'arrencada.
+
+\begin{algorisme}[Broyden]\label{alg:broyden}
+Donats $x^0\in\R^n$ i una matriu inicial $S^0\in\R^{n\times n}$; posar
+$f^0=f(x^0)$.
+\begin{enumerate}[label=\arabic*.]
+  \item Per a $k=0,1,2,\dots$ fins a convergència:
+  \begin{enumerate}[label=\alph*)]
+    \item Resoldre el sistema lineal $S^k\,\Delta x^{k+1}=-f^k$.
+    \item Actualitzar $x^{k+1}=x^k+\Delta x^{k+1}$.
+    \item Avaluar el nou residu $f^{k+1}=f(x^{k+1})$.
+    \item Actualitzar la matriu:
+      \[
+        S^{k+1}=S^k+\frac{f^{k+1}\,(\Delta x^{k+1})^\top}{\norm{\Delta x^{k+1}}_2^2}.
+      \]
+    \item Si $\norm{\Delta x^{k+1}}\le\mathrm{tol}$, aturar.
+  \end{enumerate}
+\end{enumerate}
+\end{algorisme}
+
+\begin{observacio}
+L'ordre dels passos és important: cal avaluar $f^{k+1}$ (pas c) \emph{abans}
+d'actualitzar la matriu (pas d), perquè la fórmula de $S^{k+1}$ utilitza el nou
+residu $f^{k+1}$. Un error freqüent és actualitzar $S$ amb el residu antic.
+\end{observacio}
+
+\begin{observacio}[Convergència i cost]
+Broyden sacrifica velocitat a canvi de barataria. No té convergència
+quadràtica, sinó \emph{superlineal}: sota hipòtesis anàlogues a les del
+teorema~\ref{th:newton} es demostra que
+\[
+  \lim_{k\to\infty}\frac{\norm{x^{k+1}-\alpha}}{\norm{x^k-\alpha}}=0,
+\]
+és a dir, l'error tendeix a zero més de pressa que qualsevol progressió
+geomètrica, encara que sense l'exponent $2$ de Newton. El guany és que cada
+iteració estalvia el càlcul de la jacobiana (cap avaluació extra de $f$ per a
+derivar), i que l'actualització de rang $1$ permet, amb tècniques de
+factorització incremental, resoldre el sistema del pas (a) sense refactoritzar
+de zero. En resum, tots els mètodes d'aquest tema (Picard, Newton, Broyden) es
+redueixen a \emph{resoldre un sistema lineal per iteració}, amb la matriu $A$,
+$J$ o $S$ respectivament, cosa que connecta directament amb el tema de
+sistemes lineals.
+\end{observacio}

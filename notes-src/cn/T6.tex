@@ -1,0 +1,632 @@
+\chapter{Equacions en derivades parcials: diferències finites}
+
+Fins ara hem tractat problemes de valor inicial per a equacions
+diferencials ordinàries (EDOs), on la incògnita depèn d'una sola variable.
+En moltes aplicacions, però, la magnitud que volem determinar depèn
+simultàniament de l'espai i del temps, i la seva evolució ve governada per
+una equació en derivades parcials (EDP). En aquest capítol introduïm el
+mètode de diferències finites per a resoldre EDPs d'evolució, amb un fil
+conductor únic: reduir l'EDP a un problema de valor inicial (PVI) per a un
+sistema d'EDOs que després integrem amb les tècniques ja conegudes. Aquesta
+estratègia es coneix com a \emph{mètode de línies}.
+
+\section{El mètode de línies}
+
+La idea de fons és la mateixa que se segueix, per exemple, en el mètode dels
+elements finits: separem el tractament de l'espai i el del temps.
+Discretitzem primer la variable espacial $x$ mentre mantenim la dependència
+en el temps $t$ de manera contínua. En substituir les derivades espacials
+per quocients de diferències finites, l'EDP deixa de ser una equació en
+derivades parcials i es converteix en un sistema d'EDOs en $t$: una equació
+per cada node de la malla. Aquest sistema, juntament amb la condició inicial,
+constitueix un PVI que sabem integrar numèricament.
+
+El nom \emph{mètode de línies} recorda la imatge geomètrica subjacent: a cada
+node espacial $x_i$ li associem una línia horitzontal en el pla $(x,t)$, i
+sobre cadascuna d'aquestes línies la solució evoluciona en el temps segons
+una EDO.
+
+Fixem la notació que utilitzarem al llarg del capítol. Considerem un interval
+espacial $(a,b)$ que dividim en subintervals iguals de mida
+\[
+  \Delta x=\frac{b-a}{N}
+  \qquad\text{(o bé }\Delta x=\frac{b-a}{N-1}\text{, segons el problema),}
+\]
+amb nodes $x_0=a<x_1<\dots<x_N=b$. Distingirem sempre entre:
+\begin{itemize}
+  \item $u_i(t):=u(x_i,t)$, el valor de la solució \emph{exacta} de l'EDP al
+        node $x_i$;
+  \item $U_i(t)\approx u_i(t)$, el \emph{valor nodal} aproximat que ens
+        proporciona el mètode numèric.
+\end{itemize}
+La distinció és important: en escriure les equacions discretes per als $U_i$
+haurem negligit un error de truncament, de manera que $U_i$ i $u_i$ no
+coincideixen en general.
+
+\section{Equació de la calor amb condicions de Dirichlet}
+
+\subsection{Problema model}
+
+Prenem com a problema de referència l'equació de la calor (o de la difusió)
+en una dimensió, amb dades a la frontera de tipus Dirichlet:
+\begin{equation}\label{eq:calor}
+  \begin{cases}
+    \dfrac{\partial u}{\partial t}=\dfrac{\partial^2 u}{\partial x^2},
+      & x\in(a,b),\ t>0,\\[6pt]
+    u(a,t)=u_a(t),\quad u(b,t)=u_b(t), & \text{(condicions de contorn)},\\[6pt]
+    u(x,0)=f(x), & \text{(condició inicial)}.
+  \end{cases}
+\end{equation}
+Intuïtivament, si $f(x)$ representa un perfil inicial de temperatura, la
+solució $u(x,t)$ tendeix a aplanar-se a mesura que $t$ creix: la difusió
+suavitza els gradients i transporta calor de les zones calentes a les fredes.
+Aquest comportament qualitatiu ens servirà més endavant per validar el
+resultat numèric.
+
+\subsection{Discretització de la segona derivada}
+
+El punt de partida és l'aproximació centrada de la segona derivada, que
+s'obté combinant els desenvolupaments de Taylor de $f$ a $x_{i+1}$ i
+$x_{i-1}$ al voltant de $x_i$.
+
+\begin{proposicio}[Estàndard de tres punts]\label{prop:stencil2}
+Si $f$ és prou regular, aleshores
+\[
+  f''(x_i)=\frac{f(x_{i+1})-2f(x_i)+f(x_{i-1})}{\Delta x^2}
+           +\Oh(\Delta x^2).
+\]
+\end{proposicio}
+
+\begin{proof}
+Desenvolupem per Taylor al voltant de $x_i$, amb $x_{i\pm1}=x_i\pm\Delta x$:
+\[
+  f(x_{i\pm1})=f(x_i)\pm\Delta x\,f'(x_i)
+    +\frac{\Delta x^2}{2}f''(x_i)
+    \pm\frac{\Delta x^3}{6}f'''(x_i)
+    +\frac{\Delta x^4}{24}f^{(4)}(\xi_\pm).
+\]
+Sumant les dues expressions els termes de primer i tercer ordre es cancel·len:
+\[
+  f(x_{i+1})+f(x_{i-1})=2f(x_i)+\Delta x^2 f''(x_i)
+    +\frac{\Delta x^4}{24}\big(f^{(4)}(\xi_+)+f^{(4)}(\xi_-)\big).
+\]
+Aïllant $f''(x_i)$ i dividint per $\Delta x^2$ s'obté l'aproximació, amb un
+error de truncament $\Oh(\Delta x^2)$.
+\end{proof}
+
+Aplicant aquesta fórmula a la segona derivada espacial de \eqref{eq:calor} al
+node $x_i$, per a tot $t>0$:
+\[
+  \frac{\partial^2 u}{\partial x^2}(x_i,t)
+    =\frac{u_{i+1}-2u_i+u_{i-1}}{\Delta x^2}+\Oh(\Delta x^2).
+\]
+
+\subsection{Semidiscretització}
+
+Negligint l'error de truncament $\Oh(\Delta x^2)$ i substituint la solució
+exacta $u_i$ pels valors nodals $U_i$, l'EDP es transforma en una col·lecció
+d'EDOs:
+\begin{equation}\label{eq:semi}
+  \frac{\dd U_i}{\dd t}
+    =\frac{U_{i+1}-2U_i+U_{i-1}}{\Delta x^2},
+    \qquad i=1,\dots,N-1.
+\end{equation}
+
+\begin{observacio}
+Imposem l'equació \emph{només} als nodes on $U_i$ és desconegut, és a dir, als
+nodes interiors $i=1,\dots,N-1$. Als extrems $i=0$ i $i=N$ els valors ja venen
+donats per les condicions de contorn, $U_0=u_a$ i $U_N=u_b$, i no cal cap
+equació addicional.
+\end{observacio}
+
+Les files corresponents als nodes contigus a la frontera fan servir aquests
+valors coneguts. Per a $i=1$ apareix $U_0=u_a$, i per a $i=N-1$ apareix
+$U_N=u_b$:
+\[
+  (i=1)\quad
+    \frac{\dd U_1}{\dd t}=\frac{1}{\Delta x^2}\big(U_2-2U_1\big)
+      +\frac{u_a}{\Delta x^2},
+\]
+\[
+  (i=N-1)\quad
+    \frac{\dd U_{N-1}}{\dd t}=\frac{1}{\Delta x^2}\big(U_{N-2}-2U_{N-1}\big)
+      +\frac{u_b}{\Delta x^2}.
+\]
+Els termes amb $u_a$ i $u_b$ són dades conegudes i passaran a un vector de
+terme independent.
+
+\subsection{Forma matricial}
+
+Agrupant les incògnites en el vector $\bar U=(U_1,\dots,U_{N-1})^{\mathsf T}$,
+el sistema \eqref{eq:semi} amb les condicions de contorn incorporades s'escriu
+com un PVI lineal:
+\begin{equation}\label{eq:pvi}
+  \begin{cases}
+    \dfrac{\dd\bar U}{\dd t}=A\,\bar U+\bar F,\\[6pt]
+    \bar U(0)=\bar U^{\,0},
+  \end{cases}
+\end{equation}
+amb
+\[
+  A=\frac{1}{\Delta x^2}
+    \begin{bmatrix}
+      -2 & 1 & & \\
+      1 & -2 & 1 & \\
+      & \ddots & \ddots & \ddots\\
+      & & 1 & -2
+    \end{bmatrix}_{(N-1)\times(N-1)},
+  \qquad
+  \bar F=\frac{1}{\Delta x^2}
+    \begin{bmatrix} u_a\\ 0\\ \vdots\\ 0\\ u_b \end{bmatrix},
+\]
+i condició inicial $\bar U^{\,0}=(f(x_1),\dots,f(x_{N-1}))^{\mathsf T}$. La
+matriu $A$ és tridiagonal, amb el patró $(1,-2,1)$ característic de
+l'estàndard de tres punts. Si les dades de contorn $u_a,u_b$ depenen del
+temps, el vector $\bar F=\bar F(t)$ també, però la matriu $A$ es manté
+constant.
+
+\subsection{Espectre de la matriu i comportament de la solució}
+
+El PVI \eqref{eq:pvi} es pot resoldre de dues maneres: analíticament, fent ús
+de l'exponencial de matriu i de la descomposició espectral de $A$, o bé
+numèricament, amb un mètode d'integració temporal per a EDOs. En tots dos
+casos l'espectre de $A$ hi juga un paper central.
+
+\begin{teorema}[Localització de l'espectre]\label{teo:espectre}
+Tots els valors propis $\lambda_i$ de la matriu $A$ són reals i satisfan
+\[
+  -\frac{4}{\Delta x^2}\le\lambda_i\le 0.
+\]
+\end{teorema}
+
+La comprovació completa (per exemple mitjançant les fórmules explícites dels
+valors propis d'una matriu tridiagonal de Toeplitz) es pot fer amb suport
+numèric; aquí en justifiquem la fita inferior en el règim asimptòtic.
+
+\begin{proposicio}
+En el límit $N\to\infty$, el vector de components alternants
+$(\dots,-1,1,-1,1,\dots)$ és vector propi de $A$ amb valor propi
+$-\,4/\Delta x^2$.
+\end{proposicio}
+
+\begin{proof}
+Sigui $\mathbf v$ el vector amb components $v_j=(-1)^j$. Ignorant els efectes
+de vora (que és el que legitima el pas al límit $N\to\infty$), la component
+$i$-èsima de $A\mathbf v$ és
+\[
+  (A\mathbf v)_i=\frac{1}{\Delta x^2}\big(v_{i-1}-2v_i+v_{i+1}\big)
+    =\frac{1}{\Delta x^2}\big((-1)^{i-1}-2(-1)^i+(-1)^{i+1}\big).
+\]
+Com que $(-1)^{i-1}=(-1)^{i+1}=-(-1)^i$, el parèntesi val
+$-(-1)^i-2(-1)^i-(-1)^i=-4(-1)^i=-4v_i$. Per tant
+$(A\mathbf v)_i=-\dfrac{4}{\Delta x^2}v_i$, és a dir $A\mathbf v=-\dfrac{4}{\Delta x^2}\mathbf v$.
+\end{proof}
+
+El signe de l'espectre té una lectura física directa. Per al problema
+homogeni ($\bar F=0$), en desenvolupar la condició inicial en la base de
+vectors propis $\{\mathbf v_i\}$ la solució és
+\[
+  \bar U(t)=\sum_i\alpha_i\,\mathbf v_i\,e^{\lambda_i t}
+  \xrightarrow[\,t\to\infty\,]{} 0,
+\]
+ja que tots els $\lambda_i< 0$. La solució decau cap a zero, exactament com
+esperem d'un procés de difusió que dissipa qualsevol perfil inicial. El valor
+propi més negatiu, de l'ordre de $-4/\Delta x^2$, correspon al mode més
+oscil·lant de la malla i és responsable de la \emph{rigidesa} del sistema: en
+refinar la malla ($\Delta x\to 0$) l'escala de temps ràpida es fa cada cop més
+petita, cosa que condicionarà la tria del mètode temporal.
+
+\section{Integració temporal i estabilitat}
+
+El PVI \eqref{eq:pvi} és rígid: el seu espectre s'estén sobre l'interval
+$[-4/\Delta x^2,\,0]$, i el seu extrem esquerre creix en mòdul sense fita quan
+refinem la malla. En conseqüència, la tria del mètode d'integració temporal no
+es pot fer a la lleugera i s'ha de guiar per la \emph{regió d'estabilitat
+absoluta} del mètode. El criteri és el de sempre per a problemes rígids: cal
+que el producte $\lambda\,\Delta t$, per a tot valor propi $\lambda$ de $A$,
+caigui dins de la regió d'estabilitat del mètode escollit.
+
+\subsection{Panorama dels mètodes}
+
+Recordem la geometria de les regions d'estabilitat dels mètodes bàsics i què
+impliquen en el nostre context, on $\lambda$ recorre l'interval real negatiu
+$[-4/\Delta x^2,0]$:
+\begin{itemize}
+  \item \textbf{Euler explícit.} Regió d'estabilitat: el disc de radi $1$
+        centrat a $-1$ del pla complex. Com que el nostre espectre és real i
+        negatiu, el mètode és \emph{condicionalment estable} (imposa una
+        restricció sobre $\Delta t$).
+  \item \textbf{Euler enrere (implícit).} Regió d'estabilitat: tot l'exterior
+        del disc de radi $1$ centrat a $+1$. Aquest exterior conté tot el
+        semieix real negatiu, de manera que el mètode és
+        \emph{incondicionalment estable}.
+  \item \textbf{Diferències centrades en el temps.} La seva regió
+        d'estabilitat es redueix a un segment de l'eix imaginari; com que el
+        nostre espectre és real negatiu, el mètode és \emph{inestable per a
+        qualsevol $\Delta t$} en aquest problema.
+  \item \textbf{Runge--Kutta explícits.} Tenen regions d'estabilitat més
+        grans com més alt és l'ordre; són condicionalment estables, però amb
+        un $\Delta t$ crític més gran que el d'Euler explícit.
+\end{itemize}
+
+\subsection{Condició d'estabilitat de l'Euler explícit}
+
+\begin{teorema}[Condició CFL parabòlica]\label{teo:cfl}
+Aplicat al PVI \eqref{eq:pvi}, l'Euler explícit és estable si i només si
+\[
+  r:=\frac{\Delta t}{\Delta x^2}\le\frac12.
+\]
+\end{teorema}
+
+\begin{proof}
+L'Euler explícit és estable quan $\lambda\,\Delta t$ pertany al disc de radi
+$1$ centrat a $-1$. Per a valors propis reals negatius, aquesta condició
+equival a $\lambda\,\Delta t\ge -2$. La restricció més severa la imposa el
+valor propi de mòdul màxim, $\lambda_{\min}=-\dfrac{4}{\Delta x^2}$ (Teorema
+\ref{teo:espectre}):
+\[
+  -\frac{4}{\Delta x^2}\,\Delta t\ge -2
+  \iff \frac{\Delta t}{\Delta x^2}\le\frac12.
+\]
+\end{proof}
+
+Aquesta és la coneguda condició de tipus CFL per a problemes parabòlics:
+imposa que el pas de temps decreixi com el quadrat del pas espacial, cosa que
+pot resultar molt restrictiva en malles fines. L'error de truncament de
+l'esquema resultant és $\tau_i^{\,n}=\Oh(\Delta t,\Delta x^2)$: primer ordre en
+temps i segon en espai.
+
+\subsection{Esquemes resultants}
+
+En aplicar cadascun dels mètodes al PVI \eqref{eq:pvi} obtenim les fórmules
+d'actualització següents.
+
+\paragraph{Euler explícit (FTCS).}
+El nom FTCS ve de \emph{Forward in Time, Centered in Space}: diferència
+progressiva en temps i centrada en espai. En forma vectorial,
+\[
+  \bar U^{\,n+1}=\bar U^{\,n}+\Delta t\big[A\,\bar U^{\,n}+\bar F^{\,n}\big],
+\]
+i, component a component,
+\[
+  U_i^{\,n+1}=U_i^{\,n}
+    +\frac{\Delta t}{\Delta x^2}\big(U_{i-1}^{\,n}-2U_i^{\,n}+U_{i+1}^{\,n}\big).
+\]
+És un esquema explícit: cada nou valor s'obté directament dels valors del pas
+anterior, sense resoldre cap sistema. El preu que es paga és la restricció
+$r\le\tfrac12$ del Teorema \ref{teo:cfl}.
+
+\paragraph{Euler enrere (implícit).}
+Avaluant el segon membre al nou instant,
+\[
+  \bar U^{\,n+1}=\bar U^{\,n}+\Delta t\big[A\,\bar U^{\,n+1}+\bar F^{\,n+1}\big],
+\]
+cosa que reagrupant condueix a resoldre un sistema lineal a cada pas:
+\[
+  K\,\bar U^{\,n+1}=\bar U^{\,n}+\Delta t\,\bar F^{\,n+1},
+  \qquad K=I-\Delta t\,A.
+\]
+La matriu $K$ és tridiagonal i constant (no depèn de $n$), de manera que es
+pot factoritzar una sola vegada a l'inici i reutilitzar la factorització a
+cada pas. A canvi d'aquest cost per pas, l'esquema és incondicionalment
+estable i permet passos de temps molt més grans.
+
+\section{Equació de convecció}
+
+\subsection{Problema}
+
+Considerem ara l'equació de convecció (o advecció) en una dimensió, que
+modela el transport d'una magnitud a velocitat constant $a>0$:
+\begin{equation}\label{eq:conv}
+  \frac{\partial u}{\partial t}+a\,\frac{\partial u}{\partial x}=0,
+  \qquad(\text{amb condicions de contorn i inicial}).
+\end{equation}
+A diferència de la calor, aquí apareix una derivada primera en espai, i el
+caràcter del problema és radicalment diferent: no hi ha difusió, sinó
+transport pur d'un perfil que es desplaça sense deformar-se.
+
+\subsection{Esquema amb derivada centrada}
+
+Fent servir l'aproximació centrada de la primera derivada,
+\[
+  f'(x_i)=\frac{f(x_{i+1})-f(x_{i-1})}{2\Delta x}+\Oh(\Delta x^2),
+\]
+la semidiscretització de \eqref{eq:conv} és
+\[
+  \frac{\dd U_i}{\dd t}+a\,\frac{U_{i+1}-U_{i-1}}{2\Delta x}=0,
+\]
+que en forma matricial esdevé $\dfrac{\dd\bar U}{\dd t}=A\,\bar U$ amb
+\[
+  A=\frac{a}{2\Delta x}
+    \begin{bmatrix}
+      0 & -1 & & \\
+      1 & 0 & -1 & \\
+      & \ddots & \ddots & \ddots\\
+      & & 1 & 0
+    \end{bmatrix}.
+\]
+La matriu és antisimètrica. Aquest fet té una conseqüència important sobre
+l'espectre: els valors propis d'una matriu real antisimètrica són imaginaris
+purs.
+
+\subsection{Alternativa upwind i estabilitat}
+
+El caràcter imaginari de l'espectre canvia completament les regles del joc
+respecte al cas parabòlic:
+\begin{itemize}
+  \item Amb l'espectre sobre l'eix imaginari, l'Euler explícit
+        \emph{és inestable}: la seva regió d'estabilitat (disc centrat a $-1$)
+        només toca l'eix imaginari a l'origen.
+  \item Es poden fer servir, en canvi, les diferències centrades en el temps
+        (la regió de les quals és precisament un segment de l'eix imaginari),
+        l'Euler enrere, o els mètodes de Runge--Kutta explícits amb
+        $s\ge 3$ etapes (ordre $\ge 3$), sempre triant un $\Delta t$ prou petit.
+\end{itemize}
+Una alternativa habitual per a l'espai és l'aproximació \emph{upwind}
+(descentrada segons el sentit del flux), d'ordre $1$:
+\[
+  f'(x_i)=\frac{f(x_i)-f(x_{i-1})}{\Delta x}+\Oh(\Delta x).
+\]
+Com que $a>0$, el transport ve de l'esquerra, i per això s'utilitza el node
+$x_{i-1}$ situat aigües amunt. L'esquema upwind introdueix difusió numèrica i
+sacrifica un ordre de precisió, però millora el comportament davant les
+oscil·lacions que el mètode centrat tendeix a generar.
+
+\section{Condicions de contorn de Neumann}
+
+\subsection{Problema}
+
+Sovint el que es prescriu a la frontera no és el valor de la solució, sinó el
+seu flux, és a dir, la derivada normal. Aquestes són les condicions de
+Neumann:
+\begin{equation}\label{eq:neumann}
+  \begin{cases}
+    \dfrac{\partial u}{\partial t}=\dfrac{\partial^2 u}{\partial x^2},
+      & x\in(a,b),\ t>0,\\[6pt]
+    u(x,0)=f(x),\\[6pt]
+    -\dfrac{\partial u}{\partial x}(a)=q_a,\quad
+     \dfrac{\partial u}{\partial x}(b)=q_b, & \text{(condicions de Neumann)}.
+  \end{cases}
+\end{equation}
+Ara els valors nodals als extrems $U_0$ i $U_N$ són incògnites, perquè la
+condició ja no els fixa directament. Prenem $\Delta x=\dfrac{b-a}{N-1}$ i
+introduïm dos \emph{nodes ficticis} $x_0$ i $x_{N+1}$ situats fora de
+l'interval $[a,b]$. Aquests nodes no tenen sentit físic; només serveixen com
+a artifici per imposar les condicions de derivada amb precisió d'ordre $2$.
+
+\subsection{Eliminació dels nodes ficticis}
+
+\begin{proposicio}\label{prop:ghost}
+Amb diferències centrades d'ordre $2$ per a les condicions de
+\eqref{eq:neumann}, els valors als nodes ficticis satisfan
+\[
+  U_0=U_2+2\Delta x\,q_a,
+  \qquad
+  U_{N+1}=U_{N-1}+2\Delta x\,q_b.
+\]
+\end{proposicio}
+
+\begin{proof}
+A $x=a$ (que identifiquem amb el node $x_1$), la condició $-u'(a)=q_a$
+aproximada amb la diferència centrada que fa servir els nodes veïns $x_0$ i
+$x_2$ és
+\[
+  q_a=-\frac{u_2-u_0}{2\Delta x}+\Oh(\Delta x^2).
+\]
+Negligint l'error i aïllant, $U_0=U_2+2\Delta x\,q_a$. Anàlogament, a $x=b$
+(node $x_N$),
+\[
+  q_b=\frac{u_{N+1}-u_{N-1}}{2\Delta x}+\Oh(\Delta x^2)
+  \ \Longrightarrow\ U_{N+1}=U_{N-1}+2\Delta x\,q_b.
+\]
+\end{proof}
+
+Ara imposem l'equació semidiscreta a \emph{tots} els nodes de $[a,b]$, és a
+dir per a $i=1,\dots,N$:
+\[
+  \frac{\dd U_i}{\dd t}=\frac{1}{\Delta x^2}\big[U_{i-1}-2U_i+U_{i+1}\big],
+\]
+i a les files extremes $i=1$ i $i=N$ substituïm els nodes ficticis $U_0$ i
+$U_{N+1}$ per les expressions de la Proposició \ref{prop:ghost}.
+
+\subsection{Forma matricial resultant}
+
+Amb $\bar U=(U_1,U_2,\dots,U_N)^{\mathsf T}$, l'eliminació dels nodes ficticis
+condueix a
+\[
+  A=\frac{1}{\Delta x^2}
+    \begin{bmatrix}
+      -2 & 2 & & &\\
+      1 & -2 & 1 & &\\
+      & \ddots & \ddots & \ddots &\\
+      & & 1 & -2 & 1\\
+      & & & 2 & -2
+    \end{bmatrix},
+  \qquad
+  \bar F=\frac{2}{\Delta x}
+    \begin{bmatrix} q_a\\ 0\\ \vdots\\ 0\\ q_b \end{bmatrix}.
+\]
+
+\begin{observacio}
+Els coeficients $2$ que apareixen a la primera i a la darrera fila provenen
+justament de l'eliminació dels nodes ficticis: en substituir $U_0=U_2+\dots$
+a la fila $i=1$, els coeficients de $U_2$ (l'original i el procedent de $U_0$)
+se sumen i donen un $2$. Aquest artifici permet imposar la condició de Neumann
+amb ordre $2$ tot mantenint el caràcter tridiagonal de la matriu.
+\end{observacio}
+
+\subsection{Alternatives descartades}
+
+Una altra opció seria imposar l'equació només als nodes interiors
+$i=2,\dots,N-1$ i tractar les condicions de contorn directament als extrems.
+Aquest camí presenta inconvenients. Per exemple, a $x=a$:
+\begin{itemize}
+  \item amb la diferència descentrada de dos punts,
+        $q_a=-\dfrac{u_2-u_1}{\Delta x}+\Oh(\Delta x)$, la precisió cau a
+        ordre $1$;
+  \item amb la diferència descentrada de tres punts,
+        $q_a=\dfrac{3u_1-4u_2+u_3}{2\Delta x}+\Oh(\Delta x^2)$, es recupera
+        l'ordre $2$, però la matriu deixa de ser tridiagonal.
+\end{itemize}
+El mètode dels nodes ficticis és preferible perquè assoleix ordre $2$ sense
+sacrificar l'estructura tridiagonal.
+
+\section{Coeficients no constants}
+
+En molts problemes el coeficient de difusió $\nu$ depèn de la posició, i
+l'operador de difusió pren la forma conservativa
+$\dfrac{\partial}{\partial x}\!\left(\nu(x)\dfrac{\partial u}{\partial x}\right)$.
+La manera natural de discretitzar-lo és amb una forma també conservativa, que
+avalua el coeficient als \emph{nodes intermedis} $i\pm\tfrac12$.
+
+\begin{proposicio}[Discretització conservativa]\label{prop:conserv}
+Es té
+\[
+  \frac{\partial}{\partial x}\!\left(\nu\frac{\partial u}{\partial x}\right)\bigg|_i
+    =\frac{1}{\Delta x^2}
+     \Big[\nu_{i+\frac12}(u_{i+1}-u_i)-\nu_{i-\frac12}(u_i-u_{i-1})\Big]
+     +\Oh(\Delta x^2).
+\]
+\end{proposicio}
+
+\begin{proof}
+Escrivim la derivada exterior com una diferència centrada de pas $\Delta x$
+sobre els mig-nodes:
+\[
+  \frac{\partial}{\partial x}\!\left(\nu\frac{\partial u}{\partial x}\right)\bigg|_i
+    =\frac{1}{\Delta x}\left[
+      \nu_{i+\frac12}\frac{\partial u}{\partial x}\bigg|_{i+\frac12}
+      -\nu_{i-\frac12}\frac{\partial u}{\partial x}\bigg|_{i-\frac12}
+     \right]+\Oh(\Delta x^2).
+\]
+Cadascuna de les derivades interiors als mig-nodes s'aproxima al seu torn per
+una diferència centrada de pas $\Delta x$:
+\[
+  \frac{\partial u}{\partial x}\bigg|_{i+\frac12}
+    =\frac{u_{i+1}-u_i}{\Delta x}+\Oh(\Delta x^2),
+  \qquad
+  \frac{\partial u}{\partial x}\bigg|_{i-\frac12}
+    =\frac{u_i-u_{i-1}}{\Delta x}+\Oh(\Delta x^2).
+\]
+Substituint s'obté la fórmula anunciada. Un càlcul acurat de l'error mostra
+que el terme dominant de truncament és
+\[
+  \tau(\Delta x)=-\frac{\Delta x}{12}
+     \Big[(\nu u'')_{i+\frac12}-(\nu u'')_{i-\frac12}\Big]+\Oh(\Delta x^2),
+\]
+i com que la diferència entre els mig-nodes és de l'ordre de $\Delta x$, el
+producte $\Delta x\cdot\Delta x=\Delta x^2$ confirma que $\tau=\Oh(\Delta x^2)$.
+\end{proof}
+
+\begin{observacio}
+Si $\nu$ és constant, $\nu_{i+\frac12}=\nu_{i-\frac12}=\nu$, i la fórmula de la
+Proposició \ref{prop:conserv} es redueix a
+$\nu\dfrac{u_{i+1}-2u_i+u_{i-1}}{\Delta x^2}$, l'estàndard de tres punts de
+sempre. La forma conservativa és, doncs, una generalització coherent.
+\end{observacio}
+
+\section{Exemple: difusió en una partícula esfèrica}
+
+Com a aplicació completa considerem la difusió d'una substància dins d'una
+partícula esfèrica de carbó actiu (per exemple, un procés d'adsorció). Per
+simetria radial, la concentració $q$ depèn només del radi $r$ i del temps $t$,
+i el model és
+\begin{equation}\label{eq:esfera}
+  \begin{cases}
+    \text{(a)}\ \dfrac{\partial q}{\partial t}
+      =\dfrac{D}{r^2}\dfrac{\partial}{\partial r}
+       \!\left(r^2\dfrac{\partial q}{\partial r}\right),
+      & r\in(0,R),\\[8pt]
+    \text{(b)}\ \dfrac{\partial q}{\partial r}(0,t)=0,
+      & \text{(simetria al centre)},\\[8pt]
+    \text{(c)}\ \dfrac{\partial q}{\partial r}(R,t)=B\big(c-L(q(R,t))\big),
+      & \text{(flux de tipus Robin al contorn)},\\[8pt]
+    \text{(d)}\ q(r,0)=f, & \text{(condició inicial)}.
+  \end{cases}
+\end{equation}
+L'operador radial és de la família de coeficients no constants amb
+$\nu(r)=r^2$. Prenem una malla $r_0,\dots,r_N$ i un node fictici $r_{N+1}$.
+
+\begin{observacio}
+A $r=0$ \emph{no} introduïm cap node fictici: l'equació (a) conté una divisió
+per $r^2$ i no es pot avaluar al centre. La condició de simetria (b) s'imposarà
+d'una altra manera, com veurem tot seguit.
+\end{observacio}
+
+\subsection{Discretització de l'interior}
+
+Aplicant la forma conservativa de la Proposició \ref{prop:conserv} amb
+$\nu(r)=r^2$ i el factor $D/r_i^2$ al davant,
+\[
+  \frac{\partial q_i}{\partial t}
+    =\frac{D}{r_i^2\,\Delta r^2}
+     \Big[r_{i+\frac12}^2(q_{i+1}-q_i)-r_{i-\frac12}^2(q_i-q_{i-1})\Big]
+     +\Oh(\Delta r^2),
+\]
+d'on la semidiscretització dels nodes interiors:
+\begin{equation}\label{eq:esf-int}
+  \frac{\dd Q_i}{\dd t}
+    =\frac{D}{r_i^2\,\Delta r^2}
+     \Big[r_{i+\frac12}^2(Q_{i+1}-Q_i)-r_{i-\frac12}^2(Q_i-Q_{i-1})\Big],
+  \qquad i=2,\dots,N-1.
+\end{equation}
+
+\subsection{Condició de simetria al centre}
+
+Per imposar $\partial q/\partial r(0)=0$ (condició (b)) al node $r_0$ (que
+identifiquem amb $r=0$) comparem dues aproximacions descentrades:
+\begin{itemize}
+  \item descentrada d'ordre $1$: $\dfrac{q_1-q_0}{\Delta r}+\Oh(\Delta r)=0
+        \Rightarrow Q_0=Q_1$, poc precisa;
+  \item descentrada d'ordre $2$:
+        $\dfrac{-3q_0+4q_1-q_2}{2\Delta r}+\Oh(\Delta r^2)=0
+        \Rightarrow Q_0=\tfrac13(4Q_1-Q_2)$, preferible.
+\end{itemize}
+Adoptant la versió d'ordre $2$, l'equació per a $i=1$ (on el terme
+$r_{i-\frac12}$ passa a ser $r_{\frac12}$) esdevé
+\[
+  \frac{\dd Q_1}{\dd t}
+    =\frac{D}{r_1^2\,\Delta r^2}
+     \Big[r_{1+\frac12}^2(Q_2-Q_1)
+      -r_{\frac12}^2\big(Q_1-\tfrac13(4Q_1-Q_2)\big)\Big].
+\]
+
+\subsection{Condició de Robin al contorn exterior}
+
+A $r=R$ (node $r_N$) fem servir el node fictici $r_{N+1}$ i una diferència
+centrada per a la condició (c):
+\[
+  \frac{\partial q}{\partial r}(R,t)
+    =\frac{q_{N+1}-q_{N-1}}{2\Delta r}+\Oh(\Delta r^2)=B\big(c-L(q_N)\big)
+  \ \Longrightarrow\
+  Q_{N+1}=Q_{N-1}+2\Delta r\,B\big(c-L(Q_N)\big).
+\]
+Substituint $Q_{N+1}$ a l'equació \eqref{eq:esf-int} avaluada a $i=N$:
+\[
+  \frac{\dd Q_N}{\dd t}
+    =\frac{D}{r_N^2\,\Delta r^2}
+     \Big[r_{N+\frac12}^2\big(Q_{N-1}+2\Delta r\,B(c-L(Q_N))-Q_N\big)
+      -r_{N-\frac12}^2(Q_N-Q_{N-1})\Big].
+\]
+
+\subsection{Cas límit: transferència instantània}
+
+Si el coeficient de transferència $B$ és molt gran, la transferència al
+contorn és pràcticament instantània i la condició de Robin degenera en una de
+Dirichlet:
+\[
+  q(R,t)=L^{-1}(c)=:q_R
+  \ \Longrightarrow\ Q_N=q_R.
+\]
+En aquest cas $Q_N$ deixa de ser incògnita i l'última equació que cal integrar
+és la de $i=N-1$, on el valor conegut $q_R$ entra com a dada:
+\[
+  \frac{\dd Q_{N-1}}{\dd t}
+    =\frac{D}{r_{N-1}^2\,\Delta r^2}
+     \Big[r_{N-\frac12}^2(q_R-Q_{N-1})
+      -r_{N-\frac32}^2(Q_{N-1}-Q_{N-2})\Big].
+\]
+Aquest exemple il·lustra com un únic marc, el mètode de línies combinat amb
+diferències finites, permet tractar de manera uniforme coeficients no
+constants, geometries amb singularitats aparents (com el centre de l'esfera) i
+condicions de contorn de tipus Dirichlet, Neumann i Robin.
